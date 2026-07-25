@@ -74,6 +74,7 @@ func prepare_range_weapon():
 func melee_attack():
 	.melee_attack()
 	
+	_rider.target_idx = target_idx
 	_rider.enemy = enemy
 	_rider.melee_attack()
 	iddle = _rider.iddle
@@ -81,6 +82,7 @@ func melee_attack():
 func range_attack():
 	.range_attack()
 	
+	_rider.target_idx = target_idx
 	_rider.enemy = enemy
 	_rider.range_attack()
 	iddle = _rider.iddle

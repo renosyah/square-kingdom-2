@@ -108,13 +108,27 @@ func _on_walking(delta :float):
 		_step_audio.play()
 			
 func _ajust_formation(pos :Vector3, delta :float):
-	._ajust_formation(pos, delta)
+	#._ajust_formation(pos, delta)
 	
 	if is_dead or not _member_spawned:
 		return
 		
+	var members = get_members()
+	var basis :Basis = global_transform.basis
+	for i in _formation_offsets.size():
+		var offset :Vector3 = _formation_offsets[i] * formation_density
+		_formation_positions[i] = (pos + basis.xform(offset))
+		
+	for idx in members.size():
+		var m = members[idx]
+		if m.iddle or m.range_mode:
+			if visible:
+				m.translation = m.translation.linear_interpolate(_formation_positions[idx], 5 * delta)
+			else:
+				m.translation = _formation_positions[idx]
+				
 	if _siege_engine.iddle:
-		_siege_engine.translation = _siege_engine.translation.linear_interpolate(pos, 5 * delta)
+		_siege_engine.translation = pos
 		
 func _perform_range_attack():
 	#._perform_range_attack()
@@ -153,6 +167,7 @@ func _is_still_in_ranges(target) -> bool:
 	return _is_still_in_melee_range(target)
 	
 func on_dead():
+	floating_info.visible = false
 	_siege_engine.visible = false
 	
 	if visible:

@@ -455,12 +455,20 @@ func create_bot_player() -> Array:
 	p.spawn_position = bot_players.size() + players.size()
 	
 	var _bot_player_armies = []
-	var count = int(rand_range(5, 9))
+	var count = int(rand_range(7, 9))
+	var i = 0
 	
-	for i in count:
+	while i < count:
 		var idx = randi() % current_squads.size()
+		if current_squads[idx].member_melee_weapon_idx in [17]:
+			continue
+			
+		if current_squads[idx].member_range_weapon_idx in [9]:
+			continue
+			
 		_bot_player_armies.append(idx)
-		
+		i += 1
+
 	sort_army(_bot_player_armies)
 	return [p, _bot_player_armies]
 

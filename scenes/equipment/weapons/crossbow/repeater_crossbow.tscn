@@ -14,9 +14,8 @@ __meta__ = {
 "_editor_description_": ""
 }
 projectile = ExtResource( 2 )
-attack_damage = 15
+attack_damage = 11
 show_on_stored = false
-bonus_damage = 1.0
 walk_animation = "range_weapon_hold"
 ready_animation = "range_weapon_ready"
 attack_animation = "shot_range_weapon_2"

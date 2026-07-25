@@ -64,14 +64,11 @@ func melee_attack():
 func range_attack():
 	pass
 	
-func melee_has_splash() -> bool:
-	return false
+func has_hit_chance() -> bool:
+	return true
 	
-func range_has_splash() -> bool:
+func attack_has_splash() -> bool:
 	return false
-	
-func range_accuration() -> float:
-	return 0.25
 	
 func _look_at(pos :Vector3):
 	var _pos = pos

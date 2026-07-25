@@ -138,9 +138,9 @@ func squad_attribute() -> Array:
 	var type_armor = 0
 	if member_armor_idx in [1]:
 		type_armor = 1
-	elif member_armor_idx in [3]:
+	elif member_armor_idx in [3,4]:
 		type_armor = 2
-	elif member_armor_idx in [2]:
+	elif member_armor_idx in [2,5]:
 		type_armor = 3
 	
 	var has_shield = member_shield_idx != 0

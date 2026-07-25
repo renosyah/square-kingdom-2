@@ -20,6 +20,7 @@ export var attack_animation :String
 
 export var attack_animations :Array
 export var has_splash_damage :bool = false
+export var hit_chance :float = 0.75
 
 func _ready():
 	if attack_animations.empty():

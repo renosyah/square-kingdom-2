@@ -109,6 +109,7 @@ puppet var _puppet_is_moving :bool
 var _formation_offsets :Array = [] # [Vector3]
 var _formation_positions :Array = [] # [Vector3]
 var _members :Array = [] # [SquadMember]
+var _member_indexes :Dictionary = {} # {SquadMember:int}
 var _alive_members :Array = [] # [SquadMember]
 var _attack_tile_ranges :Array = []
 var _melee_tile_ranges :Array = []
@@ -356,19 +357,20 @@ func _spawn_members():
 		member.set_as_toplevel(true)
 		member.translation = _formation_positions[idx]
 		_members.append(member)
+		_member_indexes[member] = idx
 		
-	_alive_members.append_array(_members)
+	_alive_members.append_array(_members.duplicate())
 	emit_signal("on_squad_member_ready", self, _members)
 
 func _on_member_set_damage_to_tile(member :SquadMember, tile_id :Vector2, attack_damage :int):
 	if not _is_master:
 		return
 		
-	if member.range_has_splash():
+	if member.attack_has_splash():
 		_apply_splash_damage(tile_id, attack_damage * 0.5)
 		
 	# chance of doing no damage
-	if randf() > member.range_accuration():
+	if not member.has_hit_chance():
 		return
 		
 	if not unit_position.has(tile_id):
@@ -395,12 +397,12 @@ func _on_member_set_damage_to_tile(member :SquadMember, tile_id :Vector2, attack
 		attach_range_targets.pop_front()
 		
 	
-func _on_member_set_damage_to_target(_member :SquadMember, target :SquadMember, target_member_idx :int, attack_damage :int):
+func _on_member_set_damage_to_target(member :SquadMember, target :SquadMember, target_member_idx :int, attack_damage :int):
 	if not _is_master:
 		return
 		
-	# 15 % chance of doing no damage
-	if randf() < 0.15:
+	# chance of doing no damage
+	if not member.has_hit_chance():
 		return
 		
 	# bonus damage if attack from flank
@@ -415,7 +417,7 @@ func _on_member_set_damage_to_target(_member :SquadMember, target :SquadMember, 
 		sq.add_child(attach_melee_targets.front())
 		attach_melee_targets.pop_front()
 		
-	if _member.melee_has_splash():
+	if member.attack_has_splash():
 		_apply_splash_damage(sq.current_tile, dmg * 0.5)
 		
 func _apply_splash_damage(tile_id :Vector2, damage :int):
@@ -696,8 +698,12 @@ func _set_floating_info_pos(pos :Vector3, _delta :float):
 	floating_info.rect_global_position = (_screen_pos - floating_info.rect_pivot_offset) + _offset_v2
 	
 func get_member_index(m :SquadMember) -> int:
-	return _members.find(m)
+	#return _members.find(m)
+	if not _member_indexes.has(m):
+		return -1
 		
+	return _member_indexes[m]
+	
 func pick_member(iddle_one :bool = true) -> SquadMember:
 	if not iddle_one:
 		var alives = get_members()

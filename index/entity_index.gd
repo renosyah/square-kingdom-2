@@ -250,6 +250,7 @@ const banner_bonus = {
 		"melee_speed_bonus_percentage":0.80,
 		"range_speed_bonus_percentage":0.80,
 		"hp_bonus_percentage":0.80,
+		"heal_bonus_percentage": 0.25,
 	}
 }
 

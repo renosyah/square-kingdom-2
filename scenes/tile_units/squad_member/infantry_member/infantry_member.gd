@@ -198,19 +198,20 @@ func melee_attack():
 	body_animation_state.travel(_current_anim_body)
 	auto_iddle_timer.start()
 	
-func melee_has_splash() -> bool:
-	return _melee_weapon.has_splash_damage
+func attack_has_splash() -> bool:
+	if range_mode and _range_weapon:
+		return _range_weapon.has_splash_damage
+	elif melee_mode and _melee_weapon:
+		return _melee_weapon.has_splash_damage
+	return false
 	
-func range_has_splash() -> bool:
-	if not _range_weapon:
-		return false
-		
-	return _range_weapon.has_splash_damage
-	
-func range_accuration() -> float:
-	if _range_weapon:
-		return _range_weapon.accuration
-	return 0.25
+func has_hit_chance() -> bool:
+	var r = randf()
+	if range_mode and _range_weapon:
+		return r < _range_weapon.accuration
+	elif melee_mode and _melee_weapon:
+		return r < _melee_weapon.hit_chance
+	return r < 0.5
 	
 func _on_melee_attack_performed():
 	if not squad:

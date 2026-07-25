@@ -1134,7 +1134,7 @@ func _on_squad_dead(squad :BaseSquad, data :SquadData):
 		_destroy_tower(squad.current_tile)
 		
 	squad.queue_free()
-
+	
 	
 func _on_cav_charge(squad : CavalrySquad):
 	if squad.player_id == current_player.player_id:

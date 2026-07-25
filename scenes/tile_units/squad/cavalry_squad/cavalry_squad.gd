@@ -80,8 +80,9 @@ func _spawn_members():
 		member.set_as_toplevel(true)
 		member.translation = _formation_positions[idx]
 		_members.append(member)
+		_member_indexes[member] = idx
 		
-	_alive_members.append_array(_members)
+	_alive_members.append_array(_members.duplicate())
 	emit_signal("on_squad_member_ready", self, _members)
 	
 func _on_member_dead(member :SquadMember):
