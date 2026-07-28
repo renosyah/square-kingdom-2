@@ -14,6 +14,8 @@ script = ExtResource( 2 )
 
 [node name="ui" parent="." instance=ExtResource( 1 )]
 
+[node name="spawn_tiles" type="Spatial" parent="."]
+
 [node name="movable_camera" parent="." instance=ExtResource( 4 )]
 transform = Transform( 0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 3, 0 )
 

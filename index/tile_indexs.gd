@@ -78,9 +78,9 @@ static func generate_player_spawn_tiles(offset :Vector2, range_size :int) -> Arr
 static func get_spawn_points(map_size :int, edge_offset :int) -> Array:
 	return [
 		Vector2.ZERO + Vector2.UP * (map_size - edge_offset),
+		Vector2.ZERO + Vector2.DOWN * (map_size - edge_offset),
 		Vector2.ZERO + Vector2.LEFT * (map_size - edge_offset),
 		Vector2.ZERO + Vector2.RIGHT * (map_size - edge_offset),
-		Vector2.ZERO + Vector2.DOWN * (map_size - edge_offset),
 		Vector2.ZERO
 	]
 	

@@ -369,9 +369,9 @@ var biom :int
 #]
 var spawn_point_forts :Dictionary = {
 	0:[true, 2, 0, 1], # TOP
-	1:[true, 2, 0, 1], # LEFT
-	2:[true, 2, 0, 1], # RIGHT
-	3:[true, 2, 0, 1], # DOWN
+	1:[true, 2, 0, 1], # DOWN
+	2:[true, 2, 0, 1], # LEFT
+	3:[true, 2, 0, 1], # RIGHT
 	4:[true, 2, 0, 0], # center of map
 }
 

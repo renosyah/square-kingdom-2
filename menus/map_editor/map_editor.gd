@@ -5,13 +5,13 @@ onready var movable_camera = $movable_camera
 onready var editable_tile_map = $editable_tile_map
 onready var clickable_floor = $clickable_floor
 onready var highlights = $highlights
+onready var spawn_tiles = $spawn_tiles
 onready var batch_spawner = $batch_spawner
 onready var batch_despawner = $batch_despawner
 onready var untouch_tiles = TileIndex.generate_spawn_points(Global.current_tile_map_manifest_data.map_size)
 
 onready var setting :SettingData = Global.setting_data
 
-var spawn_tiles :Array
 var nav_tiles :Dictionary
 var nav :NavTileMap
 
@@ -120,16 +120,14 @@ func display_selected_nav(layer_id :int):
 	batch_spawner.start(Global.current_tile_map_file_data.navigations[layer_id], 16)
 	
 func display_untouch_tile():
-	for i in spawn_tiles:
+	for i in spawn_tiles.get_children():
+		spawn_tiles.remove_child(i)
 		i.queue_free()
-		
-	spawn_tiles.clear()
 	
 	for tile in untouch_tiles:
 		var h = preload("res://assets/tile_highlight/spawn_tile.tscn").instance()
-		add_child(h)
+		spawn_tiles.add_child(h)
 		h.translation = nav.get_pos_v3(tile) * 1.02
-		spawn_tiles.append(h)
 	
 func _on_batch_spawner_on_spawn(n :NavigationData):
 	var h = preload("res://assets/tile_highlight/tile_highlight.tscn").instance()
@@ -147,6 +145,7 @@ func _on_random_button_press():
 	
 func _on_nav_toggle_button_press():
 	highlights.visible = not highlights.visible
+	spawn_tiles.visible = not highlights.visible
 	ui.on_nav_toggle_pressed()
 	
 func _on_editable_tile_map_on_map_ready():
