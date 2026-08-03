@@ -18,17 +18,16 @@ func generate_province(city_tile_position:Vector2, town_amount:int, fort_amount:
 		
 		var angle = rng.randf() * PI * 2.0
 		var radius = lerp(1.0, float(min_fort_radius), rng.randf())
-		
 		var offset = Vector2(cos(angle), sin(angle)) * radius
 		var pos = city_tile_position + offset.round()
 		
-		if is_taken(used_positions, pos):
+		if _is_taken(used_positions, pos):
 			continue
 		
 		if pos.distance_to(city_tile_position) < min_town_radius:
 			continue
 		
-		mark(used_positions, pos)
+		_mark(used_positions, pos)
 		
 		result.append({
 			"tile_id": pos,
@@ -49,17 +48,16 @@ func generate_province(city_tile_position:Vector2, town_amount:int, fort_amount:
 		
 		var angle = rng.randf() * PI * 2.0
 		var radius = lerp(float(min_fort_radius), float(province_size), rng.randf())
-		
 		var pos = city_tile_position + Vector2(cos(angle), sin(angle)) * radius
 		pos = pos.round()
 		
-		if is_taken(used_positions, pos):
+		if _is_taken(used_positions, pos):
 			continue
 		
 		if pos.distance_to(city_tile_position) < min_fort_radius:
 			continue
 		
-		mark(used_positions, pos)
+		_mark(used_positions, pos)
 		
 		result.append({
 			"tile_id": pos,
@@ -92,9 +90,9 @@ func generate_province(city_tile_position:Vector2, town_amount:int, fort_amount:
 	return result
 
 # helper to avoid overlap
-func is_taken(used_positions :Dictionary, pos:Vector2) -> bool:
+func _is_taken(used_positions :Dictionary, pos:Vector2) -> bool:
 	return used_positions.has(pos)
 
-func mark(used_positions :Dictionary, pos:Vector2):
+func _mark(used_positions :Dictionary, pos:Vector2):
 	used_positions[pos] = true
 	

@@ -385,6 +385,7 @@ func setup_players_spawn_point(p :PlayerData, spawn_point_fort :Array):
 	var fort_size :int = spawn_point_fort[1]
 	var fort_type :int = spawn_point_fort[2]
 	var gate_state :int = spawn_point_fort[3]
+	var building_type:int = spawn_point_fort[4]
 	
 	var point :Vector2 = player_spawn_points[p.player_id]
 	
@@ -397,7 +398,7 @@ func setup_players_spawn_point(p :PlayerData, spawn_point_fort :Array):
 		nav.enable_nav_tile(0, id, true)
 		
 	player_reinfoce_tiles[p.player_id] = TileMapUtils.get_adjacent_tiles(TileMapUtils.get_directions(), point, fort_size) + [point]
-	setup_base(p, point, fort_size, fort_type, gate_state)
+	setup_base(p, point, fort_size, fort_type, gate_state, building_type)
 	
 const wall_scene = preload("res://scenes/buildings/walls/wall.tscn")
 const wall_ramp_scene = preload("res://scenes/buildings/walls/wall_ramp.tscn")
@@ -412,21 +413,27 @@ const stone_tower_scene = preload("res://scenes/buildings/tower/stone_tower.tscn
 const gate_scene = preload("res://scenes/buildings/gate/gate.tscn")
 const gate_destroyed_scene = preload("res://scenes/buildings/gate/gate_destroyed.tscn")
 
-const camps = [
+const base_buildings = [
 	preload("res://scenes/buildings/camp/tent_1.tscn"),
 	preload("res://scenes/buildings/camp/tent_2.tscn"),
-	preload("res://scenes/buildings/camp/tent_3.tscn")
+	preload("res://scenes/buildings/camp/tent_3.tscn"),
+	
+	preload("res://scenes/buildings/house/village_house_1.tscn"),
+	preload("res://scenes/buildings/house/village_house_2.tscn"),
+	
+	preload("res://scenes/buildings/house/city_house_1.tscn"),
+	preload("res://scenes/buildings/house/city_house_1.tscn")
 ]
 
 remotesync func _spawn_camps(datas :Array):
 	for i in datas:
 		var id = i[0]
-		var w = camps[i[1]].instance()
+		var w = base_buildings[i[1]].instance()
 		tile_map.get_tile_instance(id).add_child(w)
 		nav.enable_nav_tile(0, id, false)
 		w.rotation_degrees.y = i[2]
 	
-func setup_base(p :PlayerData, tile_id :Vector2, size :int, fort_type :int, gate_state :int):
+func setup_base(p :PlayerData, tile_id :Vector2, size :int, fort_type :int, gate_state :int, building_type :int):
 	var rotations = [0,-90, 90, 180]
 	var camp_positions = [
 		Vector2.UP + Vector2.LEFT,
@@ -435,11 +442,21 @@ func setup_base(p :PlayerData, tile_id :Vector2, size :int, fort_type :int, gate
 		Vector2.DOWN + Vector2.RIGHT
 	]
 	
+	var buildings = []
+	match building_type:
+		0:
+			buildings = [0,1,2] # camp
+		1:
+			buildings = [3,4] # village
+		2:
+			buildings = [5,6] # city
+	
 	if is_server:
 		for pos in camp_positions:
 			var id = tile_id + pos
-			var camp = randi() % camps.size()
-			camp_buildings.append([id, camp, rotations.pick_random() if (camp == 1) else 0])
+			var building_idx = buildings.pick_random()
+			var rot :float = rotations.pick_random() if (building_idx == 1) else 0.0
+			camp_buildings.append([id, building_idx, rot])
 		
 	var datas :Array = TileIndex.generate_fort_ring(tile_id, size)
 	for i in datas:

@@ -364,15 +364,16 @@ var biom :int
 # position:[
 #	enable fort, 
 #	fort size: 2 & 3, 
-#	type: 0=camp,1=village,2=city,
+#	type: 0=palisade,1=fort,2=stone,
 #	gate_stat: 0=none,1:closed,2:open,3:destroyed
+#	building type: 0=camps,1=village,2=house
 #]
 var spawn_point_forts :Dictionary = {
-	0:[true, 2, 0, 1], # TOP
-	1:[true, 2, 0, 1], # DOWN
-	2:[true, 2, 0, 1], # LEFT
-	3:[true, 2, 0, 1], # RIGHT
-	4:[true, 2, 0, 0], # center of map
+	0:[true, 2, 0, 1, 0], # TOP
+	1:[true, 2, 0, 1, 0], # DOWN
+	2:[true, 2, 0, 1, 0], # LEFT
+	3:[true, 2, 0, 1, 0], # RIGHT
+	4:[true, 2, 0, 0, 0], # center of map
 }
 
 func get_total_cards_extra_bonuses(cards :Array) -> ArmyCardData:

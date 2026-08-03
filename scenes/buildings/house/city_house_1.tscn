@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://scenes/tiles/materials/wood_material.tres" type="Material" id=1]
+[ext_resource path="res://scenes/tiles/materials/desert_rock.tres" type="Material" id=2]
+[ext_resource path="res://scenes/tiles/materials/city_road_material.tres" type="Material" id=3]
+[ext_resource path="res://scenes/buildings/house/city_house_1.obj" type="ArrayMesh" id=4]
+
+[node name="camp_1" type="Spatial"]
+
+[node name="tent" type="MeshInstance" parent="."]
+transform = Transform( -4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0.223747, -0.165833 )
+cast_shadow = 0
+mesh = ExtResource( 4 )
+software_skinning_transform_normals = false
+material/0 = ExtResource( 3 )
+material/1 = ExtResource( 2 )
+material/2 = ExtResource( 1 )

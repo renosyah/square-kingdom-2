@@ -1,0 +1,21 @@
+[remap]
+
+importer="wavefront_obj"
+type="Mesh"
+path="res://.import/village_house_2.obj-83f8b0c722555c2fce4f7cd1658d4a4c.mesh"
+
+[deps]
+
+files=[ "res://.import/village_house_2.obj-83f8b0c722555c2fce4f7cd1658d4a4c.mesh" ]
+
+source_file="res://scenes/buildings/house/village_house_2.obj"
+dest_files=[ "res://.import/village_house_2.obj-83f8b0c722555c2fce4f7cd1658d4a4c.mesh", "res://.import/village_house_2.obj-83f8b0c722555c2fce4f7cd1658d4a4c.mesh" ]
+
+[params]
+
+scale_mesh=Vector3( 1, 1, 1 )
+offset_mesh=Vector3( 0, 0, 0 )
+optimize_mesh_flags=4286
+generate_tangents=true
+vertex_cache_optimization=true
+octahedral_compression=true
