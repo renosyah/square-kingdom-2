@@ -563,6 +563,7 @@ func moving(delta :float) -> void:
 	_set_floating_info_pos(pos, delta)
 	_attack_enemy_proccess(pos, delta)
 	
+	
 # prevent bursh of damage info send over network
 # check all the pending and send all at once
 func _send_rpc_pending():

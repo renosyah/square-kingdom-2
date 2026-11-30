@@ -38,6 +38,12 @@ func _on_enemy_in_range(delta :float, pos :Vector3, enemy_pos :Vector3):
 func update_spotting():
 	#.update_spotting()
 	
+	if enable_spotting:
+		old_spotting_area = spotting_area.duplicate()
+		spotting_area = TileMapUtils.get_adjacent_tiles(
+			TileMapUtils.ARROW_DIRECTIONS, current_tile, spotting_range
+		) + [current_tile]
+		
 	_attack_tile_ranges = TileMapUtils.get_adjacent_tiles(
 		TileMapUtils.get_directions(), current_tile, attack_range
 	) + [current_tile]

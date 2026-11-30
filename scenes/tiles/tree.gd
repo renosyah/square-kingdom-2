@@ -4,6 +4,7 @@ onready var mesh_instance = $MeshInstance
 onready var tree_tropic = $MeshInstance/tree_tropic
 onready var tree_desert = $MeshInstance/tree_desert
 onready var tree_snow = $MeshInstance/tree_snow
+onready var non_visible_tile = $non_visible_tile
 
 var target :MeshInstance
 
@@ -40,3 +41,9 @@ func _on_VisibilityNotifier_camera_entered(camera):
 
 func _on_VisibilityNotifier_camera_exited(camera):
 	target.visible = false
+	
+func set_visibility(visible :bool):
+	.set_visibility(visible)
+	
+	mesh_instance.visible = visible
+	non_visible_tile.visible = not visible

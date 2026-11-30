@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://scenes/tiles/models/tile_ground.obj" type="ArrayMesh" id=1]
 [ext_resource path="res://scenes/tiles/rock.gd" type="Script" id=2]
@@ -6,9 +6,12 @@
 [ext_resource path="res://scenes/tiles/materials/grass_material.tres" type="Material" id=4]
 [ext_resource path="res://scenes/tiles/models/Rock1.obj" type="ArrayMesh" id=5]
 [ext_resource path="res://scenes/tiles/materials/ground_material.tres" type="Material" id=6]
+[ext_resource path="res://scenes/tiles/non_visible_tile.tscn" type="PackedScene" id=7]
 
 [node name="rock" type="Spatial"]
 script = ExtResource( 2 )
+
+[node name="non_visible_tile" parent="." instance=ExtResource( 7 )]
 
 [node name="MeshInstance" type="MeshInstance" parent="."]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0 )

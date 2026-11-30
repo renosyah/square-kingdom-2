@@ -39,6 +39,7 @@ var _paths :Array # [TileUnitPath]
 var _hidden :bool # permanent invisible
 var _spotted :bool # visible or not, but be overide by _hidden
 var _current_visible :bool # current state of visible, this dont set value to visible
+var _in_cam: bool
 
 var current_tile :Vector2
 
@@ -51,6 +52,7 @@ var nav :NavTileMap
 
 export var spotting_range :int = 1
 export var enable_spotting :bool
+var old_spotting_area :Array
 var spotting_area :Array
 
 # multiplayer data to sync
@@ -132,7 +134,8 @@ func on_stop():
 	
 # only mechanic for puppet side only
 func set_spotted(v :bool):
-	if not _is_master and not _hidden:
+	#if not _is_master and not _hidden:
+	if not _hidden:
 		_spotted = v
 		_current_visible = _spotted
 		
@@ -148,7 +151,13 @@ func set_selected(v :bool):
 	
 func is_selected() -> bool:
 	return _is_selected
-
+	
+func _on_camera_entered(_camera: Camera):
+	_in_cam = true
+	
+func _on_camera_exited(_camera: Camera):
+	_in_cam = false
+	
 func sync_update() -> void:
 	.sync_update()
 	
@@ -197,6 +206,11 @@ func _follow_path_proccess(delta :float, pos :Vector3):
 func _move_to_next_path(delta :float, pos :Vector3, to :Vector3):
 	translation += pos.direction_to(to) * speed * delta
 	
+func moving(delta :float) -> void:
+	.moving(delta)
+	
+	visible = _in_cam and _current_visible
+	
 func puppet_moving(delta :float) -> void:
 	.puppet_moving(delta)
 	
@@ -210,15 +224,16 @@ func puppet_moving(delta :float) -> void:
 		_on_current_tile_updated(old, current_tile)
 	
 func _on_current_tile_updated(from_id :Vector2, to_id :Vector2):
-	emit_signal("on_current_tile_updated", self, from_id, to_id)
 	update_spotting()
+	emit_signal("on_current_tile_updated", self, from_id, to_id)
 	
 func _on_finish_travel(from_id :Vector2, to_id :Vector2):
-	emit_signal("on_finish_travel", self, from_id, to_id)
 	update_spotting()
+	emit_signal("on_finish_travel", self, from_id, to_id)
 	
 func update_spotting():
 	if enable_spotting:
+		old_spotting_area = spotting_area.duplicate()
 		spotting_area = TileMapUtils.get_adjacent_tiles(
 			TileMapUtils.ARROW_DIRECTIONS, current_tile, spotting_range
 		) + [current_tile]

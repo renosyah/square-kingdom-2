@@ -264,11 +264,16 @@ func play_squad_spawn(is_commander :bool, is_hero :bool):
 	
 ########################################## position manager ############################################
 var tile_position_manager :TilePositionManager
+var tile_visibility_manager :TileVisibilityManager
 
 func setup_unit_position_manager():
 	tile_position_manager = preload("res://assets/tile_position_manager/tile_position_manager.tscn").instance()
 	tile_position_manager.name = "tile_position_manager"
 	add_child(tile_position_manager)
+	
+	tile_visibility_manager = preload("res://assets/tile_visibility_manager/tile_visibility_manager.tscn").instance()
+	tile_visibility_manager.name = "tile_visibility_manager"
+	add_child(tile_visibility_manager)
 	
 ########################################## tile map ############################################
 onready var current_tile_map_manifest_data :TileMapFileManifest = Global.current_tile_map_manifest_data
@@ -293,9 +298,13 @@ func spawn_tile_map():
 	
 	# init grandmap unit position
 	tile_position_manager.init_position(current_tile_map_manifest_data.map_size)
+	tile_visibility_manager.init_position(current_tile_map_manifest_data.map_size)
 	
 func _on_tile_map_ready():
 	nav = tile_map.get_nav_tile_map()
+	
+	for tile in tile_map.get_tiles_instances():
+		tile.set_visibility(false)
 	
 	# this function only be called
 	# if tile map is ready and setup properly
@@ -804,7 +813,7 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 	squad.melee_attack_speed = data.melee_attack_speed()
 	squad.range_attack_speed = data.range_attack_speed()
 	squad.formation_density = data.formation_density
-	squad.spotting_range = data.spotting_range
+	squad.spotting_range = data.spotting_range + 1
 	squad.attack_range = data.attack_range()
 	
 	# apply debuf, 50% slower attack speed
@@ -867,11 +876,10 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 		squad.attack_range = data.siege_engine_attack_range
 		squad.range_attack_speed = data.siege_engine_attack_speed
 		
-	#var my_team = (data.team == current_player.team)
-	squad.enable_spotting = false
-	#squad.set_hidden(not my_team)
+	var my_team = (data.team == current_player.team)
+	squad.enable_spotting = true
+	squad.set_spotted(my_team)
 	
-	squad.set_hidden(false)
 	add_child(squad)
 	squad.global_transform.origin = nav.get_pos_v3(data.current_tile)
 	
@@ -888,6 +896,8 @@ func _on_squad_spawned(squad :BaseSquad, data :SquadData):
 	squad.nav = nav
 	squad.unit_position = tile_position_manager.get_positions()
 	squad.update_spotting()
+	
+	update_tile_visibility(squad)
 	
 	ui.minimap.add_object(squad, squad.color)
 	
@@ -1089,7 +1099,45 @@ func _on_unit_clicked(clicked_squad :BaseSquad):
 	
 func _on_current_tile_updated(squad :BaseSquad, from_id :Vector2, to_id :Vector2):
 	tile_position_manager.update_position(squad, from_id, to_id)
+	update_tile_visibility(squad)
 	
+# current
+# spotting mechanic
+func update_tile_visibility(squad :BaseSquad):
+	if squad.team == current_player.team:
+		var pos = tile_position_manager.get_positions()
+		var visibility_changes = tile_visibility_manager.update_observe_position(squad, 
+			squad.old_spotting_area,
+			squad.spotting_area
+		)
+		
+		for tile in visibility_changes["unobserved"]:
+			var t = tile_map.get_tile_instance(tile)
+			if t:
+				t.set_visibility(false)
+				
+			if not pos.has(tile):
+				continue
+				
+			for unit in pos[tile]:
+				if unit.team != current_player.team:
+					unit.set_spotted(false)
+					
+		for tile in visibility_changes["observed"]:
+			var t = tile_map.get_tile_instance(tile)
+			if t:
+				t.set_visibility(true)
+				
+			if not pos.has(tile):
+				continue
+				
+			for unit in pos[tile]:
+				if unit.team != current_player.team:
+					unit.set_spotted(true)
+		
+	else:
+		squad.set_spotted(tile_visibility_manager.is_position_observe(squad.current_tile))
+		
 func _on_finish_travel(squad, last_id, current_id):
 	pass
 	
@@ -1099,6 +1147,10 @@ func _on_squad_dead(squad :BaseSquad, data :SquadData):
 	
 	ui.minimap.remove_object(squad)
 	tile_position_manager.remove_from_position(squad, squad.current_tile)
+	
+	squad.update_spotting()
+	squad.spotting_area = []
+	update_tile_visibility(squad)
 	
 	if squads.has(squad):
 		squads.erase(squad)
