@@ -2,11 +2,13 @@ extends BaseTile
 
 onready var mesh_instance = $MeshInstance
 onready var rock = $MeshInstance/rock
-onready var non_visible_tile = $non_visible_tile
 
 var _v_notifier :VisibilityNotifier
 
 func _ready():
+	mesh_instance.set_layer_mask_bit(1, true)
+	rock.set_layer_mask_bit(1, true)
+	
 	match (biom):
 		0:
 			mesh_instance.set_surface_material(0, preload("res://scenes/tiles/materials/grass_material.tres"))
@@ -37,6 +39,5 @@ func _on_VisibilityNotifier_camera_exited(camera):
 func set_visibility(visible :bool):
 	.set_visibility(visible)
 	
-	mesh_instance.visible = visible
-	non_visible_tile.visible = not visible
-	
+	mesh_instance.set_layer_mask_bit(0, visible)
+	rock.set_layer_mask_bit(0, visible)

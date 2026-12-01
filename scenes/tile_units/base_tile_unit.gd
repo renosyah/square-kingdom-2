@@ -5,7 +5,7 @@ class_name BaseTileUnit
 # only basic sync of positioning & rotation state on y axis
 # because this is unit that using tile mechanic as its movement
 # current tile also getting tracked
-signal on_unit_spotted(unit)
+signal on_unit_visibility_update(unit)
 signal on_unit_clicked(unit)
 signal on_current_tile_updated(unit, from_id, to_id)
 signal on_finish_travel(unit, last_id, current_id)
@@ -139,12 +139,14 @@ func set_spotted(v :bool):
 		_spotted = v
 		_current_visible = _spotted
 		
-	if _current_visible:
-		emit_signal("on_unit_spotted", self)
+	emit_signal("on_unit_visibility_update", self)
 		
 func set_hidden(v :bool):
 	_hidden = v
 	_current_visible = not _hidden
+
+func is_current_visible() -> bool:
+	return _current_visible
 
 func set_selected(v :bool):
 	_is_selected = v

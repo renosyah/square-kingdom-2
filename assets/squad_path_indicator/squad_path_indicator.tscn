@@ -11,7 +11,7 @@ albedo_color = Color( 0.509804, 0, 0, 1 )
 script = ExtResource( 2 )
 
 [node name="MeshInstance" type="MeshInstance" parent="."]
-layers = 2
+layers = 6
 cast_shadow = 0
 mesh = ExtResource( 1 )
 software_skinning_transform_normals = false

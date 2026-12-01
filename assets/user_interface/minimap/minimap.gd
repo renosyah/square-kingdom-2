@@ -63,6 +63,12 @@ func remove_object(obj :Spatial):
 	_spawned_object[obj].queue_free()
 	_spawned_object.erase(obj)
 	
+func get_spawned_object(obj):
+	if not _spawned_object.has(obj):
+		return null
+		
+	return _spawned_object[obj]
+	
 func _on_batch_spawner_on_spawn(data :TileMapData):
 	_spawned_tiles[data.id] = _spawn_tile(data)
 	

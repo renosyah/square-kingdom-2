@@ -859,7 +859,7 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 	squad.connect("on_squad_taking_damage", self, "_on_squad_taking_damage")
 	squad.connect("on_squad_member_dead", self, "_on_squad_member_dead", [data])
 	squad.connect("on_squad_member_resurect", self, "_on_squad_member_resurect")
-	#squad.connect("on_unit_spotted", self, "_on_unit_spotted")
+	squad.connect("on_unit_visibility_update", self, "_on_unit_visibility_update")
 	squad.connect("on_unit_clicked", self, "_on_unit_clicked")
 	squad.connect("on_current_tile_updated", self, "_on_current_tile_updated")
 	#squad.connect("on_finish_travel", self, "_on_finish_travel")
@@ -876,9 +876,7 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 		squad.attack_range = data.siege_engine_attack_range
 		squad.range_attack_speed = data.siege_engine_attack_speed
 		
-	var my_team = (data.team == current_player.team)
 	squad.enable_spotting = true
-	squad.set_spotted(my_team)
 	
 	add_child(squad)
 	squad.global_transform.origin = nav.get_pos_v3(data.current_tile)
@@ -899,7 +897,12 @@ func _on_squad_spawned(squad :BaseSquad, data :SquadData):
 	
 	update_tile_visibility(squad)
 	
-	ui.minimap.add_object(squad, squad.color)
+	# add to minimap 1st
+	ui.minimap.add_object(squad, squad.color) 
+	
+	# send update on visibility latter
+	var my_team = (data.team == current_player.team)
+	squad.set_spotted(my_team) 
 	
 	if squad is GuardTowerSquad:
 		var p :PlayerData = player_ids[squad.player_id]
@@ -1057,8 +1060,10 @@ func _on_squad_modifier_clear(squad :BaseSquad):
 func _on_squad_member_resurect(squad :BaseSquad, member):
 	pass
 	
-func _on_unit_spotted(squad :BaseSquad):
-	pass
+func _on_unit_visibility_update(squad :BaseSquad):
+	var obj = ui.minimap.get_spawned_object(squad)
+	if obj:
+		obj.visible = squad.is_current_visible()
 	
 func _on_unit_clicked(clicked_squad :BaseSquad):
 	# if squad own by player

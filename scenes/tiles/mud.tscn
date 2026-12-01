@@ -1,9 +1,8 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=4 format=2]
 
 [ext_resource path="res://scenes/tiles/models/tile_ground.obj" type="ArrayMesh" id=1]
 [ext_resource path="res://scenes/tiles/mud.gd" type="Script" id=2]
 [ext_resource path="res://scenes/tiles/materials/ground_material.tres" type="Material" id=3]
-[ext_resource path="res://scenes/tiles/non_visible_tile.tscn" type="PackedScene" id=4]
 
 [node name="mud" type="Spatial"]
 script = ExtResource( 2 )
@@ -15,6 +14,3 @@ mesh = ExtResource( 1 )
 software_skinning_transform_normals = false
 material/0 = ExtResource( 3 )
 material/1 = ExtResource( 3 )
-
-[node name="non_visible_tile" parent="." instance=ExtResource( 4 )]
-skeleton = NodePath("../MeshInstance")
