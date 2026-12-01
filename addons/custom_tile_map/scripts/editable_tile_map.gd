@@ -155,6 +155,7 @@ func _spawn_tile(data :TileMapData) -> BaseTile:
 	tile.name = 'tile_%s' % data.id
 	tile.visible = not _chunk_system
 	add_child(tile)
+	tile.set_visibility(false)
 	tile.rotation_degrees.y = _get_rotation_idx_value(data.rotation_idx)
 	tile.translation = global_transform.origin + data.pos
 	

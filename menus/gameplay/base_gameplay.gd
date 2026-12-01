@@ -93,7 +93,8 @@ const memes = [
 	preload("res://assets/sounds/memes/bekerja_mati_matian.wav"),
 	preload("res://assets/sounds/memes/wewokdetok.wav"),
 	preload("res://assets/sounds/memes/saya_masih_sangup_1.wav"),
-	preload("res://assets/sounds/memes/saya_masih_sangup_2.wav")
+	preload("res://assets/sounds/memes/saya_masih_sangup_2.wav"),
+	preload("res://assets/sounds/memes/gila_kamu_2.wav")
 ]
 const memes2 = [
 	preload("res://assets/sounds/memes/akh.wav"),
@@ -895,14 +896,14 @@ func _on_squad_spawned(squad :BaseSquad, data :SquadData):
 	squad.unit_position = tile_position_manager.get_positions()
 	squad.update_spotting()
 	
-	update_tile_visibility(squad)
-	
 	# add to minimap 1st
 	ui.minimap.add_object(squad, squad.color) 
 	
 	# send update on visibility latter
 	var my_team = (data.team == current_player.team)
 	squad.set_spotted(my_team) 
+	
+	update_tile_visibility(squad)
 	
 	if squad is GuardTowerSquad:
 		var p :PlayerData = player_ids[squad.player_id]

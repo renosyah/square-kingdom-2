@@ -28,7 +28,7 @@ const hurt_sounds = [
 	preload("res://assets/sounds/hurt/hurt_15.wav"),
 	preload("res://assets/sounds/hurt/hurt_16.wav"),
 	preload("res://assets/sounds/memes/jokowi_kaget.wav"),
-	preload("res://assets/sounds/memes/my_leg.wav")
+	preload("res://assets/sounds/memes/my_leg.wav"),
 ]
 const death_sounds = [
 	preload("res://assets/sounds/death/dead_1.wav"),
@@ -36,7 +36,8 @@ const death_sounds = [
 	preload("res://assets/sounds/death/dead_3.wav"),
 	preload("res://assets/sounds/death/dead_4.wav"),
 	preload("res://assets/sounds/death/dead_5.wav"),
-	preload("res://assets/sounds/memes/wilhem_scream.wav")
+	preload("res://assets/sounds/memes/wilhem_scream.wav"),
+	preload("res://assets/sounds/memes/gila_kamu_1.wav")
 ]
 
 const MIN_MELEE_SPEED = 0.11
@@ -1069,7 +1070,7 @@ func _get_enemy_in_position(datas :Array, validate_tile :bool) -> Array:
 		if not is_instance_valid(unit):
 			continue
 			
-		if unit.is_dead or unit.team == team:
+		if unit.is_dead or unit.team == team or not unit.is_current_visible():
 			continue
 			
 		if validate_tile:
@@ -1100,7 +1101,7 @@ func _is_still_in_melee_range(target):
 	return target.current_tile in _melee_tile_ranges
 	
 func _is_still_in_attack_range(target) -> bool:
-	if target.is_dead:
+	if target.is_dead or not target.is_current_visible():
 		return false
 		
 	return target.current_tile in _attack_tile_ranges
