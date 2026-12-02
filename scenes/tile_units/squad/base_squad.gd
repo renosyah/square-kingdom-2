@@ -87,6 +87,7 @@ var member_alive :int
 export var enable_blood :bool # influence by setting
 export var enable_squad_tile_indicator :bool = false # influence by setting
 export var show_move_to_indicator :bool = false # gameplay
+export var spotted_targets :Array # refrence to others!
 
 export var attack_range :int = 1
 var unit_position :Dictionary = {} # {Vector2 : [BaseTileUnit]}
@@ -1070,7 +1071,10 @@ func _get_enemy_in_position(datas :Array, validate_tile :bool) -> Array:
 		if not is_instance_valid(unit):
 			continue
 			
-		if unit.is_dead or unit.team == team or not unit.is_current_visible():
+		if unit.is_dead or unit.team == team:
+			continue
+			
+		if not unit in spotted_targets:
 			continue
 			
 		if validate_tile:
@@ -1101,7 +1105,10 @@ func _is_still_in_melee_range(target):
 	return target.current_tile in _melee_tile_ranges
 	
 func _is_still_in_attack_range(target) -> bool:
-	if target.is_dead or not target.is_current_visible():
+	if target.is_dead:
+		return false
+		
+	if not target in spotted_targets:
 		return false
 		
 	return target.current_tile in _attack_tile_ranges

@@ -265,16 +265,23 @@ func play_squad_spawn(is_commander :bool, is_hero :bool):
 	
 ########################################## position manager ############################################
 var tile_position_manager :TilePositionManager
-var tile_visibility_manager :TileVisibilityManager
+var team_tile_visibility_manager :Dictionary # {team:TileVisibilityManager}
 
 func setup_unit_position_manager():
 	tile_position_manager = preload("res://assets/tile_position_manager/tile_position_manager.tscn").instance()
 	tile_position_manager.name = "tile_position_manager"
 	add_child(tile_position_manager)
 	
-	tile_visibility_manager = preload("res://assets/tile_visibility_manager/tile_visibility_manager.tscn").instance()
-	tile_visibility_manager.name = "tile_visibility_manager"
+func create_tile_visibility_manager(team :int, map_size: int):
+	if team_tile_visibility_manager.has(team):
+		return
+		
+	var tile_visibility_manager = preload("res://assets/tile_visibility_manager/tile_visibility_manager.tscn").instance()
+	tile_visibility_manager.name = "tile_visibility_manager_%s" % str(team)
 	add_child(tile_visibility_manager)
+	
+	tile_visibility_manager.init_position(map_size)
+	team_tile_visibility_manager[team] = tile_visibility_manager
 	
 ########################################## tile map ############################################
 onready var current_tile_map_manifest_data :TileMapFileManifest = Global.current_tile_map_manifest_data
@@ -299,7 +306,6 @@ func spawn_tile_map():
 	
 	# init grandmap unit position
 	tile_position_manager.init_position(current_tile_map_manifest_data.map_size)
-	tile_visibility_manager.init_position(current_tile_map_manifest_data.map_size)
 	
 func _on_tile_map_ready():
 	nav = tile_map.get_nav_tile_map()
@@ -315,6 +321,10 @@ func _on_tile_map_ready():
 	for index in all_players.size():
 		var p :PlayerData = all_players[index]
 		blocked_tiles[p.team] = []
+		
+		# also init spotted_enemy_units
+		spotted_enemy_units[p.team] = []
+		create_tile_visibility_manager(p.team, current_tile_map_manifest_data.map_size)
 		
 	for index in all_players.size():
 		var p :PlayerData = all_players[index]
@@ -773,7 +783,11 @@ var player_squads :Array = []
 var selected_squads :Array = []
 
 # list of player got screw of their commander ded
-var player_debuf :Array = [] 
+var player_debuf :Array = []
+
+# list of spotted enemy unit for the team
+# team : [ units ]
+var spotted_enemy_units :Dictionary = {}
 
 func spawn_squads(s :Array):
 	var list_bytes :Array = []
@@ -878,6 +892,7 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 		squad.range_attack_speed = data.siege_engine_attack_speed
 		
 	squad.enable_spotting = true
+	squad.spotted_targets = spotted_enemy_units[squad.team]
 	
 	add_child(squad)
 	squad.global_transform.origin = nav.get_pos_v3(data.current_tile)
@@ -901,9 +916,11 @@ func _on_squad_spawned(squad :BaseSquad, data :SquadData):
 	
 	# send update on visibility latter
 	var my_team = (data.team == current_player.team)
-	squad.set_spotted(my_team) 
+	#squad.set_spotted(my_team)
+	squad.set_spotted(true)
 	
-	update_tile_visibility(squad)
+	var visibility_changes :Dictionary = update_team_tile_visibility(squad)
+	update_current_player_fog_of_war(visibility_changes, squad)
 	
 	if squad is GuardTowerSquad:
 		var p :PlayerData = player_ids[squad.player_id]
@@ -1105,44 +1122,65 @@ func _on_unit_clicked(clicked_squad :BaseSquad):
 	
 func _on_current_tile_updated(squad :BaseSquad, from_id :Vector2, to_id :Vector2):
 	tile_position_manager.update_position(squad, from_id, to_id)
-	update_tile_visibility(squad)
 	
-# current
-# spotting mechanic
-func update_tile_visibility(squad :BaseSquad):
-	if squad.team == current_player.team:
-		var pos = tile_position_manager.get_positions()
-		var visibility_changes = tile_visibility_manager.update_observe_position(squad, 
-			squad.old_spotting_area,
-			squad.spotting_area
-		)
+	var visibility_changes :Dictionary = update_team_tile_visibility(squad)
+	update_current_player_fog_of_war(visibility_changes, squad)
+	
+# for local current player only
+# update map fog of war of what current player and his team can see
+func update_current_player_fog_of_war(visibility_changes :Dictionary, squad :BaseSquad):
+	# for enemy unit
+	if squad.team != current_player.team:
+		#var tile_visibility_manager :TileVisibilityManager = team_tile_visibility_manager[squad.team]
+		#squad.set_spotted(tile_visibility_manager.is_position_observe(squad.current_tile))
+		return
 		
-		for tile in visibility_changes["unobserved"]:
-			var t = tile_map.get_tile_instance(tile)
-			if t:
-				t.set_visibility(false)
-				
-			if not pos.has(tile):
-				continue
-				
-			for unit in pos[tile]:
-				if unit.team != current_player.team:
-					unit.set_spotted(false)
-					
-		for tile in visibility_changes["observed"]:
-			var t = tile_map.get_tile_instance(tile)
-			if t:
-				t.set_visibility(true)
-				
-			if not pos.has(tile):
-				continue
-				
-			for unit in pos[tile]:
-				if unit.team != current_player.team:
-					unit.set_spotted(true)
+	var pos = tile_position_manager.get_positions()
+	for tile in visibility_changes["unobserved"]:
+		set_tile_fog_of_war(tile, false)
+		#set_unit_fog_of_war(pos, tile, false)
 		
-	else:
-		squad.set_spotted(tile_visibility_manager.is_position_observe(squad.current_tile))
+	for tile in visibility_changes["observed"]:
+		set_tile_fog_of_war(tile, true)
+		#set_unit_fog_of_war(pos, tile, true)
+	
+func set_tile_fog_of_war(tile :Vector2, show :bool):
+	var tile_instance = tile_map.get_tile_instance(tile)
+	if not tile_instance:
+		return
+		
+	tile_instance.set_visibility(show)
+	
+func set_unit_fog_of_war(pos :Dictionary, tile :Vector2, show :bool):
+	for unit in pos[tile]:
+		unit.set_spotted(show and unit.team != current_player.team)
+		
+# current team spotting enemy unit mechanic
+func update_team_tile_visibility(squad :BaseSquad) -> Dictionary :
+	var tile_visibility_manager :TileVisibilityManager = team_tile_visibility_manager[squad.team]
+	var visibility_changes = tile_visibility_manager.update_observe_position(squad, 
+		squad.old_spotting_area,
+		squad.spotting_area
+	)
+	
+	for for_team in team_tile_visibility_manager.keys():
+		if squad.team != for_team:
+			set_squad_spotted(for_team, squad)
+			
+	return visibility_changes
+		
+func set_squad_spotted(for_team :int, squad:BaseSquad):
+	var is_spotted :bool = team_tile_visibility_manager[for_team].is_position_observe(squad.current_tile)
+	if not is_spotted:
+		spotted_enemy_units[for_team].erase(squad)
+		return
+		
+	spotted_enemy_units[for_team].append(squad)
+	
+func remove_squad_spotted(squad:BaseSquad):
+	for team in spotted_enemy_units.keys():
+		if squad.team != team:
+			spotted_enemy_units[team].erase(squad)
 		
 func _on_finish_travel(squad, last_id, current_id):
 	pass
@@ -1156,7 +1194,10 @@ func _on_squad_dead(squad :BaseSquad, data :SquadData):
 	
 	squad.update_spotting()
 	squad.spotting_area = []
-	update_tile_visibility(squad)
+	
+	var visibility_changes :Dictionary = update_team_tile_visibility(squad)
+	update_current_player_fog_of_war(visibility_changes, squad)
+	remove_squad_spotted(squad)
 	
 	if squads.has(squad):
 		squads.erase(squad)

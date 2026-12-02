@@ -145,6 +145,7 @@ func set_hidden(v :bool):
 	_hidden = v
 	_current_visible = not _hidden
 
+# dont use as spotting things!
 func is_current_visible() -> bool:
 	return _current_visible
 
