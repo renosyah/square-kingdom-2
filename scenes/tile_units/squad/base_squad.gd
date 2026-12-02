@@ -34,10 +34,11 @@ const death_sounds = [
 	preload("res://assets/sounds/death/dead_1.wav"),
 	preload("res://assets/sounds/death/dead_2.wav"),
 	preload("res://assets/sounds/death/dead_3.wav"),
+	preload("res://assets/sounds/memes/gila_kamu_3.wav"),
 	preload("res://assets/sounds/death/dead_4.wav"),
 	preload("res://assets/sounds/death/dead_5.wav"),
 	preload("res://assets/sounds/memes/wilhem_scream.wav"),
-	preload("res://assets/sounds/memes/gila_kamu_1.wav")
+	preload("res://assets/sounds/memes/gila_kamu_1.wav"),
 ]
 
 const MIN_MELEE_SPEED = 0.11

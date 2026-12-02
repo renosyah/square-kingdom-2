@@ -5,7 +5,7 @@
 
 [node name="ground" type="Node2D"]
 script = ExtResource( 1 )
-target_image = NodePath("Sprite2")
+target_image = NodePath("Sprite/Sprite2")
 
 [node name="Sprite" type="ColorRect" parent="."]
 anchor_left = 0.5
@@ -20,7 +20,7 @@ rect_min_size = Vector2( 10, 10 )
 mouse_filter = 2
 color = Color( 0.0313726, 0.407843, 0, 1 )
 
-[node name="Sprite2" type="TextureRect" parent="."]
+[node name="Sprite2" type="TextureRect" parent="Sprite"]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5

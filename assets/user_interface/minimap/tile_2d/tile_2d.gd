@@ -13,3 +13,6 @@ func _ready():
 	
 	if _target_image:
 		_target_image.rect_rotation = tile_rotation_degree
+
+func set_visibility(visible :bool):
+	pass

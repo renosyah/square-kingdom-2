@@ -69,6 +69,15 @@ func get_spawned_object(obj):
 		
 	return _spawned_object[obj]
 	
+func get_tiles_instances():
+	return _spawned_tiles.values()
+	
+func get_spawned_tile(tile :Vector2):
+	if not _spawned_tiles.has(tile):
+		return null
+		
+	return _spawned_tiles[tile]
+	
 func _on_batch_spawner_on_spawn(data :TileMapData):
 	_spawned_tiles[data.id] = _spawn_tile(data)
 	
