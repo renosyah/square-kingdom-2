@@ -145,6 +145,7 @@ func _perform_range_attack():
 		
 		_siege_engine.tile_target = enemy.current_tile
 		_siege_engine.target_position = enemy.global_position
+		_siege_engine.is_target_visible = enemy.visible
 		_siege_engine.attack()
 
 func update_spotting():

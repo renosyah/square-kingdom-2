@@ -33,6 +33,7 @@ func _on_bolt_shot():
 	bolt.translation = ammo.global_position
 	bolt.to = target_position + Vector3.ONE * rand_range(-0.5,0.5)
 	bolt.launch()
+	bolt.visible = squad.visible or is_target_visible
 	
 func _on_projectile_launched():
 	iddle = true

@@ -28,6 +28,7 @@ func _on_boulder_lob():
 	boulder.translation = ammo.global_position
 	boulder.to = target_position + Vector3.ONE * rand_range(-0.5,0.5)
 	boulder.launch()
+	boulder.visible = squad.visible or is_target_visible
 	
 func _on_projectile_launched():
 	iddle = true

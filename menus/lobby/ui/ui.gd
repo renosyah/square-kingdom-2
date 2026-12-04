@@ -287,6 +287,7 @@ func _on_host_ready():
 	Global.change_scene("res://menus/gameplay/client/client.tscn", true, idx)
 	
 func _on_battle_pressed():
+	battle.disabled = true
 	var idx = idx_bg_desert.pick_random() if Global.biom == 1 else idx_bg.pick_random()
 	Global.change_scene("res://menus/gameplay/host/host.tscn", true, idx)
 	

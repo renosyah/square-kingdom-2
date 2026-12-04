@@ -10,6 +10,7 @@ var squad
 var iddle :bool = true
 var tile_target :Vector2
 var target_position :Vector3
+var is_target_visible :bool
 
 var _combat_sound :AudioStreamPlayer3D
 var _current_anim_walk :String
