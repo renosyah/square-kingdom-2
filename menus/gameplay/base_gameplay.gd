@@ -549,7 +549,7 @@ func setup_base(p :PlayerData, tile_id :Vector2, size :int, fort_type :int, gate
 					guard_tower.current_tile = id
 					guard_tower.color_idx = p.color_idx
 					guard_tower.team = p.team
-					guard_tower.spotting_range -= 2
+					guard_tower.spotting_range = 2
 					tower_datas.append(guard_tower)
 					
 			"gate":
@@ -838,7 +838,7 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 	squad.melee_attack_speed = data.melee_attack_speed()
 	squad.range_attack_speed = data.range_attack_speed()
 	squad.formation_density = data.formation_density
-	squad.spotting_range = data.spotting_range + 1
+	squad.spotting_range = data.view_range()
 	squad.attack_range = data.attack_range()
 	
 	# apply debuf, 50% slower attack speed

@@ -256,6 +256,12 @@ func heal_amount() -> int:
 	
 	return int(clamp(_heal_amount, 5, _member_hp))
 
+func view_range() -> int:
+	var base:int = 3
+	base += EntityIndex.head_armors_stats[member_headgear_idx]['view']
+	base += 1 if is_mounted else 0
+	return int(max(base, 1)) # prevent less than 1
+
 func from_dictionary(_data : Dictionary):
 	.from_dictionary(_data)
 	scene_idx = _data.get("a", 0)
