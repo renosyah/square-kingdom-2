@@ -1,0 +1,21 @@
+[remap]
+
+importer="wavefront_obj"
+type="Mesh"
+path="res://.import/detail_forestA.obj-9d1b9e4eb20958ac5e04ba6d8df72be9.mesh"
+
+[deps]
+
+files=[ "res://.import/detail_forestA.obj-9d1b9e4eb20958ac5e04ba6d8df72be9.mesh" ]
+
+source_file="res://scenes/tiles/models/detail_forestA.obj"
+dest_files=[ "res://.import/detail_forestA.obj-9d1b9e4eb20958ac5e04ba6d8df72be9.mesh", "res://.import/detail_forestA.obj-9d1b9e4eb20958ac5e04ba6d8df72be9.mesh" ]
+
+[params]
+
+scale_mesh=Vector3( 1, 1, 1 )
+offset_mesh=Vector3( 0, 0, 0 )
+optimize_mesh_flags=4286
+generate_tangents=true
+vertex_cache_optimization=true
+octahedral_compression=true

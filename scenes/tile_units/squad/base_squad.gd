@@ -41,8 +41,8 @@ const death_sounds = [
 	preload("res://assets/sounds/memes/gila_kamu_1.wav"),
 ]
 
-const MIN_MELEE_SPEED = 0.11
-const MIN_RANGE_SPEED = 0.12
+const MIN_MELEE_SPEED = 0.21
+const MIN_RANGE_SPEED = 0.22
 const MIN_MOVE_SPEED = 0.14
 const MAX_MELEE_SPEED = 3.0
 const MAX_RANGE_SPEED = 5.0

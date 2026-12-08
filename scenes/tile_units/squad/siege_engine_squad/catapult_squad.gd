@@ -27,7 +27,7 @@ func _release_the_bee(center_tile_id :Vector2):
 		b.unit_position = unit_position
 		b.duration = 25
 		b.apply_once = true
-		b.connect("on_target_affected", self, "_on_target_affected")
+		b.connect("on_target_affected", Global.current_root, "_on_target_affected_by_bees")
 		Global.current_root.add_child(b)
 
 func _spawn_bee_particle(at :Vector3):
@@ -38,10 +38,3 @@ func _spawn_bee_particle(at :Vector3):
 	Global.current_root.add_child(b)
 	b.translation = at
 
-func _on_target_affected(squad):
-	squad.set_modifiers([
-		[modifier_melee_speed, -0.25, 10, 0],
-		[modifier_range_speed,  -0.25, 10, 0],
-		[modifier_move_speed,  -0.25, 10, 0],
-		[modifier_damage_receive, 0.25, 10, 2],
-	])

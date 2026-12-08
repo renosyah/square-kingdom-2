@@ -1,32 +1,11 @@
 extends Node
-class_name CampaignMapGeneration
+class_name CampaignMapSettlement
 
 const CITY = "city"
 const VILLAGE = "village"
 const FORT = "fort"
 
-static func convert_to_terrain_map(tiles: Array, map_size: int) -> Array:
-	var dimension = map_size * 2 + 1
-	var terrain_map = []
-
-	for y in range(dimension):
-		var row = []
-		for x in range(dimension):
-			row.append(-1)
-		terrain_map.append(row)
-		
-	# Populate using tile coordinates.
-	for i in tiles:
-		var tile :TileMapData = i
-		
-		var x = int(tile.id.x) + map_size
-		var y = int(tile.id.y) + map_size
-		
-		terrain_map[y][x] = tile.scene_idx
-
-	return terrain_map
-	
-static func generate_settlements(terrain_map: Array) -> Array:
+func generate_settlements(terrain_map: Array) -> Array:
 	var settlements = []
 	var occupied = []
 
@@ -37,8 +16,7 @@ static func generate_settlements(terrain_map: Array) -> Array:
 
 	return settlements
 
-
-static func _place_multiple(terrain_map: Array, kind: String,
+func _place_multiple(terrain_map: Array, kind: String,
 		amount: int, min_distance: int,
 		occupied: Array, settlements: Array) -> void:
 
@@ -55,7 +33,7 @@ static func _place_multiple(terrain_map: Array, kind: String,
 		settlements.append(location)
 
 
-static func _find_best_location(terrain_map: Array, kind: String,
+func _find_best_location(terrain_map: Array, kind: String,
 		occupied: Array, min_distance: int) -> Dictionary:
 
 	var height = terrain_map.size()
@@ -101,7 +79,7 @@ static func _find_best_location(terrain_map: Array, kind: String,
 	return best_location
 
 
-static func _analyze_tile(terrain_map: Array, x: int, y: int) -> Dictionary:
+func _analyze_tile(terrain_map: Array, x: int, y: int) -> Dictionary:
 	var width = terrain_map[0].size()
 	var height = terrain_map.size()
 
@@ -157,7 +135,7 @@ static func _analyze_tile(terrain_map: Array, x: int, y: int) -> Dictionary:
 	}
 
 
-static func _is_valid_location(kind: String, info: Dictionary) -> bool:
+func _is_valid_location(kind: String, info: Dictionary) -> bool:
 	var land = info.land_neighbors
 	var coastal = info.is_coastal
 
@@ -178,7 +156,7 @@ static func _is_valid_location(kind: String, info: Dictionary) -> bool:
 	return false
 
 
-static func _calculate_score(kind: String, terrain: int,
+func _calculate_score(kind: String, terrain: int,
 		info: Dictionary) -> float:
 
 	var score = 0.0
@@ -200,7 +178,7 @@ static func _calculate_score(kind: String, terrain: int,
 	return score
 
 
-static func _has_enough_distance(pos: Vector2, occupied: Array,
+func _has_enough_distance(pos: Vector2, occupied: Array,
 		min_distance: int) -> bool:
 
 	for other in occupied:

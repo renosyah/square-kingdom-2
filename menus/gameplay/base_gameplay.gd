@@ -38,6 +38,13 @@ func _notification(what):
 			return
 			
 func on_back_pressed():
+	is_end = true
+	
+	if is_server:
+		rpc("_on_end", 0)
+		return
+		
+	# client? just leave
 	NetworkLobbyManager.leave()
 	
 func _on_leave():
@@ -615,7 +622,8 @@ func on_end(team :int):
 	Global.is_win = (current_player.team == team)
 	ui.hide_ui()
 	
-	yield(get_tree().create_timer(5),"timeout")
+	if team != 0:
+		yield(get_tree().create_timer(5),"timeout")
 	
 	Global.current_root = null
 	Global.change_scene("res://menus/battle_result/battle_result.tscn", true, 7 if Global.is_win else 8)
@@ -1513,8 +1521,20 @@ remotesync func _drop_grenade(at_tile :Vector2, time :float):
 		
 	_grenades.clear()
 
+# for trebs fire damage
+func _on_target_affected_by_fire(squad :BaseSquad):
+	var damage :int = int(rand_range(12,16))
+	var members :Array = squad.get_members(true)
+	for idx in members.size():
+		squad.take_damage(damage, idx, get_path())
 
-
+func _on_target_affected_by_bees(squad :BaseSquad):
+	squad.set_modifiers([
+		[squad.modifier_melee_speed, -0.25, 10, 0],
+		[squad.modifier_range_speed,  -0.25, 10, 0],
+		[squad.modifier_move_speed,  -0.25, 10, 0],
+		[squad.modifier_damage_receive, 0.25, 10, 2],
+	])
 
 
 

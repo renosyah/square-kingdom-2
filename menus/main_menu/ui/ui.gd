@@ -118,7 +118,7 @@ func _on_unit_pressed():
 	Global.change_scene("res://menus/unit_edit/unit_edit.tscn", false)
 
 func _on_campaign_pressed():
-	Global.change_scene("res://menus/campaign/campaign.tscn", true)
+	Global.change_scene("res://menus/campaign/menus/setup/setup.tscn", true)
 
 func _on_Timer_timeout():
 	timer.start()

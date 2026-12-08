@@ -1,15 +1,13 @@
 extends Node
 
+const village_scene = preload("res://menus/campaign/scenes/village.tscn")
+
 onready var tile_map = $editable_tile_map
 onready var movable_camera = $movable_camera
 onready var ui = $ui
 
 onready var setting :SettingData = Global.setting_data
-
-onready var current_tile_map_manifest_data :TileMapFileManifest = GlobalCampaign.current_tile_map_manifest_data
-onready var current_tile_map_file_data :TileMapFileData = GlobalCampaign.current_tile_map_file_data
-onready var current_tile_map_settlements :Array = GlobalCampaign.current_tile_map_settlements
-onready var current_tile_map_trees :Array = GlobalCampaign.current_tile_map_trees
+onready var map_data :CampaignMapData = GlobalCampaign.map_data
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -40,7 +38,7 @@ func on_back_pressed():
 	Global.change_scene("res://menus/main_menu/main_menu.tscn", true)
 	
 func _setup_ui():
-	var map_size = current_tile_map_manifest_data.map_size
+	var map_size = map_data.manifest_data.map_size
 	ui.movable_camera_ui.target = movable_camera
 	ui.movable_camera_ui.camera_limit_bound = Vector3(map_size, 0, map_size)
 	ui.movable_camera_ui.center_pos = tile_map.global_position
@@ -52,27 +50,33 @@ func _setup_ui():
 	ui.movable_camera_minimap.center_pos = tile_map.global_position
 	
 	movable_camera.translation = Vector3(0, 3, 0)
-	movable_camera.rotation_degrees.y = 45
+	#movable_camera.rotation_degrees.y = 45
 	
 func _setup_map():
 	tile_map.biom = 0
 	tile_map.tile_scenes = TileIndex.tiles
-	tile_map.load_data_map(current_tile_map_file_data)
+	tile_map.load_data_map(map_data.file_data)
 	
+	ui.minimap.tile_rotation_degree = 0
 	ui.minimap.biom = 0
 	ui.minimap.tile_scenes = TileIndex.tiles2d
-	ui.minimap.load_data_map(current_tile_map_file_data)
+	ui.minimap.load_data_map(map_data.file_data)
 
 func _on_editable_tile_map_on_map_ready():
 	Global.hide_transition()
 	
-	for settlement in current_tile_map_settlements:
+	for settlement in map_data.settlements:
 		var old = tile_map.get_tile(settlement['position'])
-		old.scene_idx = 12 # road
+		old.scene_idx = 15
 		tile_map.update_spawned_tile(old)
 		
-	var trees_idx = TileIndex.tile_names[TileIndex.trees]
-	for tree in current_tile_map_trees:
+		var tile = tile_map.get_tile_instance(settlement['position'])
+		var village = village_scene.instance()
+		add_child(village)
+		village.translation = tile.translation
+		
+	var trees_idx = [13, 14]
+	for tree in map_data.trees:
 		var old = tile_map.get_tile(tree['position'])
 		old.scene_idx = trees_idx.pick_random()
 		tile_map.update_spawned_tile(old)

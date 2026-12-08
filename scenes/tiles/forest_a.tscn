@@ -1,0 +1,29 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://scenes/tiles/mud.gd" type="Script" id=1]
+[ext_resource path="res://scenes/tiles/models/tile_ground.obj" type="ArrayMesh" id=2]
+[ext_resource path="res://scenes/tiles/materials/grass_material.tres" type="Material" id=3]
+[ext_resource path="res://scenes/tiles/materials/ground_material.tres" type="Material" id=4]
+[ext_resource path="res://scenes/tiles/models/detail_forestA.obj" type="ArrayMesh" id=5]
+[ext_resource path="res://scenes/tiles/materials/wood_material.tres" type="Material" id=6]
+[ext_resource path="res://scenes/tiles/materials/rock_material.tres" type="Material" id=7]
+
+[node name="sand" type="Spatial"]
+script = ExtResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0 )
+cast_shadow = 0
+mesh = ExtResource( 2 )
+software_skinning_transform_normals = false
+material/0 = ExtResource( 3 )
+material/1 = ExtResource( 4 )
+
+[node name="tree_tropic" type="MeshInstance" parent="MeshInstance"]
+transform = Transform( 0.447474, 0, -0.399709, 0, 0.6, 0, 0.399709, 0, 0.447474, -0.0586913, 0.163915, 0.0265045 )
+mesh = ExtResource( 5 )
+skeleton = NodePath("../..")
+software_skinning_transform_normals = false
+material/0 = ExtResource( 3 )
+material/1 = ExtResource( 6 )
+material/2 = ExtResource( 7 )

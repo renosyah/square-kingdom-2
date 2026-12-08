@@ -74,7 +74,7 @@ margin_bottom = 236.0
 rect_min_size = Vector2( 200, 60 )
 size_flags_horizontal = 4
 custom_fonts/font = ExtResource( 1 )
-text = "Main Menu"
+text = "End Battle"
 
 [node name="MarginContainer5" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
 margin_top = 240.0
@@ -90,7 +90,7 @@ margin_bottom = 320.0
 rect_min_size = Vector2( 180, 52 )
 size_flags_horizontal = 4
 custom_fonts/font = ExtResource( 1 )
-text = "Close"
+text = "Back"
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
 margin_top = 324.0

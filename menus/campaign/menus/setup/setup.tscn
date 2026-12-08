@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://menus/campaign/menus/setup/setup.gd" type="Script" id=1]
+[ext_resource path="res://addons/custom_tile_map/scenes/editable_tile_map/editable_tile_map.tscn" type="PackedScene" id=3]
+[ext_resource path="res://menus/campaign/menus/setup/ui/ui.tscn" type="PackedScene" id=4]
+[ext_resource path="res://assets/camera/movable_camera.tscn" type="PackedScene" id=5]
+[ext_resource path="res://assets/enviroment/outside_enviroment.tscn" type="PackedScene" id=6]
+
+[node name="setup" type="Node"]
+script = ExtResource( 1 )
+
+[node name="movable_camera" parent="." instance=ExtResource( 5 )]
+
+[node name="enviroment" parent="." instance=ExtResource( 6 )]
+
+[node name="editable_tile_map" parent="." instance=ExtResource( 3 )]
+
+[node name="ui" parent="." instance=ExtResource( 4 )]
+
+[connection signal="on_map_ready" from="editable_tile_map" to="." method="_on_editable_tile_map_on_map_ready"]
+[connection signal="on_tile_updated" from="editable_tile_map" to="." method="_on_editable_tile_map_on_tile_updated"]
+[connection signal="back" from="ui" to="." method="_on_ui_back"]
+[connection signal="create" from="ui" to="." method="_on_ui_create"]
+[connection signal="generate" from="ui" to="." method="_on_ui_generate"]

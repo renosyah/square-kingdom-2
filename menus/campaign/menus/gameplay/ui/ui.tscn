@@ -1,6 +1,6 @@
 [gd_scene load_steps=12 format=2]
 
-[ext_resource path="res://menus/campaign/ui/ui.gd" type="Script" id=1]
+[ext_resource path="res://menus/campaign/menus/gameplay/ui/ui.gd" type="Script" id=1]
 [ext_resource path="res://assets/camera/movable_camera_ui.tscn" type="PackedScene" id=2]
 [ext_resource path="res://assets/user_interface/fonts/montserrat_eb_16.tres" type="DynamicFont" id=3]
 [ext_resource path="res://assets/user_interface/minimap/minimap.tscn" type="PackedScene" id=4]

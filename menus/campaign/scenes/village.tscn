@@ -1,0 +1,94 @@
+[gd_scene load_steps=13 format=2]
+
+[ext_resource path="res://scenes/buildings/house/village_house_2.obj" type="ArrayMesh" id=1]
+[ext_resource path="res://scenes/buildings/house/village_house_1.obj" type="ArrayMesh" id=2]
+[ext_resource path="res://scenes/buildings/camp/barrel_1.obj" type="ArrayMesh" id=3]
+[ext_resource path="res://scenes/buildings/camp/barrel_2.obj" type="ArrayMesh" id=4]
+[ext_resource path="res://scenes/tiles/materials/city_road_material.tres" type="Material" id=5]
+[ext_resource path="res://scenes/tiles/materials/wood_material_darker.tres" type="Material" id=6]
+[ext_resource path="res://scenes/tiles/materials/water_material.tres" type="Material" id=7]
+[ext_resource path="res://scenes/tiles/materials/wood_material.tres" type="Material" id=8]
+[ext_resource path="res://scenes/equipment/material/iron.tres" type="Material" id=9]
+[ext_resource path="res://scenes/tiles/materials/rock_material.tres" type="Material" id=10]
+[ext_resource path="res://assets/squad_path_indicator/path_indicator.obj" type="ArrayMesh" id=11]
+[ext_resource path="res://scenes/tiles/materials/white_trail_material.tres" type="Material" id=12]
+
+[node name="village" type="Spatial"]
+
+[node name="MeshInstance" type="Spatial" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0 )
+
+[node name="MeshInstance" type="MeshInstance" parent="MeshInstance"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0 )
+visible = false
+cast_shadow = 0
+mesh = ExtResource( 11 )
+software_skinning_transform_normals = false
+material/0 = ExtResource( 12 )
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="camp_1" type="Spatial" parent="MeshInstance"]
+transform = Transform( 0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.0895736, 0.239216, -0.24677 )
+
+[node name="tent" type="MeshInstance" parent="MeshInstance/camp_1"]
+transform = Transform( -4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0.223747, -0.165833 )
+cast_shadow = 0
+mesh = ExtResource( 2 )
+software_skinning_transform_normals = false
+material/0 = ExtResource( 5 )
+material/1 = ExtResource( 6 )
+material/2 = ExtResource( 8 )
+material/3 = ExtResource( 10 )
+
+[node name="barrel2" type="MeshInstance" parent="MeshInstance/camp_1"]
+transform = Transform( -4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.258559, 0.00667617, -0.716083 )
+cast_shadow = 0
+mesh = ExtResource( 4 )
+software_skinning_transform_normals = false
+material/0 = ExtResource( 8 )
+material/1 = ExtResource( 9 )
+material/2 = ExtResource( 7 )
+
+[node name="camp_2" type="Spatial" parent="MeshInstance"]
+transform = Transform( 0.0525069, 0, 0.295369, 0, 0.3, 0, -0.295369, 0, 0.0525069, -0.260061, 0.239, 0.0802526 )
+
+[node name="tent" type="MeshInstance" parent="MeshInstance/camp_2"]
+transform = Transform( -4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0.223747, -0.165833 )
+cast_shadow = 0
+mesh = ExtResource( 1 )
+software_skinning_transform_normals = false
+material/0 = ExtResource( 5 )
+material/1 = ExtResource( 6 )
+material/2 = ExtResource( 8 )
+
+[node name="barrel2" type="MeshInstance" parent="MeshInstance/camp_2"]
+transform = Transform( -4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.258559, 0.00667617, 0.395893 )
+cast_shadow = 0
+mesh = ExtResource( 3 )
+software_skinning_transform_normals = false
+material/0 = ExtResource( 8 )
+material/1 = ExtResource( 9 )
+
+[node name="camp_3" type="Spatial" parent="MeshInstance"]
+transform = Transform( 0.13414, 0, -0.26834, 0, 0.3, 0, 0.26834, 0, 0.13414, 0.224399, 0.239, 0.184848 )
+
+[node name="tent" type="MeshInstance" parent="MeshInstance/camp_3"]
+transform = Transform( -5.96046e-08, 0, 1, 0, 1, 0, -1, 0, -5.96046e-08, 5.96046e-08, 0.223747, -0.165833 )
+cast_shadow = 0
+mesh = ExtResource( 2 )
+software_skinning_transform_normals = false
+material/0 = ExtResource( 5 )
+material/1 = ExtResource( 6 )
+material/2 = ExtResource( 8 )
+material/3 = ExtResource( 10 )
+
+[node name="barrel2" type="MeshInstance" parent="MeshInstance/camp_3"]
+transform = Transform( -4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.258559, 0.00667617, -0.716083 )
+cast_shadow = 0
+mesh = ExtResource( 4 )
+software_skinning_transform_normals = false
+material/0 = ExtResource( 8 )
+material/1 = ExtResource( 9 )
+material/2 = ExtResource( 7 )

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://assets/user_interface/icons/close.png" type="Texture" id=1]
 [ext_resource path="res://assets/user_interface/fonts/montserrat_eb_28.tres" type="DynamicFont" id=2]
@@ -6,6 +6,8 @@
 [ext_resource path="res://assets/user_interface/army_cards/popup_display_army_card/popup_display_army_card.gd" type="Script" id=4]
 [ext_resource path="res://assets/user_interface/fonts/montserrat_eb_16.tres" type="DynamicFont" id=5]
 [ext_resource path="res://assets/user_interface/icons/dice.png" type="Texture" id=6]
+[ext_resource path="res://assets/user_interface/icons/modifier_effect/fist_up.png" type="Texture" id=7]
+[ext_resource path="res://assets/user_interface/icons/dead.png" type="Texture" id=8]
 
 [sub_resource type="StyleBoxFlat" id=1]
 bg_color = Color( 0.458824, 0.458824, 0.458824, 1 )
@@ -127,7 +129,6 @@ margin_left = 18.0
 margin_top = 12.0
 margin_right = 846.0
 margin_bottom = 306.0
-rect_clip_content = false
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = SubResource( 4 )
@@ -140,7 +141,7 @@ mouse_filter = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 custom_constants/hseparation = 6
-columns = 5
+columns = 4
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
 margin_top = 398.0
@@ -151,11 +152,28 @@ mouse_filter = 2
 custom_constants/margin_top = 12
 custom_constants/margin_bottom = 12
 
-[node name="roll" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2"]
-margin_left = 330.0
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2"]
 margin_top = 12.0
-margin_right = 530.0
+margin_right = 860.0
 margin_bottom = 72.0
+alignment = 1
+
+[node name="roll_negative" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer"]
+margin_left = 126.0
+margin_right = 326.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 200, 60 )
+size_flags_horizontal = 4
+size_flags_vertical = 0
+custom_fonts/font = ExtResource( 5 )
+text = "Roll Debuff"
+icon = ExtResource( 8 )
+expand_icon = true
+
+[node name="roll" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer"]
+margin_left = 330.0
+margin_right = 530.0
+margin_bottom = 60.0
 rect_min_size = Vector2( 200, 60 )
 size_flags_horizontal = 4
 size_flags_vertical = 0
@@ -164,5 +182,19 @@ text = "Randomize"
 icon = ExtResource( 6 )
 expand_icon = true
 
+[node name="roll_positive" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer"]
+margin_left = 534.0
+margin_right = 734.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 200, 60 )
+size_flags_horizontal = 4
+size_flags_vertical = 0
+custom_fonts/font = ExtResource( 5 )
+text = "Roll Buff"
+icon = ExtResource( 7 )
+expand_icon = true
+
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/close" to="." method="_on_close_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/roll" to="." method="_on_roll_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/roll_negative" to="." method="_on_roll_negative_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/roll" to="." method="_on_roll_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/roll_positive" to="." method="_on_roll_positive_pressed"]

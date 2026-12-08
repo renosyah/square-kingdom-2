@@ -15,22 +15,25 @@ const tile_names = {
 }
 
 const tiles = [
-	preload("res://scenes/tiles/ground.tscn"),
-	preload("res://scenes/tiles/mud.tscn"),
-	preload("res://scenes/tiles/road.tscn"),
-	preload("res://scenes/tiles/sand.tscn"),
-	preload("res://scenes/tiles/water.tscn"),
+	preload("res://scenes/tiles/ground.tscn"),#0
+	preload("res://scenes/tiles/mud.tscn"),#1
+	preload("res://scenes/tiles/road.tscn"),#2
+	preload("res://scenes/tiles/sand.tscn"),#3
+	preload("res://scenes/tiles/water.tscn"),#4
 	
-	preload("res://scenes/tiles/tree_1.tscn"),
-	preload("res://scenes/tiles/tree_2.tscn"),
-	preload("res://scenes/tiles/tree_3.tscn"),
-	preload("res://scenes/tiles/tree_4.tscn"),
+	preload("res://scenes/tiles/tree_1.tscn"),#5
+	preload("res://scenes/tiles/tree_2.tscn"),#6
+	preload("res://scenes/tiles/tree_3.tscn"),#7
+	preload("res://scenes/tiles/tree_4.tscn"),#8
 	
-	preload("res://scenes/tiles/rock_1.tscn"),
-	preload("res://scenes/tiles/rock_2.tscn"),
-	preload("res://scenes/tiles/rock_3.tscn"),
+	preload("res://scenes/tiles/rock_1.tscn"),#9
+	preload("res://scenes/tiles/rock_2.tscn"),#10
+	preload("res://scenes/tiles/rock_3.tscn"),#11
 	
-	preload("res://scenes/tiles/stone_road.tscn")
+	preload("res://scenes/tiles/stone_road.tscn"),#12
+	preload("res://scenes/tiles/forest_a.tscn"),#13
+	preload("res://scenes/tiles/forest_b.tscn"),#14
+	preload("res://scenes/tiles/ground.tscn"),#15
 ]
 
 const tiles2d = [
@@ -49,7 +52,10 @@ const tiles2d = [
 	preload("res://assets/user_interface/minimap/tile_2d/rock.tscn"),
 	preload("res://assets/user_interface/minimap/tile_2d/rock.tscn"),
 	
-	preload("res://assets/user_interface/minimap/tile_2d/stone_road.tscn")
+	preload("res://assets/user_interface/minimap/tile_2d/stone_road.tscn"),
+	preload("res://assets/user_interface/minimap/tile_2d/tree.tscn"),
+	preload("res://assets/user_interface/minimap/tile_2d/tree.tscn"),
+	preload("res://assets/user_interface/minimap/tile_2d/stone_road.tscn"),
 	
 	
 ]

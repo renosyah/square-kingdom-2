@@ -37,3 +37,21 @@ func _on_roll_pressed():
 		
 	display()
 	emit_signal("cards_updated")
+
+
+func _on_roll_negative_pressed():
+	var c = ArmyCardData.new()
+	c.generate_card([], false)
+	army_cards.append(c)
+	
+	display()
+	emit_signal("cards_updated")
+
+
+func _on_roll_positive_pressed():
+	var c = ArmyCardData.new()
+	c.generate_card([], true)
+	army_cards.append(c)
+	
+	display()
+	emit_signal("cards_updated")

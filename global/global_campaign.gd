@@ -1,67 +1,61 @@
 extends Node
 
+onready var settlement :CampaignMapSettlement = CampaignMapSettlement.new()
+onready var tree :CampaignMapTree = CampaignMapTree.new()
+onready var companyTool :CampaignCompanyTool = CampaignCompanyTool.new()
+
 func _ready():
-	create_tile_map()
-
-##########################################  selected map  ############################################
-
-var current_tile_map_manifest_data :TileMapFileManifest
-var current_tile_map_file_data :TileMapFileData
-var current_tile_map_settlements :Array
-var current_tile_map_trees :Array
-
-func create_tile_map():
-	var _seed = rand_range(-100, 100)
-	current_tile_map_manifest_data = TileMapFileManifest.new()
-	current_tile_map_manifest_data.map_size = 16
-	
-	current_tile_map_file_data = TileMapUtils.generate_empty_tile_map(
-		current_tile_map_manifest_data.map_size, 1
-	)
-	var blocked = []
-	
-	var noise = OpenSimplexNoise.new()
-	noise.seed = _seed
 	noise.octaves = 2
 	noise.period = 8.0
 	noise.persistence = 0.5
 	noise.lacunarity = 2.0
+	
+	generate_grand_map()
 
-	for i in current_tile_map_file_data.tiles:
+##########################################  selected map  ############################################
+
+var map_seed :int = rand_range(-100, 100)
+var rng = RandomNumberGenerator.new()
+var map_data :CampaignMapData = CampaignMapData.new()
+var noise = OpenSimplexNoise.new()
+
+func generate_grand_map():
+	rng.seed = map_seed
+	noise.seed = map_seed
+	
+	map_data.manifest_data = TileMapFileManifest.new()
+	map_data.manifest_data.map_size = 16
+	
+	map_data.file_data = TileMapUtils.generate_empty_tile_map(
+		map_data.manifest_data.map_size, 1
+	)
+	var blocked = []
+	
+	for i in map_data.file_data.tiles:
 		var x :TileMapData = i
 		x.scene_idx = _get_tile_type(noise, x.id)
 		if x.scene_idx == TileIndex.tile_names[TileIndex.water]:
 			blocked.append(x.id)
 			
-	var terrain_map = CampaignMapGeneration.convert_to_terrain_map(
-		current_tile_map_file_data.tiles, 
-		current_tile_map_manifest_data.map_size
+	var terrain_map = CampaignUtils.convert_to_terrain_map(
+		map_data.file_data.tiles, 
+		map_data.manifest_data.map_size
 	)
 	
-	create_settlements(terrain_map)
-	create_trees(terrain_map, current_tile_map_settlements, _seed)
+	map_data.settlements = settlement.generate_settlements(terrain_map)
+	map_data.trees = tree.generate_trees(rng, terrain_map, map_data.settlements)
 	
 func _get_tile_type(noise, tile :Vector2) -> int:
 	var value = noise.get_noise_2d(tile.x, tile.y)
-	if value < -0.15:
+	if value < -0.20:
 		return TileIndex.tile_names[TileIndex.water]
-	elif value < -0.10:
+	elif value < -0.18:
 		return TileIndex.tile_names[TileIndex.sand]
-	elif value > 0.25:
+	elif value > 0.10:
 		return TileIndex.tile_names[TileIndex.ground]
 		
 	return TileIndex.tile_names[TileIndex.sand]
-	
-func create_settlements(terrain_map):
-	current_tile_map_settlements = CampaignMapGeneration.generate_settlements(terrain_map)
-	
-func create_trees(terrain_map, settlements, _seed):
-	var rng = RandomNumberGenerator.new()
-	rng.seed = _seed
-	
-	var trees_idx = TileIndex.tile_names[TileIndex.trees]
-	var cmt = CampaignMapTree.new()
-	current_tile_map_trees = cmt.generate_trees(rng, terrain_map, settlements)
+
 
 
 

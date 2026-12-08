@@ -52,7 +52,7 @@ func _set_tile_on_fire(center_tile_id :Vector2):
 		b.unit_position = unit_position
 		b.duration = 15
 		b.apply_once = false
-		b.connect("on_target_affected", self, "_on_target_affected")
+		b.connect("on_target_affected", Global.current_root, "_on_target_affected_by_fire")
 		Global.current_root.add_child(b)
 
 func _spawn_fire_particle(at :Vector3):
@@ -60,16 +60,10 @@ func _spawn_fire_particle(at :Vector3):
 		return
 		
 	var f = fire_particle.instance()
+	f.duration = 15
 	Global.current_root.add_child(f)
 	f.translation = at
 	f.is_burning = true
-
-func _on_target_affected(squad):
-	var damage :int = int(rand_range(12,16))
-	var members :Array = squad.get_members(true)
-	for idx in members.size():
-		squad.take_damage(damage, idx, get_path())
-
 
 
 

@@ -10,7 +10,7 @@ func _ready():
 	setting_layout.visible = false
 
 func _on_exit_pressed():
-	confirm_popup.show_popup("Main Menu", "back to main menu?")
+	confirm_popup.show_popup("End Battle", "You will lose, end it?")
 	
 	confirm_popup.visible = true
 	var result = yield(confirm_popup,"confirmed")

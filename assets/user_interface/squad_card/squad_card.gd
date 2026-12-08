@@ -63,6 +63,8 @@ func _ready():
 		var results = yield(squad,"on_squad_member_ready")
 		_members = results[1]
 		update_hurt_color_stats()
+		
+		Global.connect("on_global_tick", self, "_on_global_tick")
 	
 func update_hurt_color_stats():
 	var current_total_hp :int = 0
@@ -89,19 +91,26 @@ func _get_hp_color(hp :int, max_hp: int) -> Color:
 	)
 	
 func _process(delta):
-	_status.texture = null
-	
-	if squad.in_melee_engagement():
-		_status.texture = icon_status[0]
-	if squad.in_range_engagement():
-		_status.texture = icon_status[1]
-	if squad.is_moving():
-		_status.texture = icon_status[2]
-		
 	_not_on_screen.visible = not squad.visible
 	_hurt.color.a = lerp(_hurt.color.a, 0, 5 * delta)
 	_heal.color.a = lerp(_heal.color.a, 0, 2 * delta)
 	
+func _on_global_tick():
+	_status.texture = null
+	_display_status()
+	
+func _display_status():
+	if squad.in_melee_engagement():
+		_status.texture = icon_status[0]
+		return
+		
+	if squad.in_range_engagement():
+		_status.texture = icon_status[1]
+		return
+		
+	if squad.is_moving():
+		_status.texture = icon_status[2]
+		
 func _on_cav_charge_buildup(cav, amount):
 	if amount <= 3:
 		_charge_amount.text = ">".repeat(amount)
