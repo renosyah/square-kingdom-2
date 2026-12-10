@@ -1,8 +1,8 @@
 extends Node
 
-onready var settlement :CampaignMapSettlement = CampaignMapSettlement.new()
-onready var tree :CampaignMapTree = CampaignMapTree.new()
-onready var companyTool :CampaignCompanyTool = CampaignCompanyTool.new()
+var map_seed :int = rand_range(-100, 100)
+var noise = OpenSimplexNoise.new()
+var rng = RandomNumberGenerator.new()
 
 func _ready():
 	noise.octaves = 2
@@ -10,42 +10,115 @@ func _ready():
 	noise.persistence = 0.5
 	noise.lacunarity = 2.0
 	
-	generate_grand_map()
+	SaveLoad.ensure_dir("user://%s/" % campaign_dir)
+	
+	init_save_load()
+	load_campaign_saves()
+	
+##########################################  load save  ############################################
+var save_load_map :SaveLoadImproved
 
-##########################################  selected map  ############################################
+func init_save_load():
+	save_load_map = preload("res://addons/save_load/save_load_improve.tscn").instance()
+	add_child(save_load_map)
+	
+##########################################  campaign data  ############################################
+const campaign_dir = "campaign"
+var campaign_saves :Array = [] # [ CampaignMapData ]
 
-var map_seed :int = rand_range(-100, 100)
-var rng = RandomNumberGenerator.new()
-var map_data :CampaignMapData = CampaignMapData.new()
-var noise = OpenSimplexNoise.new()
+func load_campaign_saves():
+	campaign_saves = []
+	
+	var path = "%s/%s" %[campaign_dir, "campaign.dat"]
+	save_load_map.load_data_async(path, true)
+	var results = yield(save_load_map,"load_done")
+	
+	if not results[0]:
+		return save_campaign_saves()
+		
+	for i in results[1]:
+		var data :CampaignMapData = CampaignMapData.new()
+		data.from_dictionary(i)
+		campaign_saves.append(data)
+		
+func save_campaign_saves():
+	var datas :Array = []
+	
+	for i in campaign_saves:
+		var data :CampaignMapData = i
+		datas.append(data.to_dictionary())
+		
+	var path = "%s/%s" %[campaign_dir, "campaign.dat"]
+	save_load_map.save_data_async(path, datas, true)
+	yield(save_load_map,"save_done")
+	
+##########################################  campaign map ############################################
 
+onready var settlement :CampaignMapSettlement = CampaignMapSettlement.new()
+onready var tree :CampaignMapTree = CampaignMapTree.new()
+onready var current_campaign :CampaignMapData = CampaignMapData.new()
+
+func load_campaign_tile_map_data(data :CampaignMapData):
+	data.file_data = TileMapFileData.new()
+	
+	save_load_map.load_data_async(data.map_file_path, true)
+	var results = yield(save_load_map,"load_done")
+	
+	if not results[0]:
+		return
+		
+	data.file_data.from_dictionary(results[1])
+	
+func save_campaign_tile_map_data(data :CampaignMapData):
+	SaveLoad.ensure_dir("user://%s/%s/" % [campaign_dir, data.campaign_name])
+	
+	data.map_file_path = "%s/%s/map.dat" % [campaign_dir, data.campaign_name]
+	save_load_map.save_data_async(data.map_file_path, data.file_data.to_dictionary(), true)
+	yield(save_load_map,"save_done")
+	
+func delete_campaign(idx :int):
+	var data :CampaignMapData = campaign_saves[idx]
+	var path = "%s/%s/" % [campaign_dir, data.campaign_name]
+	SaveLoad.delete_save(path, true)
+	campaign_saves.remove(idx)
+	yield(save_campaign_saves(),"completed")
+	
 func generate_grand_map():
+	var blocked = []
+	current_campaign.settlements.clear()
+	current_campaign.trees.clear() 
+	
 	rng.seed = map_seed
 	noise.seed = map_seed
+	current_campaign.map_size = 8
 	
-	map_data.manifest_data = TileMapFileManifest.new()
-	map_data.manifest_data.map_size = 16
-	
-	map_data.file_data = TileMapUtils.generate_empty_tile_map(
-		map_data.manifest_data.map_size, 1
+	current_campaign.file_data = TileMapUtils.generate_empty_tile_map(
+		current_campaign.map_size, 1
 	)
-	var blocked = []
 	
-	for i in map_data.file_data.tiles:
+	for i in current_campaign.file_data.tiles:
 		var x :TileMapData = i
-		x.scene_idx = _get_tile_type(noise, x.id)
+		x.scene_idx = _get_tile_type(x.id)
 		if x.scene_idx == TileIndex.tile_names[TileIndex.water]:
 			blocked.append(x.id)
 			
+	for i in current_campaign.file_data.navigations[0]:
+		i.enable = not (i.id in blocked)
+		
 	var terrain_map = CampaignUtils.convert_to_terrain_map(
-		map_data.file_data.tiles, 
-		map_data.manifest_data.map_size
+		current_campaign.file_data.tiles, 
+		current_campaign.map_size
 	)
 	
-	map_data.settlements = settlement.generate_settlements(terrain_map)
-	map_data.trees = tree.generate_trees(rng, terrain_map, map_data.settlements)
+	var settlements = settlement.generate_settlements(terrain_map)
+	for settlement in settlements:
+		current_campaign.settlements[settlement['position']] = settlement.duplicate()
 	
-func _get_tile_type(noise, tile :Vector2) -> int:
+	var trees = tree.generate_trees(rng, terrain_map, settlements)
+	for tree in trees:
+		current_campaign.trees[tree['position']] = tree.duplicate()
+		
+func _get_tile_type(tile :Vector2) -> int:
 	var value = noise.get_noise_2d(tile.x, tile.y)
 	if value < -0.20:
 		return TileIndex.tile_names[TileIndex.water]

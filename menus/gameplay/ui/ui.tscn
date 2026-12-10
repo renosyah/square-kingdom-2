@@ -608,6 +608,7 @@ visible = false
 visible = false
 show_battle_time = true
 
+[connection signal="on_minimap_ready" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer/minimap" to="." method="_on_minimap_on_minimap_ready"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer/cam_rot_reset" to="." method="_on_cam_rot_reset_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/cinematic" to="." method="_on_cinematic_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/score" to="." method="_on_score_pressed"]

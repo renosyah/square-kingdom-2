@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=2]
+[gd_scene load_steps=25 format=2]
 
 [ext_resource path="res://assets/user_interface/minimap/tile_2d/mud.tscn" type="PackedScene" id=1]
 [ext_resource path="res://assets/user_interface/minimap/tile_2d/sand.tscn" type="PackedScene" id=2]
@@ -16,9 +16,22 @@
 [ext_resource path="res://assets/user_interface/fonts/montserrat_eb_16.tres" type="DynamicFont" id=14]
 [ext_resource path="res://assets/user_interface/background/white.png" type="Texture" id=15]
 [ext_resource path="res://assets/user_interface/icons/dice.png" type="Texture" id=16]
+[ext_resource path="res://assets/user_interface/icons/save.png" type="Texture" id=17]
 
 [sub_resource type="StyleBoxFlat" id=5]
 bg_color = Color( 0.113725, 0.376471, 0, 1 )
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color( 1, 1, 1, 1 )
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id=4]
+bg_color = Color( 0, 0.215686, 0.372549, 1 )
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -122,22 +135,22 @@ rect_min_size = Vector2( 24, 0 )
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer"]
 margin_left = 152.0
-margin_right = 788.0
+margin_right = 582.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 24, 0 )
 size_flags_horizontal = 3
 
 [node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer"]
 margin_top = 12.0
-margin_right = 636.0
+margin_right = 430.0
 margin_bottom = 48.0
 custom_fonts/font = ExtResource( 12 )
-text = "Grand Map"
+text = "Campaign Setup"
 
 [node name="next" type="Button" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer"]
-margin_left = 792.0
+margin_left = 586.0
 margin_top = 7.0
-margin_right = 1012.0
+margin_right = 806.0
 margin_bottom = 52.0
 rect_min_size = Vector2( 220, 45 )
 size_flags_vertical = 4
@@ -149,6 +162,32 @@ custom_styles/disabled = SubResource( 5 )
 custom_styles/normal = SubResource( 5 )
 text = "Setup Factions"
 expand_icon = true
+
+[node name="MarginContainer4" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer"]
+margin_left = 810.0
+margin_right = 818.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 8, 0 )
+
+[node name="save" type="Button" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer"]
+margin_left = 822.0
+margin_top = 7.0
+margin_right = 1012.0
+margin_bottom = 52.0
+rect_min_size = Vector2( 190, 45 )
+size_flags_vertical = 4
+custom_fonts/font = ExtResource( 8 )
+custom_styles/hover = SubResource( 4 )
+custom_styles/pressed = SubResource( 4 )
+custom_styles/focus = SubResource( 4 )
+custom_styles/disabled = SubResource( 4 )
+custom_styles/normal = SubResource( 4 )
+text = "Save"
+icon = ExtResource( 17 )
+expand_icon = true
+__meta__ = {
+"_editor_description_": ""
+}
 
 [node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer"]
 margin_left = 1016.0
@@ -163,34 +202,31 @@ margin_bottom = 600.0
 mouse_filter = 2
 size_flags_vertical = 3
 
-[node name="map_option" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer"]
 margin_right = 340.0
 margin_bottom = 536.0
-rect_min_size = Vector2( 340, 0 )
 mouse_filter = 2
 size_flags_horizontal = 2
-script = ExtResource( 7 )
 
-[node name="ColorRect2" type="ColorRect" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option"]
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer"]
 margin_right = 340.0
 margin_bottom = 536.0
 mouse_filter = 2
 size_flags_horizontal = 3
 color = Color( 0.207843, 0.207843, 0.207843, 0.745098 )
 
-[node name="highlight" type="ColorRect" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option"]
-visible = false
+[node name="map_option" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer"]
 margin_right = 340.0
 margin_bottom = 536.0
+rect_min_size = Vector2( 340, 0 )
 mouse_filter = 2
-size_flags_horizontal = 3
-color = Color( 0.537255, 0.537255, 0.537255, 0.792157 )
+script = ExtResource( 7 )
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option"]
 margin_right = 340.0
 margin_bottom = 536.0
 
-[node name="Label3" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer"]
+[node name="Label3" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer"]
 margin_right = 340.0
 margin_bottom = 46.0
 rect_min_size = Vector2( 0, 46 )
@@ -198,14 +234,14 @@ custom_fonts/font = ExtResource( 12 )
 text = "  Map Setting"
 valign = 2
 
-[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer"]
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer"]
 margin_top = 50.0
 margin_right = 340.0
 margin_bottom = 62.0
 rect_min_size = Vector2( 0, 12 )
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer"]
 margin_top = 66.0
 margin_right = 340.0
 margin_bottom = 436.0
@@ -216,7 +252,7 @@ custom_constants/margin_top = 8
 custom_constants/margin_left = 8
 custom_constants/margin_bottom = 8
 
-[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer"]
 margin_left = 8.0
 margin_top = 8.0
 margin_right = 332.0
@@ -224,17 +260,17 @@ margin_bottom = 362.0
 theme = SubResource( 2 )
 scroll_horizontal_enabled = false
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer"]
 margin_right = 300.0
 margin_bottom = 696.0
 mouse_filter = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 margin_right = 300.0
 margin_bottom = 60.0
 
-[node name="edit_seed" type="LineEdit" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer"]
+[node name="edit_seed" type="LineEdit" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer"]
 margin_right = 208.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 180, 60 )
@@ -245,7 +281,7 @@ max_length = 32
 virtual_keyboard_type = 2
 placeholder_text = "Seed"
 
-[node name="button_random_seed" type="Button" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer"]
+[node name="button_random_seed" type="Button" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer"]
 margin_left = 212.0
 margin_right = 272.0
 margin_bottom = 60.0
@@ -253,31 +289,31 @@ rect_min_size = Vector2( 60, 0 )
 icon = ExtResource( 16 )
 expand_icon = true
 
-[node name="MarginContainer4" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer"]
 margin_left = 276.0
 margin_right = 300.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 24, 0 )
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 margin_top = 64.0
 margin_right = 300.0
 margin_bottom = 88.0
 rect_min_size = Vector2( 0, 24 )
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 margin_top = 92.0
 margin_right = 300.0
 margin_bottom = 184.0
 
-[node name="label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer"]
+[node name="label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer"]
 margin_right = 300.0
 margin_bottom = 28.0
 rect_min_size = Vector2( 90, 0 )
 custom_fonts/font = ExtResource( 8 )
 text = "Octave"
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer"]
 margin_top = 32.0
 margin_right = 300.0
 margin_bottom = 92.0
@@ -285,12 +321,12 @@ mouse_filter = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer/MarginContainer"]
 margin_right = 300.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 0, 60 )
 
-[node name="oct_slider" type="HSlider" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
+[node name="oct_slider" type="HSlider" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
 margin_top = 14.0
 margin_right = 230.0
 margin_bottom = 46.0
@@ -305,13 +341,13 @@ min_value = 1.0
 max_value = 9.0
 value = 2.0
 
-[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
 margin_left = 234.0
 margin_right = 258.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 24, 0 )
 
-[node name="oct_label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
+[node name="oct_label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
 margin_left = 262.0
 margin_top = 19.0
 margin_right = 272.0
@@ -319,25 +355,25 @@ margin_bottom = 40.0
 custom_fonts/font = ExtResource( 14 )
 text = "3"
 
-[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
 margin_left = 276.0
 margin_right = 300.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 24, 0 )
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 margin_top = 188.0
 margin_right = 300.0
 margin_bottom = 280.0
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2"]
+[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2"]
 margin_right = 300.0
 margin_bottom = 28.0
 rect_min_size = Vector2( 90, 0 )
 custom_fonts/font = ExtResource( 8 )
 text = "Period"
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2"]
 margin_top = 32.0
 margin_right = 300.0
 margin_bottom = 92.0
@@ -345,12 +381,12 @@ mouse_filter = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2/MarginContainer"]
 margin_right = 300.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 0, 60 )
 
-[node name="period_slider" type="HSlider" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2/MarginContainer/HBoxContainer"]
+[node name="period_slider" type="HSlider" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2/MarginContainer/HBoxContainer"]
 margin_top = 14.0
 margin_right = 229.0
 margin_bottom = 46.0
@@ -366,13 +402,13 @@ max_value = 8.0
 step = 0.1
 value = 4.0
 
-[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2/MarginContainer/HBoxContainer"]
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2/MarginContainer/HBoxContainer"]
 margin_left = 233.0
 margin_right = 257.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 24, 0 )
 
-[node name="period_label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2/MarginContainer/HBoxContainer"]
+[node name="period_label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2/MarginContainer/HBoxContainer"]
 margin_left = 261.0
 margin_top = 19.0
 margin_right = 272.0
@@ -380,25 +416,25 @@ margin_bottom = 40.0
 custom_fonts/font = ExtResource( 14 )
 text = "8"
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2/MarginContainer/HBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2/MarginContainer/HBoxContainer"]
 margin_left = 276.0
 margin_right = 300.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 24, 0 )
 
-[node name="VBoxContainer3" type="VBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+[node name="VBoxContainer3" type="VBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 margin_top = 284.0
 margin_right = 300.0
 margin_bottom = 376.0
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3"]
+[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3"]
 margin_right = 300.0
 margin_bottom = 28.0
 rect_min_size = Vector2( 90, 0 )
 custom_fonts/font = ExtResource( 8 )
 text = "Persistence"
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3"]
 margin_top = 32.0
 margin_right = 300.0
 margin_bottom = 92.0
@@ -406,12 +442,12 @@ mouse_filter = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3/MarginContainer"]
 margin_right = 300.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 0, 60 )
 
-[node name="persistence_slider" type="HSlider" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3/MarginContainer/HBoxContainer"]
+[node name="persistence_slider" type="HSlider" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3/MarginContainer/HBoxContainer"]
 margin_top = 14.0
 margin_right = 214.0
 margin_bottom = 46.0
@@ -427,13 +463,13 @@ max_value = 1.0
 step = 0.001
 value = 0.5
 
-[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3/MarginContainer/HBoxContainer"]
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3/MarginContainer/HBoxContainer"]
 margin_left = 218.0
 margin_right = 242.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 24, 0 )
 
-[node name="persistence_label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3/MarginContainer/HBoxContainer"]
+[node name="persistence_label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3/MarginContainer/HBoxContainer"]
 margin_left = 246.0
 margin_top = 19.0
 margin_right = 272.0
@@ -441,25 +477,25 @@ margin_bottom = 40.0
 custom_fonts/font = ExtResource( 14 )
 text = "0.5"
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3/MarginContainer/HBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3/MarginContainer/HBoxContainer"]
 margin_left = 276.0
 margin_right = 300.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 24, 0 )
 
-[node name="VBoxContainer4" type="VBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+[node name="VBoxContainer4" type="VBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 margin_top = 380.0
 margin_right = 300.0
 margin_bottom = 472.0
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4"]
+[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4"]
 margin_right = 300.0
 margin_bottom = 28.0
 rect_min_size = Vector2( 90, 0 )
 custom_fonts/font = ExtResource( 8 )
 text = "Lacunarity"
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4"]
 margin_top = 32.0
 margin_right = 300.0
 margin_bottom = 92.0
@@ -467,12 +503,12 @@ mouse_filter = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4/MarginContainer"]
 margin_right = 300.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 0, 60 )
 
-[node name="lacunarity_slider" type="HSlider" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4/MarginContainer/HBoxContainer"]
+[node name="lacunarity_slider" type="HSlider" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4/MarginContainer/HBoxContainer"]
 margin_top = 14.0
 margin_right = 230.0
 margin_bottom = 46.0
@@ -488,13 +524,13 @@ max_value = 2.0
 step = 0.01
 value = 2.0
 
-[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4/MarginContainer/HBoxContainer"]
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4/MarginContainer/HBoxContainer"]
 margin_left = 234.0
 margin_right = 258.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 24, 0 )
 
-[node name="lacunarity_label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4/MarginContainer/HBoxContainer"]
+[node name="lacunarity_label" type="Label" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4/MarginContainer/HBoxContainer"]
 margin_left = 262.0
 margin_top = 19.0
 margin_right = 272.0
@@ -502,13 +538,13 @@ margin_bottom = 40.0
 custom_fonts/font = ExtResource( 14 )
 text = "2"
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4/MarginContainer/HBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4/MarginContainer/HBoxContainer"]
 margin_left = 276.0
 margin_right = 300.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 24, 0 )
 
-[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 margin_top = 476.0
 margin_right = 300.0
 margin_bottom = 696.0
@@ -516,14 +552,14 @@ rect_min_size = Vector2( 0, 220 )
 mouse_filter = 2
 size_flags_horizontal = 3
 
-[node name="MarginContainer4" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer"]
+[node name="MarginContainer4" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer"]
 margin_top = 440.0
 margin_right = 340.0
 margin_bottom = 520.0
 custom_constants/margin_right = 8
 custom_constants/margin_left = 8
 
-[node name="generate_map" type="Button" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer4"]
+[node name="generate_map" type="Button" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer4"]
 margin_left = 8.0
 margin_right = 332.0
 margin_bottom = 80.0
@@ -538,7 +574,7 @@ custom_styles/normal = SubResource( 5 )
 text = "Generate"
 expand_icon = true
 
-[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer"]
 margin_top = 524.0
 margin_right = 340.0
 margin_bottom = 536.0
@@ -590,9 +626,10 @@ move_speed = 0.074
 
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/next" to="." method="_on_next_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/button_random_seed" to="." method="_on_button_random_seed_pressed"]
-[connection signal="value_changed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/oct_slider" to="." method="_on_oct_slider_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2/MarginContainer/HBoxContainer/period_slider" to="." method="_on_period_slider_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3/MarginContainer/HBoxContainer/persistence_slider" to="." method="_on_persistence_slider_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4/MarginContainer/HBoxContainer/lacunarity_slider" to="." method="_on_lacunarity_slider_value_changed"]
-[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/map_option/VBoxContainer/MarginContainer4/generate_map" to="." method="_on_generate_map_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer/button_random_seed" to="." method="_on_button_random_seed_pressed"]
+[connection signal="value_changed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/oct_slider" to="." method="_on_oct_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer2/MarginContainer/HBoxContainer/period_slider" to="." method="_on_period_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer3/MarginContainer/HBoxContainer/persistence_slider" to="." method="_on_persistence_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/VBoxContainer4/MarginContainer/HBoxContainer/lacunarity_slider" to="." method="_on_lacunarity_slider_value_changed"]
+[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer/map_option/VBoxContainer/MarginContainer4/generate_map" to="." method="_on_generate_map_pressed"]

@@ -16,6 +16,7 @@ onready var play = $CanvasLayer/Control/VBoxContainer/Control/play
 onready var animation_player = $AnimationPlayer
 onready var timer = $Timer
 onready var texture_rect = $CanvasLayer/Control/TextureRect
+onready var campaign = $CanvasLayer/Control/VBoxContainer/Control/campaign
 
 onready var _bgs = bgs.duplicate()
 var bg_idx :int = 0
@@ -55,6 +56,7 @@ func on_back_pressed():
 func hide_all():
 	play.visible = false
 	list_map.visible = false
+	campaign.visible = false
 	
 func _on_map_editor_pressed():
 	hide_all()
@@ -118,7 +120,7 @@ func _on_unit_pressed():
 	Global.change_scene("res://menus/unit_edit/unit_edit.tscn", false)
 
 func _on_campaign_pressed():
-	Global.change_scene("res://menus/campaign/menus/setup/setup.tscn", true)
+	campaign.visible = true
 
 func _on_Timer_timeout():
 	timer.start()
@@ -131,3 +133,34 @@ func _on_Timer_timeout():
 
 func _on_change_bg():
 	texture_rect.texture = _bgs[bg_idx]
+	
+func _on_campaign_new_campaign():
+	GlobalCampaign.current_campaign = CampaignMapData.new()
+	GlobalCampaign.current_campaign.campaign_name = RandomNameGenerator.generate_name()
+	GlobalCampaign.generate_grand_map()
+	Global.change_scene("res://menus/campaign/menus/setup/setup.tscn", true)
+	
+func _on_campaign_load_campaign(data :CampaignMapData):
+	GlobalCampaign.current_campaign = data
+	yield(GlobalCampaign.load_campaign_tile_map_data(GlobalCampaign.current_campaign), "completed")
+	Global.change_scene("res://menus/campaign/menus/gameplay/gameplay.tscn", true)
+
+func _on_campaign_delete_campaign(idx):
+	yield(GlobalCampaign.delete_campaign(idx), "completed")
+	Global.change_scene("res://menus/main_menu/main_menu.tscn", true)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

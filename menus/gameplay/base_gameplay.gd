@@ -691,8 +691,6 @@ func setup_ui():
 	
 	add_child(ui)
 	
-	ui.minimap.connect("on_minimap_ready", self, "_on_minimap_ready")
-	
 	ui.scoreboard.init_scoreboard(players + bot_players)
 	
 	ui.squad_spawner.connect("on_squads_ready", self, "_on_squad_spawner_squads_ready")
@@ -788,9 +786,7 @@ func _on_ui_cinematic_view(cinematic_mode :bool):
 		yield(get_tree(),"idle_frame")
 		set_process(true)
 		
-func _on_minimap_ready():
-	for tile in ui.minimap.get_tiles_instances():
-		tile.set_visibility(false)
+
 		
 ########################################## squad  ############################################
 var squads :Array = []
@@ -1522,11 +1518,11 @@ remotesync func _drop_grenade(at_tile :Vector2, time :float):
 	_grenades.clear()
 
 # for trebs fire damage
-func _on_target_affected_by_fire(squad :BaseSquad):
+func _on_target_affected_by_fire(squad :BaseSquad, by):
 	var damage :int = int(rand_range(12,16))
 	var members :Array = squad.get_members(true)
 	for idx in members.size():
-		squad.take_damage(damage, idx, get_path())
+		squad.take_damage(damage, idx, by.get_path())
 
 func _on_target_affected_by_bees(squad :BaseSquad):
 	squad.set_modifiers([

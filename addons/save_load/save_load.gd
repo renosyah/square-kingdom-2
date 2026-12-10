@@ -32,6 +32,25 @@ static func ensure_dir(path: String) -> void:
 		if err != OK:
 			push_error("Failed to create directory: " + path)
 
-static func delete_save(_filename : String, use_prefix = true):
+static func delete_save(_filename: String, use_prefix = true):
+	var path = prefix + _filename if use_prefix else _filename
 	var dir = Directory.new()
-	dir.remove(prefix + _filename if use_prefix else _filename)
+	
+	if dir.open(path) != OK:
+		return
+	
+	dir.list_dir_begin(true, true)
+	var file_name = dir.get_next()
+	
+	while file_name != "":
+		var file_path = path.plus_file(file_name)
+	
+		if dir.current_is_dir():
+			delete_save(file_path, false)
+		else:
+			dir.remove(file_name)
+	
+		file_name = dir.get_next()
+	
+	dir.list_dir_end()
+	dir.remove(path)

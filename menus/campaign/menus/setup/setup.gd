@@ -7,7 +7,7 @@ onready var tile_map = $editable_tile_map
 onready var ui = $ui
 
 onready var setting :SettingData = Global.setting_data
-onready var map_data :CampaignMapData = GlobalCampaign.map_data
+onready var current_campaign :CampaignMapData = GlobalCampaign.current_campaign
 
 var villages :Array = []
 
@@ -40,7 +40,7 @@ func on_back_pressed():
 	Global.change_scene("res://menus/main_menu/main_menu.tscn", true)
 	
 func _setup_ui():
-	var map_size = map_data.manifest_data.map_size
+	var map_size = current_campaign.map_size
 	ui.movable_camera_ui.target = movable_camera
 	ui.movable_camera_ui.camera_limit_bound = Vector3(map_size, 0, map_size)
 	ui.movable_camera_ui.center_pos = tile_map.global_position
@@ -52,7 +52,6 @@ func _setup_ui():
 	ui.movable_camera_minimap.center_pos = tile_map.global_position
 	
 	movable_camera.translation = Vector3(0, 3, 0)
-	#movable_camera.rotation_degrees.y = 45
 	
 func _setup_map():
 	for i in villages:
@@ -62,30 +61,30 @@ func _setup_map():
 	
 	tile_map.biom = 0
 	tile_map.tile_scenes = TileIndex.tiles
-	tile_map.load_data_map(map_data.file_data)
+	tile_map.load_data_map(current_campaign.file_data)
 	
 	ui.minimap.tile_rotation_degree = 0
 	ui.minimap.biom = 0
 	ui.minimap.tile_scenes = TileIndex.tiles2d
-	ui.minimap.load_data_map(map_data.file_data)
+	ui.minimap.load_data_map(current_campaign.file_data)
 
 func _on_editable_tile_map_on_map_ready():
 	Global.hide_transition()
 	
-	for settlement in map_data.settlements:
-		var old = tile_map.get_tile(settlement['position'])
+	for id in current_campaign.settlements.keys():
+		var old = tile_map.get_tile(id)
 		old.scene_idx = 15
 		tile_map.update_spawned_tile(old)
 		
-		var tile = tile_map.get_tile_instance(settlement['position'])
+		var tile = tile_map.get_tile_instance(id)
 		var village = village_scene.instance()
 		add_child(village)
 		village.translation = tile.translation
 		villages.append(village)
 		
 	var trees_idx = [13, 14]
-	for tree in map_data.trees:
-		var old = tile_map.get_tile(tree['position'])
+	for id in current_campaign.trees.keys():
+		var old = tile_map.get_tile(id)
 		old.scene_idx = trees_idx.pick_random()
 		tile_map.update_spawned_tile(old)
 		
@@ -100,4 +99,27 @@ func _on_ui_generate():
 	_setup_map()
 
 func _on_ui_create():
+	yield(GlobalCampaign.save_campaign_tile_map_data(GlobalCampaign.current_campaign), "completed")
+	GlobalCampaign.campaign_saves.append(GlobalCampaign.current_campaign)
+	yield(GlobalCampaign.save_campaign_saves(), "completed")
 	Global.change_scene("res://menus/campaign/menus/gameplay/gameplay.tscn", true)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

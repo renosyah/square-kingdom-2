@@ -3,7 +3,13 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	yield(_unload_preset_map(),"completed")
+	yield(_unload_campaign_saves(),"completed")
+	
 	Global.change_scene("res://menus/main_menu/main_menu.tscn", true)
+	
+func _unload_campaign_saves():
+	yield(get_tree(), "idle_frame")
+	yield(GlobalCampaign.load_campaign_saves(),"completed")
 	
 func _unload_preset_map():
 	yield(get_tree(), "idle_frame")

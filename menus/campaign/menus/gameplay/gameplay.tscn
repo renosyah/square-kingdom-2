@@ -19,3 +19,5 @@ script = ExtResource( 2 )
 
 [connection signal="on_map_ready" from="editable_tile_map" to="." method="_on_editable_tile_map_on_map_ready"]
 [connection signal="on_tile_updated" from="editable_tile_map" to="." method="_on_editable_tile_map_on_tile_updated"]
+[connection signal="exit" from="ui" to="." method="_on_ui_exit"]
+[connection signal="reset_camera" from="ui" to="." method="_on_ui_reset_camera"]

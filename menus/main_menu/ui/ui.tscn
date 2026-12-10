@@ -1,7 +1,8 @@
-[gd_scene load_steps=15 format=2]
+[gd_scene load_steps=16 format=2]
 
 [ext_resource path="res://menus/main_menu/ui/ui.gd" type="Script" id=1]
 [ext_resource path="res://assets/user_interface/fonts/montserrat_eb_16.tres" type="DynamicFont" id=2]
+[ext_resource path="res://menus/list_campaign/list_campaign.tscn" type="PackedScene" id=3]
 [ext_resource path="res://menus/list_maps/list_map.tscn" type="PackedScene" id=4]
 [ext_resource path="res://assets/user_interface/fonts/montserrat_eb_28.tres" type="DynamicFont" id=5]
 [ext_resource path="res://assets/background/round_table.png" type="Texture" id=6]
@@ -230,6 +231,9 @@ text = "Join"
 align = 1
 valign = 1
 
+[node name="campaign" parent="CanvasLayer/Control/VBoxContainer/Control" instance=ExtResource( 3 )]
+visible = false
+
 [node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer"]
 margin_top = 450.0
 margin_right = 1024.0
@@ -330,6 +334,9 @@ one_shot = true
 [connection signal="selected_map" from="CanvasLayer/Control/VBoxContainer/Control/list_map" to="." method="_on_list_map_selected_map"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/Control/play/VBoxContainer/HBoxContainer/host" to="." method="_on_host_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/Control/play/VBoxContainer/HBoxContainer/join" to="." method="_on_join_pressed"]
+[connection signal="delete_campaign" from="CanvasLayer/Control/VBoxContainer/Control/campaign" to="." method="_on_campaign_delete_campaign"]
+[connection signal="load_campaign" from="CanvasLayer/Control/VBoxContainer/Control/campaign" to="." method="_on_campaign_load_campaign"]
+[connection signal="new_campaign" from="CanvasLayer/Control/VBoxContainer/Control/campaign" to="." method="_on_campaign_new_campaign"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/MarginContainer2/HBoxContainer/unit" to="." method="_on_unit_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/MarginContainer2/HBoxContainer/play_battle" to="." method="_on_play_battle_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/MarginContainer2/HBoxContainer/campaign" to="." method="_on_campaign_pressed"]

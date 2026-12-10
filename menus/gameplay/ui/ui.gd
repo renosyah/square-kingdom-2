@@ -303,6 +303,11 @@ func hide_ui():
 	squad_spawner_ui.visible = false
 	minimap_container.visible = false
 
+func _on_minimap_on_minimap_ready():
+	for tile in minimap.get_tiles_instances():
+		tile.set_visibility(false)
+
+
 
 
 

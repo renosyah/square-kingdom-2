@@ -74,7 +74,7 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://menus/campaign/scripts/campaign_company_tool.gd"
 }, {
-"base": "Resource",
+"base": "BaseData",
 "class": "CampaignMapData",
 "language": "GDScript",
 "path": "res://menus/campaign/data/campaign_map_data.gd"

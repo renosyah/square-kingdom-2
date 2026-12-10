@@ -52,7 +52,7 @@ func _set_tile_on_fire(center_tile_id :Vector2):
 		b.unit_position = unit_position
 		b.duration = 15
 		b.apply_once = false
-		b.connect("on_target_affected", Global.current_root, "_on_target_affected_by_fire")
+		b.connect("on_target_affected", Global.current_root, "_on_target_affected_by_fire", [self])
 		Global.current_root.add_child(b)
 
 func _spawn_fire_particle(at :Vector3):

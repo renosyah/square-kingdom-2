@@ -81,7 +81,5 @@ func _thread_finished(signal_name: String, arg1, arg2 = null):
 	if _thread != null:
 		_thread.wait_to_finish()
 		_thread = null
-	if arg2 == null:
-		emit_signal(signal_name, arg1)
-	else:
-		emit_signal(signal_name, arg1, arg2)
+		
+	emit_signal(signal_name, arg1, arg2)

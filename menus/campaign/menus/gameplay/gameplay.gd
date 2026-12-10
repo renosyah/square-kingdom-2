@@ -1,13 +1,11 @@
 extends Node
 
-const village_scene = preload("res://menus/campaign/scenes/village.tscn")
-
 onready var tile_map = $editable_tile_map
 onready var movable_camera = $movable_camera
 onready var ui = $ui
 
 onready var setting :SettingData = Global.setting_data
-onready var map_data :CampaignMapData = GlobalCampaign.map_data
+onready var current_campaign :CampaignMapData = GlobalCampaign.current_campaign
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -20,25 +18,31 @@ func _ready():
 func _process(delta):
 	var pos = movable_camera.translation * Vector3(1,0,1)
 	tile_map.update_camera_location(Vector2(pos.x, pos.z))
-		
+	
+	if is_instance_valid(ui):
+		if ui.cam_rot_l.pressed:
+			movable_camera.rotation_degrees.y -= setting.camera_rotation_speed * delta
+		elif ui.cam_rot_r.pressed:
+			movable_camera.rotation_degrees.y += setting.camera_rotation_speed * delta
+			
 	ui.minimap.rotation_rad = movable_camera.rotation.y
 	ui.minimap.offset = Vector2(pos.x, pos.z) * 10
 		
 func _notification(what):
 	match what:
 		MainLoop.NOTIFICATION_WM_QUIT_REQUEST:
-			on_back_pressed()
+			#on_back_pressed()
 			return
 			
 		MainLoop.NOTIFICATION_WM_GO_BACK_REQUEST: 
-			on_back_pressed()
+			#on_back_pressed()
 			return
 			
 func on_back_pressed():
 	Global.change_scene("res://menus/main_menu/main_menu.tscn", true)
 	
 func _setup_ui():
-	var map_size = map_data.manifest_data.map_size
+	var map_size = current_campaign.map_size
 	ui.movable_camera_ui.target = movable_camera
 	ui.movable_camera_ui.camera_limit_bound = Vector3(map_size, 0, map_size)
 	ui.movable_camera_ui.center_pos = tile_map.global_position
@@ -55,32 +59,24 @@ func _setup_ui():
 func _setup_map():
 	tile_map.biom = 0
 	tile_map.tile_scenes = TileIndex.tiles
-	tile_map.load_data_map(map_data.file_data)
+	tile_map.load_data_map(current_campaign.file_data)
 	
 	ui.minimap.tile_rotation_degree = 0
 	ui.minimap.biom = 0
 	ui.minimap.tile_scenes = TileIndex.tiles2d
-	ui.minimap.load_data_map(map_data.file_data)
+	ui.minimap.load_data_map(current_campaign.file_data)
 
 func _on_editable_tile_map_on_map_ready():
 	Global.hide_transition()
 	
-	for settlement in map_data.settlements:
-		var old = tile_map.get_tile(settlement['position'])
-		old.scene_idx = 15
-		tile_map.update_spawned_tile(old)
-		
-		var tile = tile_map.get_tile_instance(settlement['position'])
-		var village = village_scene.instance()
-		add_child(village)
-		village.translation = tile.translation
-		
-	var trees_idx = [13, 14]
-	for tree in map_data.trees:
-		var old = tile_map.get_tile(tree['position'])
-		old.scene_idx = trees_idx.pick_random()
-		tile_map.update_spawned_tile(old)
-		
+	for tile in tile_map.get_tiles_instances():
+		tile.set_visibility(false)
+	
 func _on_editable_tile_map_on_tile_updated(id, data, node):
 	ui.minimap.update_spawned_tile(data)
 
+func _on_ui_reset_camera():
+	movable_camera.rotation_degrees.y = 0
+
+func _on_ui_exit():
+	on_back_pressed()
