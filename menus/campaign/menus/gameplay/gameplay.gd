@@ -5,7 +5,7 @@ onready var movable_camera = $movable_camera
 onready var ui = $ui
 
 onready var setting :SettingData = Global.setting_data
-onready var current_campaign :CampaignMapData = GlobalCampaign.current_campaign
+onready var current_campaign :CampaignData = GlobalCampaign.current_campaign
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -54,7 +54,6 @@ func _setup_ui():
 	ui.movable_camera_minimap.center_pos = tile_map.global_position
 	
 	movable_camera.translation = Vector3(0, 3, 0)
-	#movable_camera.rotation_degrees.y = 45
 	
 func _setup_map():
 	tile_map.biom = 0
@@ -69,6 +68,11 @@ func _setup_map():
 func _on_editable_tile_map_on_map_ready():
 	Global.hide_transition()
 	
+	for id in current_campaign.trees.keys():
+		var old = tile_map.get_tile(id)
+		old.scene_idx = current_campaign.trees[id]
+		tile_map.update_spawned_tile(old)
+		
 	for tile in tile_map.get_tiles_instances():
 		tile.set_visibility(false)
 	

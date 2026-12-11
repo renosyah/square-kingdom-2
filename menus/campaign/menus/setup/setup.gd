@@ -7,7 +7,7 @@ onready var tile_map = $editable_tile_map
 onready var ui = $ui
 
 onready var setting :SettingData = Global.setting_data
-onready var current_campaign :CampaignMapData = GlobalCampaign.current_campaign
+onready var current_campaign :CampaignData = GlobalCampaign.current_campaign
 
 var villages :Array = []
 
@@ -54,6 +54,8 @@ func _setup_ui():
 	movable_camera.translation = Vector3(0, 3, 0)
 	
 func _setup_map():
+	set_process(false)
+	
 	for i in villages:
 		i.queue_free()
 		
@@ -70,6 +72,7 @@ func _setup_map():
 
 func _on_editable_tile_map_on_map_ready():
 	Global.hide_transition()
+	set_process(true)
 	
 	for id in current_campaign.settlements.keys():
 		var old = tile_map.get_tile(id)
@@ -82,10 +85,9 @@ func _on_editable_tile_map_on_map_ready():
 		village.translation = tile.translation
 		villages.append(village)
 		
-	var trees_idx = [13, 14]
 	for id in current_campaign.trees.keys():
 		var old = tile_map.get_tile(id)
-		old.scene_idx = trees_idx.pick_random()
+		old.scene_idx = current_campaign.trees[id]
 		tile_map.update_spawned_tile(old)
 		
 func _on_editable_tile_map_on_tile_updated(id, data, node):

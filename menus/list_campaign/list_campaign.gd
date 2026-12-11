@@ -20,7 +20,7 @@ func _display_saves():
 	
 	var idx = 0
 	for i in GlobalCampaign.campaign_saves:
-		var data :CampaignMapData = i
+		var data :CampaignData = i
 		var loaded_maps_edit_button = load_campaign_button.instance()
 		loaded_maps_edit_button.data = data
 		loaded_maps_edit_button.connect("pressed", self, "_load_campaign_button_pressed")
@@ -30,7 +30,7 @@ func _display_saves():
 		loaded_saves_buttons.append(loaded_maps_edit_button)
 		idx += 1
 
-func _load_campaign_button_pressed(data:CampaignMapData):
+func _load_campaign_button_pressed(data:CampaignData):
 	emit_signal("load_campaign", data)
 	
 func _delete_campaign_button_pressed(idx :int):

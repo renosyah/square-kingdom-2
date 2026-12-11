@@ -24,7 +24,7 @@ func init_save_load():
 	
 ##########################################  campaign data  ############################################
 const campaign_dir = "campaign"
-var campaign_saves :Array = [] # [ CampaignMapData ]
+var campaign_saves :Array = [] # [ CampaignData ]
 
 func load_campaign_saves():
 	campaign_saves = []
@@ -37,7 +37,7 @@ func load_campaign_saves():
 		return save_campaign_saves()
 		
 	for i in results[1]:
-		var data :CampaignMapData = CampaignMapData.new()
+		var data :CampaignData = CampaignData.new()
 		data.from_dictionary(i)
 		campaign_saves.append(data)
 		
@@ -45,7 +45,7 @@ func save_campaign_saves():
 	var datas :Array = []
 	
 	for i in campaign_saves:
-		var data :CampaignMapData = i
+		var data :CampaignData = i
 		datas.append(data.to_dictionary())
 		
 	var path = "%s/%s" %[campaign_dir, "campaign.dat"]
@@ -56,9 +56,9 @@ func save_campaign_saves():
 
 onready var settlement :CampaignMapSettlement = CampaignMapSettlement.new()
 onready var tree :CampaignMapTree = CampaignMapTree.new()
-onready var current_campaign :CampaignMapData = CampaignMapData.new()
+onready var current_campaign :CampaignData = CampaignData.new()
 
-func load_campaign_tile_map_data(data :CampaignMapData):
+func load_campaign_tile_map_data(data :CampaignData):
 	data.file_data = TileMapFileData.new()
 	
 	save_load_map.load_data_async(data.map_file_path, true)
@@ -69,7 +69,7 @@ func load_campaign_tile_map_data(data :CampaignMapData):
 		
 	data.file_data.from_dictionary(results[1])
 	
-func save_campaign_tile_map_data(data :CampaignMapData):
+func save_campaign_tile_map_data(data :CampaignData):
 	SaveLoad.ensure_dir("user://%s/%s/" % [campaign_dir, data.campaign_name])
 	
 	data.map_file_path = "%s/%s/map.dat" % [campaign_dir, data.campaign_name]
@@ -77,7 +77,7 @@ func save_campaign_tile_map_data(data :CampaignMapData):
 	yield(save_load_map,"save_done")
 	
 func delete_campaign(idx :int):
-	var data :CampaignMapData = campaign_saves[idx]
+	var data :CampaignData = campaign_saves[idx]
 	var path = "%s/%s/" % [campaign_dir, data.campaign_name]
 	SaveLoad.delete_save(path, true)
 	campaign_saves.remove(idx)
@@ -90,7 +90,7 @@ func generate_grand_map():
 	
 	rng.seed = map_seed
 	noise.seed = map_seed
-	current_campaign.map_size = 8
+	current_campaign.map_size = 16
 	
 	current_campaign.file_data = TileMapUtils.generate_empty_tile_map(
 		current_campaign.map_size, 1
@@ -112,11 +112,13 @@ func generate_grand_map():
 	
 	var settlements = settlement.generate_settlements(terrain_map)
 	for settlement in settlements:
-		current_campaign.settlements[settlement['position']] = settlement.duplicate()
+		var s :SettlementData = SettlementData.new()
+		current_campaign.settlements[settlement['position']] = s
 	
+	var trees_idx = [13, 14]
 	var trees = tree.generate_trees(rng, terrain_map, settlements)
 	for tree in trees:
-		current_campaign.trees[tree['position']] = tree.duplicate()
+		current_campaign.trees[tree['position']] = trees_idx.pick_random()
 		
 func _get_tile_type(tile :Vector2) -> int:
 	var value = noise.get_noise_2d(tile.x, tile.y)

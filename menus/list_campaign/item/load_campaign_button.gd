@@ -3,7 +3,7 @@ extends MarginContainer
 signal pressed
 signal delete
 
-var data :CampaignMapData
+var data :CampaignData
 onready var texture_rect = $Button/TextureRect
 onready var label = $Button/VBoxContainer/Label
 

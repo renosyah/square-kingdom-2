@@ -135,12 +135,12 @@ func _on_change_bg():
 	texture_rect.texture = _bgs[bg_idx]
 	
 func _on_campaign_new_campaign():
-	GlobalCampaign.current_campaign = CampaignMapData.new()
+	GlobalCampaign.current_campaign = CampaignData.new()
 	GlobalCampaign.current_campaign.campaign_name = RandomNameGenerator.generate_name()
 	GlobalCampaign.generate_grand_map()
 	Global.change_scene("res://menus/campaign/menus/setup/setup.tscn", true)
 	
-func _on_campaign_load_campaign(data :CampaignMapData):
+func _on_campaign_load_campaign(data :CampaignData):
 	GlobalCampaign.current_campaign = data
 	yield(GlobalCampaign.load_campaign_tile_map_data(GlobalCampaign.current_campaign), "completed")
 	Global.change_scene("res://menus/campaign/menus/gameplay/gameplay.tscn", true)
