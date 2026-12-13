@@ -43,7 +43,8 @@ func moving(delta :float):
 		return
 	
 	if iddle and squad.visible:
-		var _is_moving = squad.is_moving() and (not is_instance_valid(squad.enemy))
+		var _in_engagement = squad.in_melee_engagement() or squad.in_range_engagement()
+		var _is_moving = squad.is_moving() and (not _in_engagement)
 		var anim = "walk" if _is_moving else "iddle"
 		if _current_anim_walk != anim:
 			_current_anim_walk = anim

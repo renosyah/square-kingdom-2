@@ -90,6 +90,9 @@ export var enable_squad_tile_indicator :bool = false # influence by setting
 export var show_move_to_indicator :bool = false # gameplay
 export var spotted_targets :Array # refrence to others!
 
+export var member_melee_weapon_idx :int
+export var member_range_weapon_idx :int
+
 export var attack_range :int = 1
 var unit_position :Dictionary = {} # {Vector2 : [BaseTileUnit]}
 var chase_enemy = null # cycle warning set to null
@@ -795,6 +798,9 @@ remote func _healing():
 		rpc_unreliable("_taking_heal", datas)
 		
 func resurecting(amount :int = 1, use_rpc :bool = true):
+	if amount <= 0:
+		return
+		
 	if _is_master or not use_rpc:
 		_resurecting(amount)
 		return

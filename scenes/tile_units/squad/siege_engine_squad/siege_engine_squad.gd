@@ -131,7 +131,7 @@ func _ajust_formation(pos :Vector3, delta :float):
 		_siege_engine.translation = pos
 		
 func _perform_range_attack():
-	#._perform_range_attack()
+	._perform_range_attack()
 	
 	var conditions = [is_dead, not _member_spawned, not can_attack, not _has_enemy]
 	if  conditions.has(true):
@@ -168,6 +168,12 @@ func _is_still_in_ranges(target) -> bool:
 	return _is_still_in_melee_range(target)
 	
 func on_dead():
+	yield(_on_siege_squad_destroyed(), "completed")
+	.on_dead()
+	
+func _on_siege_squad_destroyed():
+	yield(get_tree(),"idle_frame")
+	
 	floating_info.visible = false
 	_siege_engine.visible = false
 	
@@ -179,9 +185,8 @@ func on_dead():
 		_siege_engine_audio.play()
 		
 		yield(_siege_engine_audio,"finished")
-		yield(get_tree().create_timer(1),"timeout")
 		
-	.on_dead()
+	yield(get_tree().create_timer(1),"timeout")
 
 func use_special_ability():
 	rpc("_use_special_ability")

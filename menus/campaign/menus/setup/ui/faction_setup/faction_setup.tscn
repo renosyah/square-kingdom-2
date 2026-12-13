@@ -1,0 +1,325 @@
+[gd_scene load_steps=13 format=2]
+
+[ext_resource path="res://assets/user_interface/campaign/coat_of_arms/coa_1.png" type="Texture" id=1]
+[ext_resource path="res://menus/campaign/menus/setup/ui/faction_setup/faction_setup.gd" type="Script" id=2]
+[ext_resource path="res://addons/SafeArea/SafeArea.gd" type="Script" id=3]
+[ext_resource path="res://assets/user_interface/icons/dice.png" type="Texture" id=4]
+[ext_resource path="res://assets/user_interface/fonts/montserrat_eb_22.tres" type="DynamicFont" id=5]
+[ext_resource path="res://assets/user_interface/fonts/montserrat_eb_28.tres" type="DynamicFont" id=7]
+
+[sub_resource type="StyleBoxFlat" id=1]
+bg_color = Color( 0.458824, 0.458824, 0.458824, 1 )
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color( 0.729412, 0.729412, 0.729412, 1 )
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxLine" id=3]
+content_margin_left = 12.0
+content_margin_right = 12.0
+thickness = 24
+vertical = true
+
+[sub_resource type="Theme" id=2]
+VScrollBar/icons/decrement = null
+VScrollBar/icons/decrement_highlight = null
+VScrollBar/icons/decrement_pressed = null
+VScrollBar/icons/increment = null
+VScrollBar/icons/increment_highlight = null
+VScrollBar/icons/increment_pressed = null
+VScrollBar/styles/grabber = SubResource( 1 )
+VScrollBar/styles/grabber_highlight = SubResource( 1 )
+VScrollBar/styles/grabber_pressed = SubResource( 1 )
+VScrollBar/styles/scroll = SubResource( 3 )
+
+[sub_resource type="StyleBoxFlat" id=5]
+bg_color = Color( 0.458824, 0.458824, 0.458824, 1 )
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color( 0.729412, 0.729412, 0.729412, 1 )
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxLine" id=6]
+content_margin_left = 12.0
+content_margin_right = 12.0
+thickness = 24
+vertical = true
+
+[sub_resource type="Theme" id=4]
+VScrollBar/icons/decrement = null
+VScrollBar/icons/decrement_highlight = null
+VScrollBar/icons/decrement_pressed = null
+VScrollBar/icons/increment = null
+VScrollBar/icons/increment_highlight = null
+VScrollBar/icons/increment_pressed = null
+VScrollBar/styles/grabber = SubResource( 5 )
+VScrollBar/styles/grabber_highlight = SubResource( 5 )
+VScrollBar/styles/grabber_pressed = SubResource( 5 )
+VScrollBar/styles/scroll = SubResource( 6 )
+
+[node name="faction_setup" type="HBoxContainer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 2 )
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+margin_right = 340.0
+margin_bottom = 600.0
+mouse_filter = 2
+
+[node name="ColorRect2" type="ColorRect" parent="MarginContainer"]
+margin_right = 340.0
+margin_bottom = 600.0
+mouse_filter = 2
+size_flags_horizontal = 3
+color = Color( 0.207843, 0.207843, 0.207843, 0.745098 )
+
+[node name="option" type="MarginContainer" parent="MarginContainer"]
+margin_right = 340.0
+margin_bottom = 600.0
+rect_min_size = Vector2( 340, 0 )
+mouse_filter = 2
+script = ExtResource( 3 )
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/option"]
+margin_right = 340.0
+margin_bottom = 600.0
+
+[node name="Label3" type="Label" parent="MarginContainer/option/VBoxContainer"]
+margin_right = 340.0
+margin_bottom = 46.0
+rect_min_size = Vector2( 0, 46 )
+custom_fonts/font = ExtResource( 7 )
+text = "  Factions"
+valign = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/option/VBoxContainer"]
+margin_top = 50.0
+margin_right = 340.0
+margin_bottom = 62.0
+rect_min_size = Vector2( 0, 12 )
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/option/VBoxContainer"]
+margin_top = 66.0
+margin_right = 340.0
+margin_bottom = 584.0
+mouse_filter = 2
+size_flags_vertical = 3
+custom_constants/margin_right = 8
+custom_constants/margin_top = 8
+custom_constants/margin_left = 8
+custom_constants/margin_bottom = 8
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/option/VBoxContainer/MarginContainer"]
+margin_left = 8.0
+margin_top = 8.0
+margin_right = 332.0
+margin_bottom = 510.0
+theme = SubResource( 2 )
+scroll_horizontal_enabled = false
+
+[node name="faction_holder" type="VBoxContainer" parent="MarginContainer/option/VBoxContainer/MarginContainer/ScrollContainer"]
+margin_right = 324.0
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/option/VBoxContainer"]
+margin_top = 588.0
+margin_right = 340.0
+margin_bottom = 600.0
+rect_min_size = Vector2( 0, 12 )
+mouse_filter = 2
+
+[node name="right_panel" type="MarginContainer" parent="."]
+margin_left = 344.0
+margin_right = 1024.0
+margin_bottom = 600.0
+rect_min_size = Vector2( 255, 0 )
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect2" type="ColorRect" parent="right_panel"]
+margin_right = 680.0
+margin_bottom = 600.0
+mouse_filter = 2
+size_flags_horizontal = 3
+color = Color( 0.207843, 0.207843, 0.207843, 0.745098 )
+
+[node name="VBoxContainer" type="VBoxContainer" parent="right_panel"]
+margin_right = 680.0
+margin_bottom = 600.0
+
+[node name="Label3" type="Label" parent="right_panel/VBoxContainer"]
+margin_right = 680.0
+margin_bottom = 46.0
+rect_min_size = Vector2( 0, 46 )
+custom_fonts/font = ExtResource( 7 )
+text = "  Faction Detail"
+valign = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="right_panel/VBoxContainer"]
+margin_top = 50.0
+margin_right = 680.0
+margin_bottom = 62.0
+rect_min_size = Vector2( 0, 12 )
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="right_panel/VBoxContainer"]
+margin_top = 66.0
+margin_right = 680.0
+margin_bottom = 588.0
+size_flags_vertical = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="right_panel/VBoxContainer/VBoxContainer"]
+margin_right = 680.0
+margin_bottom = 150.0
+
+[node name="MarginContainer" type="MarginContainer" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2"]
+margin_right = 12.0
+margin_bottom = 150.0
+rect_min_size = Vector2( 12, 0 )
+
+[node name="VBoxContainer" type="VBoxContainer" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2"]
+margin_left = 16.0
+margin_right = 166.0
+margin_bottom = 150.0
+
+[node name="MarginContainer4" type="MarginContainer" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer"]
+margin_right = 150.0
+margin_bottom = 150.0
+rect_min_size = Vector2( 150, 150 )
+
+[node name="player_color_display" type="ColorRect" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer4"]
+margin_right = 150.0
+margin_bottom = 150.0
+color = Color( 0, 0, 0, 1 )
+
+[node name="player_potrait_display" type="TextureRect" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer4/player_color_display"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -62.5
+margin_top = -62.5
+margin_right = 62.5
+margin_bottom = 62.5
+texture = ExtResource( 1 )
+expand = true
+stretch_mode = 7
+
+[node name="choose_potrait" type="Button" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer4"]
+margin_right = 150.0
+margin_bottom = 150.0
+flat = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2"]
+margin_left = 170.0
+margin_right = 182.0
+margin_bottom = 150.0
+rect_min_size = Vector2( 12, 0 )
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2"]
+margin_left = 186.0
+margin_right = 636.0
+margin_bottom = 150.0
+size_flags_horizontal = 3
+custom_constants/separation = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2"]
+margin_right = 450.0
+margin_bottom = 60.0
+
+[node name="edit_faction_name" type="LineEdit" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/HBoxContainer"]
+margin_right = 240.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 240, 60 )
+size_flags_horizontal = 0
+size_flags_vertical = 4
+custom_fonts/font = ExtResource( 5 )
+max_length = 32
+placeholder_text = "Faction Name"
+
+[node name="button_random_name" type="Button" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/HBoxContainer"]
+margin_left = 244.0
+margin_right = 304.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 60, 0 )
+icon = ExtResource( 4 )
+expand_icon = true
+
+[node name="color_btn_temp" type="Button" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2"]
+visible = false
+margin_top = 68.0
+margin_right = 490.0
+margin_bottom = 108.0
+rect_min_size = Vector2( 80, 40 )
+
+[node name="ColorRect" type="ColorRect" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/color_btn_temp"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color( 0, 0.14902, 0.729412, 1 )
+
+[node name="color_option_holder" type="GridContainer" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2"]
+margin_top = 68.0
+margin_right = 450.0
+margin_bottom = 150.0
+rect_min_size = Vector2( 0, 40 )
+size_flags_vertical = 3
+custom_constants/vseparation = 8
+custom_constants/hseparation = 8
+columns = 5
+
+[node name="MarginContainer2" type="MarginContainer" parent="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2"]
+margin_left = 640.0
+margin_right = 680.0
+margin_bottom = 150.0
+rect_min_size = Vector2( 40, 0 )
+
+[node name="MarginContainer3" type="MarginContainer" parent="right_panel/VBoxContainer/VBoxContainer"]
+margin_top = 154.0
+margin_right = 680.0
+margin_bottom = 522.0
+mouse_filter = 2
+size_flags_vertical = 3
+custom_constants/margin_right = 14
+custom_constants/margin_top = 12
+custom_constants/margin_left = 14
+custom_constants/margin_bottom = 12
+
+[node name="ScrollContainer" type="ScrollContainer" parent="right_panel/VBoxContainer/VBoxContainer/MarginContainer3"]
+margin_left = 14.0
+margin_top = 12.0
+margin_right = 666.0
+margin_bottom = 356.0
+size_flags_vertical = 3
+theme = SubResource( 4 )
+
+[node name="coa_holder" type="GridContainer" parent="right_panel/VBoxContainer/VBoxContainer/MarginContainer3/ScrollContainer"]
+margin_right = 652.0
+margin_bottom = 344.0
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 6
+
+[node name="MarginContainer2" type="MarginContainer" parent="right_panel/VBoxContainer"]
+margin_top = 592.0
+margin_right = 680.0
+margin_bottom = 600.0
+rect_min_size = Vector2( 0, 8 )
+mouse_filter = 2
+
+[connection signal="text_changed" from="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/HBoxContainer/edit_faction_name" to="." method="_on_edit_faction_name_text_changed"]
+[connection signal="pressed" from="right_panel/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/HBoxContainer/button_random_name" to="." method="_on_button_random_name_pressed"]

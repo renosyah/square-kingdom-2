@@ -905,6 +905,9 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 		squad.attack_range = data.siege_engine_attack_range
 		squad.range_attack_speed = data.siege_engine_attack_speed
 		
+	squad.member_melee_weapon_idx = data.member_melee_weapon_idx
+	squad.member_range_weapon_idx = data.member_range_weapon_idx
+	
 	squad.enable_spotting = true
 	squad.spotted_targets = spotted_enemy_units[squad.team]
 	
@@ -1346,13 +1349,13 @@ remotesync func _force_command(_type_command :int, _squads :Array):
 			2: # revive all dead member 
 				# total member all - total alive 
 				var total_dead :int = squad.total_member - squad.member_alive
-				squad.resurecting(total_dead)
+				squad.resurecting(total_dead, false) # set false, no need to use RPC
 				
 			3: # instant cooldown
 				squad.start_ability_cooldown(1.0)
 				
 			4: # heal all squad member 
-				squad.healing()
+				squad.healing(false) # set false, no need to use RPC
 				
 			5: # stop squad then re assign the target randomly
 				squad.stop()
@@ -1361,6 +1364,12 @@ remotesync func _force_command(_type_command :int, _squads :Array):
 					squad.attack_move = false
 					squad.chase_enemy = squads.pick_random()
 					squad.chase_target()
+					
+			6: # revive 1 at time
+				var total_dead :int = squad.total_member - squad.member_alive
+				if total_dead > 0:
+					squad.resurecting(1, false) # set false, no need to use RPC
+				
 				
 # special spawning & cursing bullcrapt
 # [type_sigil :int, at_tile :Vector2, duration :float]

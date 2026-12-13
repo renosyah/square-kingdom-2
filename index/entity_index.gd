@@ -12,7 +12,10 @@ const squads = [
 	preload("res://scenes/tile_units/squad/siege_engine_squad/trebuchet_squad.tscn"),#4
 	
 	# tower
-	preload("res://scenes/tile_units/squad/guard_tower_squad/guard_tower_squad.tscn")#5
+	preload("res://scenes/tile_units/squad/guard_tower_squad/guard_tower_squad.tscn"),#5
+	
+	# caravan
+	preload("res://scenes/tile_units/squad/siege_engine_squad/caravan_squad.tscn")#6
 ]
 const members = [
 	preload("res://scenes/tile_units/squad_member/infantry_member/infantry_member.tscn"), #0
@@ -296,7 +299,8 @@ const squad_icon = [
 	preload("res://assets/user_interface/icons/squad/hammer_2.png"),
 	preload("res://assets/user_interface/icons/squad/mace.png"),
 	preload("res://assets/user_interface/icons/squad/hand_cannon.png"),
-	preload("res://assets/user_interface/icons/squad/grenade.png")
+	preload("res://assets/user_interface/icons/squad/grenade.png"),
+	preload("res://assets/user_interface/icons/squad/wagon.png")
 ]
 const squad_potraits = [
 	preload("res://assets/user_interface/squad_potrait/infantry/peasant.png"), #0
@@ -376,7 +380,11 @@ const squad_potraits = [
 	preload("res://assets/user_interface/potrait/49.png"),
 	preload("res://assets/user_interface/potrait/50.png"),
 	preload("res://assets/user_interface/potrait/51.png"),
-	preload("res://assets/user_interface/potrait/52.png")
+	preload("res://assets/user_interface/potrait/52.png"),
+	
+	preload("res://assets/user_interface/squad_potrait/siege_engine/caravan.png"),#77
+	preload("res://assets/user_interface/squad_potrait/siege_engine/caravan_vanguard.png"),#78
+	preload("res://assets/user_interface/squad_potrait/siege_engine/caravan_marksman.png"),#79
 ]
 
 const army_cards = [

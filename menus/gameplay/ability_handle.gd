@@ -493,6 +493,17 @@ const squad_abilities = [
 		"cooldown" : 45.0,
 		"required_enemy": false,
 	},
+	{
+		# range hand grenade weapon 44
+		# affect : self spawn
+		"name": "To Arms!",
+		"icon": preload("res://assets/user_interface/ability/to_arms_ability.png"),
+		"detail": "The Caravan and nearby allied squads brace for combat, increasing their defence for 25 second while awaiting reinforcements.",
+		"type": "siege",
+		"weapon_idx": 0,
+		"cooldown" : 60.0,
+		"required_enemy": false,
+	},
 ]
 
 const commander_only_ability = 18
@@ -1015,7 +1026,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 				elif squad_ability_idx == 32:
 					gameplay.call_deferred("force_command", 5, targets)
 					
-		34,35,36: # check
+		34,35,36,44: # check
 			if squad is SiegeEngineSquad:
 				squad.use_special_ability()
 				squad.set_modifiers([[squad.modifier_move_speed, 0.10, 1, icon_fist_up]])

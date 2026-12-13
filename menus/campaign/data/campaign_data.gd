@@ -1,11 +1,14 @@
 extends BaseData
 class_name CampaignData
 
-var campaign_name :String
+export var campaign_name :String
+export var faction_icon_idx :int
+export var faction_color_idx: int
 
 # map data
-var map_size :int
-var map_file_path :String
+export var map_size :int
+export var map_file_path :String
+
 var file_data :TileMapFileData
 
 # decorations
@@ -31,6 +34,9 @@ func from_dictionary(_data:Dictionary):
 	.from_dictionary(_data)
 	
 	campaign_name = _data["a"]
+	faction_icon_idx = _data["a1"]
+	faction_color_idx = _data["a2"]
+	
 	map_size = _data["b"]
 	map_file_path = _data["c"]
 	trees = _data["d"]
@@ -69,6 +75,9 @@ func from_dictionary(_data:Dictionary):
 func to_dictionary() -> Dictionary :
 	var _data :Dictionary = .to_dictionary()
 	_data["a"] = campaign_name
+	_data["a1"] = faction_icon_idx
+	_data["a2"] = faction_color_idx
+	
 	_data["b"] = map_size
 	_data["c"] = map_file_path
 	_data["d"] = trees

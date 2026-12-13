@@ -427,7 +427,7 @@ func display_abilities(s :SquadData, selected_index :int):
 		var for_range = is_range and weapon_idx == s.member_range_weapon_idx
 		var for_shield = is_shield and s.member_shield_idx != 0
 		var for_hero = is_hero and s.is_hero
-		var for_siege = is_siege and s.scene_idx in [2,3,4]
+		var for_siege = is_siege and s.scene_idx in [2,3,4,6]
 		
 		if not for_melee and not for_range and not for_shield and not for_hero and not for_siege:
 			continue
@@ -649,16 +649,30 @@ func _on_squad_card_pressed(idx:int, squad :SquadData):
 		var s
 		match (squad.scene_idx):
 			2:
-				s = preload("res://scenes/tile_units/siege_engine/catapult/catapult.tscn").instance()
 				dup_squad_data.squad_ability_idx = 34
+				s = preload("res://scenes/tile_units/siege_engine/catapult/catapult.tscn").instance()
+				siege_engine_holder.add_child(s)
 			3:
 				dup_squad_data.squad_ability_idx = 35
 				s = preload("res://scenes/tile_units/siege_engine/balista/balista.tscn").instance()
+				siege_engine_holder.add_child(s)
 			4:
 				dup_squad_data.squad_ability_idx = 36
 				s = preload("res://scenes/tile_units/siege_engine/trebuchet/trebuchet.tscn").instance()
+				siege_engine_holder.add_child(s)
+			6:
+				dup_squad_data.squad_ability_idx = 44
+				s = preload("res://scenes/tile_units/siege_engine/caravan/caravan.tscn").instance()
+				siege_engine_holder.add_child(s)
 				
-		siege_engine_holder.add_child(s)
+				if squad.member_melee_weapon_idx == 2:
+					s.set_display_cargo(0)
+				elif squad.member_melee_weapon_idx == 12:
+					s.set_display_cargo(1)
+				
+				if squad.member_range_weapon_idx == 3:
+					s.set_display_cargo(2)
+		
 	
 	# for shield scinanigan, 
 	# i regret made this shield and unshield varian 

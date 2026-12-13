@@ -33,6 +33,9 @@ func moving(delta :float):
 	if squad.visible:
 		rotation.y = lerp_angle(rotation.y, squad.rotation.y, 5 * delta)
 	
+func dead():
+	pass
+	
 func _process(delta):
 	moving(delta)
 

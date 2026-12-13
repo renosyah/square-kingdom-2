@@ -284,7 +284,10 @@ const template_squads = [
 	preload("res://data/squad_data/cavalry_household.tres"), # 20
 	preload("res://data/squad_data/engine_catapult.tres"),
 	preload("res://data/squad_data/engine_balista.tres"),
-	preload("res://data/squad_data/engine_trebuchet.tres")
+	preload("res://data/squad_data/engine_trebuchet.tres"),
+	preload("res://data/squad_data/engine_caravan_1.tres"),
+	preload("res://data/squad_data/engine_caravan_2.tres"),
+	preload("res://data/squad_data/engine_caravan_3.tres")
 ]
 # why current_army is array of int
 # its a value of index of custom_squads

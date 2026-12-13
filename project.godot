@@ -85,6 +85,11 @@ _global_script_classes=[ {
 "path": "res://menus/campaign/data/campaign_data.gd"
 }, {
 "base": "Node",
+"class": "CampaignIndex",
+"language": "GDScript",
+"path": "res://index/campaign_index.gd"
+}, {
+"base": "Node",
 "class": "CampaignMapSettlement",
 "language": "GDScript",
 "path": "res://menus/campaign/scripts/campaign_map_settlement.gd"
@@ -430,6 +435,7 @@ _global_script_class_icons={
 "BuildingData": "",
 "CampaignCompanyTool": "",
 "CampaignData": "",
+"CampaignIndex": "",
 "CampaignMapSettlement": "",
 "CampaignMapTree": "",
 "CampaignUtils": "",

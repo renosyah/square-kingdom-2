@@ -1,5 +1,7 @@
 extends Node
 
+const settlement_scene = preload("res://menus/campaign/scenes/settlement.tscn")
+
 onready var tile_map = $editable_tile_map
 onready var movable_camera = $movable_camera
 onready var ui = $ui
@@ -39,6 +41,7 @@ func _notification(what):
 			return
 			
 func on_back_pressed():
+	GlobalCampaign.save_campaign_saves()
 	Global.change_scene("res://menus/main_menu/main_menu.tscn", true)
 	
 func _setup_ui():
@@ -67,7 +70,16 @@ func _setup_map():
 
 func _on_editable_tile_map_on_map_ready():
 	Global.hide_transition()
-	
+	for id in current_campaign.settlements.keys():
+		var old = tile_map.get_tile(id)
+		old.scene_idx = 15
+		tile_map.update_spawned_tile(old)
+		
+		var tile = tile_map.get_tile_instance(id)
+		var settlement = settlement_scene.instance()
+		add_child(settlement)
+		settlement.translation = tile.translation
+		
 	for id in current_campaign.trees.keys():
 		var old = tile_map.get_tile(id)
 		old.scene_idx = current_campaign.trees[id]
@@ -75,9 +87,11 @@ func _on_editable_tile_map_on_map_ready():
 		
 	for tile in tile_map.get_tiles_instances():
 		tile.set_visibility(false)
-	
+		
 func _on_editable_tile_map_on_tile_updated(id, data, node):
+	node.set_visibility(false)
 	ui.minimap.update_spawned_tile(data)
+	ui.minimap.get_spawned_tile(id).set_visibility(false)
 
 func _on_ui_reset_camera():
 	movable_camera.rotation_degrees.y = 0

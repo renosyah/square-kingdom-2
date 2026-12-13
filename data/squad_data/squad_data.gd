@@ -187,17 +187,16 @@ func melee_attack_speed():
 
 func speed() -> float:
 	var _squad_attribute = squad_attribute()
-	var _speed = 0.75 # infantry
-	
-	if not scene_idx in [0, 1]: # sieges
-		_speed = 0.34
+	var _is_siege = not scene_idx in [0, 1]
+	var _speed = 0.75 if not _is_siege else 0.34 # base speed
 	
 	if is_mounted: # cavalry
 		_speed = 1.85
 	
-	_speed += EntityIndex.head_armors_stats[member_headgear_idx]["speed"]
-	_speed += EntityIndex.armors_stats[member_armor_idx]["speed"]
-	_speed += EntityIndex.shield_stats[member_shield_idx]["speed"]
+	if not _is_siege:
+		_speed += EntityIndex.head_armors_stats[member_headgear_idx]["speed"]
+		_speed += EntityIndex.armors_stats[member_armor_idx]["speed"]
+		_speed += EntityIndex.shield_stats[member_shield_idx]["speed"]
 	
 	if extra.has("speed_bonus_percentage"):
 		_speed = _speed * (1.0 + extra["speed_bonus_percentage"])

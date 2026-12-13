@@ -1,6 +1,6 @@
 extends Node
 
-const village_scene = preload("res://menus/campaign/scenes/village.tscn")
+const settlement_scene = preload("res://menus/campaign/scenes/settlement.tscn")
 
 onready var movable_camera = $movable_camera
 onready var tile_map = $editable_tile_map
@@ -80,10 +80,10 @@ func _on_editable_tile_map_on_map_ready():
 		tile_map.update_spawned_tile(old)
 		
 		var tile = tile_map.get_tile_instance(id)
-		var village = village_scene.instance()
-		add_child(village)
-		village.translation = tile.translation
-		villages.append(village)
+		var settlement = settlement_scene.instance()
+		add_child(settlement)
+		settlement.translation = tile.translation
+		villages.append(settlement)
 		
 	for id in current_campaign.trees.keys():
 		var old = tile_map.get_tile(id)

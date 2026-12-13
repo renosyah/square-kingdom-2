@@ -4,10 +4,13 @@ signal pressed
 signal delete
 
 var data :CampaignData
-onready var texture_rect = $Button/TextureRect
 onready var label = $Button/VBoxContainer/Label
+onready var bg = $Button/bg
+onready var icon = $Button/bg/icon
 
 func _ready():
+	bg.color = EntityIndex.player_colors[data.faction_color_idx]
+	icon.texture = CampaignIndex.faction_icons[data.faction_icon_idx]
 	label.text = data.campaign_name
 
 func _on_Button_pressed():
