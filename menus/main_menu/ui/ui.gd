@@ -135,32 +135,7 @@ func _on_change_bg():
 	texture_rect.texture = _bgs[bg_idx]
 	
 func _on_campaign_new_campaign():
-	var data = CampaignData.new()
-	data.campaign_name = '%s %s' % [RandomNameGenerator.generate_name(), RandomNameGenerator.generate_name()]
-	data.faction_icon_idx = randi() % CampaignIndex.faction_icons.size()
-	data.faction_color_idx = randi() % EntityIndex.player_colors.size()
-	
-	var f = FactionData.new()
-	f.faction_id = 1
-	f.faction_name = data.campaign_name
-	f.faction_icon_idx = data.faction_icon_idx
-	f.faction_color_idx = data.faction_color_idx
-	f.is_player = true
-	f.treasury = 5000
-	data.factions.append(f)
-	
-	for i in [2,3,4]:
-		var fa = FactionData.new()
-		fa.faction_id = i 
-		fa.faction_name = '%s %s' % [RandomNameGenerator.generate_name(), RandomNameGenerator.generate_name()]
-		fa.faction_icon_idx = randi() % CampaignIndex.faction_icons.size()
-		fa.faction_color_idx = randi() % EntityIndex.player_colors.size()
-		fa.is_player = false
-		fa.treasury = 5000
-		data.factions.append(fa)
-	
-	GlobalCampaign.current_campaign = data
-	GlobalCampaign.generate_grand_map()
+	GlobalCampaign.create_campaign()
 	Global.change_scene("res://menus/campaign/menus/setup/setup.tscn", true)
 	
 func _on_campaign_load_campaign(data :CampaignData):

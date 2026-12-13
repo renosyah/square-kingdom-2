@@ -21,6 +21,12 @@ margin_bottom = 100.0
 mouse_filter = 2
 color = Color( 0.188235, 0.188235, 0.188235, 1 )
 
+[node name="selected" type="ColorRect" parent="."]
+visible = false
+margin_right = 300.0
+margin_bottom = 100.0
+mouse_filter = 2
+
 [node name="MarginContainer" type="MarginContainer" parent="."]
 margin_right = 300.0
 margin_bottom = 100.0

@@ -1,6 +1,7 @@
 extends BaseData
 class_name CampaignData
 
+export var campaign_id :String
 export var campaign_name :String
 export var faction_icon_idx :int
 export var faction_color_idx: int
@@ -33,6 +34,7 @@ var tech_trees :Array # [ TechTreeData ]
 func from_dictionary(_data:Dictionary):
 	.from_dictionary(_data)
 	
+	campaign_id = _data["0"]
 	campaign_name = _data["a"]
 	faction_icon_idx = _data["a1"]
 	faction_color_idx = _data["a2"]
@@ -74,6 +76,8 @@ func from_dictionary(_data:Dictionary):
 
 func to_dictionary() -> Dictionary :
 	var _data :Dictionary = .to_dictionary()
+	_data["0"] = campaign_id
+	
 	_data["a"] = campaign_name
 	_data["a1"] = faction_icon_idx
 	_data["a2"] = faction_color_idx

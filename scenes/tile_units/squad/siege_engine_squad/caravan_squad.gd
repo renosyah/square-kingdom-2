@@ -122,18 +122,18 @@ func _get_squad_in_support_tile(tile_id, support_targets, resurect_targets):
 	if unit_positions.empty():
 		return
 		
-	var squad = unit_positions.pick_random()
-	if not is_instance_valid(squad):
-		return
+	for squad in unit_positions:
+		if not is_instance_valid(squad):
+			continue
+			
+		if squad.team != team:
+			continue
+			
+		support_targets.append(squad.get_path())
 		
-	if squad.team != team:
-		return
-		
-	support_targets.append(squad.get_path())
-	
-	var total_dead :int = squad.total_member - squad.member_alive
-	if total_dead > 0:
-		resurect_targets.append(squad.get_path())
+		var total_dead :int = squad.total_member - squad.member_alive
+		if total_dead > 0:
+			resurect_targets.append(squad.get_path())
 
 
 func special_ability_activated():

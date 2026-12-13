@@ -418,7 +418,7 @@ usage = 3
 render_target_update_mode = 3
 
 [node name="movable_camera" parent="Control/Control/VBoxContainer2/HBoxContainer/MarginContainer/ViewportContainer/Viewport" instance=ExtResource( 7 )]
-transform = Transform( 1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0.35, 0 )
+transform = Transform( 0.906308, -0.109382, 0.408218, 0, 0.965926, 0.258819, -0.422618, -0.23457, 0.875426, 0, 0.35, 0 )
 
 [node name="DirectionalLight" type="DirectionalLight" parent="Control/Control/VBoxContainer2/HBoxContainer/MarginContainer/ViewportContainer/Viewport/movable_camera"]
 transform = Transform( 1, 0, 0, 0, 0.516159, -0.856492, 0, 0.856492, 0.516159, 0, -0.338074, -0.0905867 )

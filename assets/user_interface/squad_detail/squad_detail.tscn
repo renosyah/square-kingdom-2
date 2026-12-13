@@ -19,7 +19,7 @@
 [ext_resource path="res://assets/user_interface/icons/attack_move_mode.png" type="Texture" id=17]
 [ext_resource path="res://assets/user_interface/icons/stop.png" type="Texture" id=18]
 [ext_resource path="res://assets/user_interface/icons/squad/catapult.png" type="Texture" id=19]
-[ext_resource path="res://assets/user_interface/icons/attack.png" type="Texture" id=20]
+[ext_resource path="res://assets/user_interface/icons/squad/caravan_supply.png" type="Texture" id=20]
 [ext_resource path="res://assets/user_interface/icons/squad/commander.png" type="Texture" id=21]
 [ext_resource path="res://assets/user_interface/icons/cooldown.png" type="Texture" id=22]
 [ext_resource path="res://assets/user_interface/icons/modifier_effect/fist_up.png" type="Texture" id=23]
@@ -432,7 +432,7 @@ size_flags_vertical = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4"]
 margin_right = 498.0
-margin_bottom = 811.0
+margin_bottom = 819.0
 mouse_filter = 2
 size_flags_horizontal = 3
 custom_constants/separation = 12
@@ -810,7 +810,7 @@ margin_right = 462.0
 margin_bottom = 48.0
 size_flags_horizontal = 3
 size_flags_vertical = 1
-text = "Siege engine offer tactical advantage for both offence and defence, they can takeout enemy at extreme range, defend them to keep their crew alive"
+text = "Siege engine offer tactical advantage for both offence and defence, they can takeout enemy at extreme range, caravan provide supply to sustain operation, defend them to keep their crew alive"
 autowrap = true
 
 [node name="HBoxContainer6" type="HBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3/HBoxContainer2"]

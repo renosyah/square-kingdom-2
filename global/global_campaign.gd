@@ -58,6 +58,34 @@ onready var settlement :CampaignMapSettlement = CampaignMapSettlement.new()
 onready var tree :CampaignMapTree = CampaignMapTree.new()
 onready var current_campaign :CampaignData = CampaignData.new()
 
+func create_campaign():
+	current_campaign = CampaignData.new()
+	current_campaign.campaign_id = Utils.create_unique_id()
+	current_campaign.campaign_name = '%s %s' % [RandomNameGenerator.generate_name(), RandomNameGenerator.generate_name()]
+	current_campaign.faction_icon_idx = randi() % CampaignIndex.faction_icons.size()
+	current_campaign.faction_color_idx = randi() % EntityIndex.player_colors.size()
+	
+	var f = FactionData.new()
+	f.faction_id = 1
+	f.faction_name = current_campaign.campaign_name
+	f.faction_icon_idx = current_campaign.faction_icon_idx
+	f.faction_color_idx = current_campaign.faction_color_idx
+	f.is_player = true
+	f.treasury = 5000
+	current_campaign.factions.append(f)
+	
+	for i in [2,3,4]:
+		var fa = FactionData.new()
+		fa.faction_id = i 
+		fa.faction_name = '%s %s' % [RandomNameGenerator.generate_name(), RandomNameGenerator.generate_name()]
+		fa.faction_icon_idx = randi() % CampaignIndex.faction_icons.size()
+		fa.faction_color_idx = randi() % EntityIndex.player_colors.size()
+		fa.is_player = false
+		fa.treasury = 5000
+		current_campaign.factions.append(fa)
+	
+	generate_grand_map()
+
 func load_campaign_tile_map_data(data :CampaignData):
 	data.file_data = TileMapFileData.new()
 	
@@ -70,15 +98,15 @@ func load_campaign_tile_map_data(data :CampaignData):
 	data.file_data.from_dictionary(results[1])
 	
 func save_campaign_tile_map_data(data :CampaignData):
-	SaveLoad.ensure_dir("user://%s/%s/" % [campaign_dir, data.campaign_name])
+	SaveLoad.ensure_dir("user://%s/%s/" % [campaign_dir, data.campaign_id])
 	
-	data.map_file_path = "%s/%s/map.dat" % [campaign_dir, data.campaign_name]
+	data.map_file_path = "%s/%s/map.dat" % [campaign_dir, data.campaign_id]
 	save_load_map.save_data_async(data.map_file_path, data.file_data.to_dictionary(), true)
 	yield(save_load_map,"save_done")
 	
 func delete_campaign(idx :int):
 	var data :CampaignData = campaign_saves[idx]
-	var path = "%s/%s/" % [campaign_dir, data.campaign_name]
+	var path = "%s/%s/" % [campaign_dir, data.campaign_id]
 	SaveLoad.delete_save(path, true)
 	campaign_saves.remove(idx)
 	yield(save_campaign_saves(),"completed")

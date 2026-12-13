@@ -48,10 +48,17 @@ func _display_factions():
 		item.faction = i
 		item.connect("pressed", self, "_on_faction_selected", [i])
 		faction_holder.add_child(item)
+		item.selected.visible = (i == selected_faction)
 		
 func _apply():
 	player_color_display.color = EntityIndex.player_colors[selected_faction.faction_color_idx]
 	player_potrait_display.texture = CampaignIndex.faction_icons[selected_faction.faction_icon_idx]
+	
+	if selected_faction.is_player:
+		GlobalCampaign.current_campaign.campaign_name = selected_faction.faction_name
+		GlobalCampaign.current_campaign.faction_color_idx = selected_faction.faction_color_idx
+		GlobalCampaign.current_campaign.faction_icon_idx = selected_faction.faction_icon_idx
+		
 	_display_factions()
 	
 func _on_edit_faction_name_text_changed(new_text):
