@@ -905,8 +905,10 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 		squad.attack_range = data.siege_engine_attack_range
 		squad.range_attack_speed = data.siege_engine_attack_speed
 		
+	# extra idx for caravan usage
 	squad.member_melee_weapon_idx = data.member_melee_weapon_idx
 	squad.member_range_weapon_idx = data.member_range_weapon_idx
+	squad.color_idx = data.color_idx
 	
 	squad.enable_spotting = true
 	squad.spotted_targets = spotted_enemy_units[squad.team]
@@ -1369,8 +1371,7 @@ remotesync func _force_command(_type_command :int, _squads :Array):
 				var total_dead :int = squad.total_member - squad.member_alive
 				if total_dead > 0:
 					squad.resurecting(1, false) # set false, no need to use RPC
-				
-				
+			
 # special spawning & cursing bullcrapt
 # [type_sigil :int, at_tile :Vector2, duration :float]
 func spawn_sigils(datas :Array):
@@ -1541,7 +1542,28 @@ func _on_target_affected_by_bees(squad :BaseSquad):
 		[squad.modifier_damage_receive, 0.25, 10, 2],
 	])
 
-
+func call_random_enlisted(caravan :BaseSquad):
+	var pawn :SquadData = Global.current_squads.pick_random().duplicate()
+	pawn.squad_id = -1 # not included
+	pawn.network_id = caravan.get_network_master()
+	pawn.player_id = caravan.player_id
+	pawn.team = caravan.team
+	pawn.squad_name = "Enlisted %s" % pawn.squad_name
+	pawn.node_name = Utils.create_unique_id()
+	pawn.current_tile = caravan.current_tile
+	pawn.move_tile = caravan.current_tile
+	pawn.color_idx = caravan.color_idx
+	
+	caravan.set_dead()
+	spawn_squad(pawn)
+	
+func add_modifier_overtime_bleed_damage(to_squad :BaseSquad):
+	var bleed_damage = preload("res://assets/overtime_damage/overtime_damage.tscn").instance()
+	bleed_damage.damage = int(rand_range(6,8))
+	bleed_damage.duration = 15
+	bleed_damage.by = to_squad.get_path()
+	to_squad.attach_melee_targets = [bleed_damage]
+	
 
 
 

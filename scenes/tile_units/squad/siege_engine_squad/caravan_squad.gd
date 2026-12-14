@@ -40,13 +40,16 @@ func _spawn_members():
 	._spawn_members()
 
 	if member_melee_weapon_idx == 2:
+		squad_ability_idx = 44
 		_support_type = 0
 		_siege_engine.set_display_cargo(0)
 	elif member_melee_weapon_idx == 12:
+		squad_ability_idx = 45
 		_support_type = 1
 		_siege_engine.set_display_cargo(1)
 		
 	if member_range_weapon_idx == 3:
+		squad_ability_idx = 46
 		_support_type = 2
 		_siege_engine.set_display_cargo(2)
 		
@@ -106,7 +109,7 @@ func _support_range(support_targets):
 		if not is_instance_valid(squad):
 			continue
 			
-		if member_range_weapon_idx == 0:
+		if not squad.has_range_weapon():
 			continue
 			
 		squad.set_modifiers([
@@ -135,7 +138,6 @@ func _get_squad_in_support_tile(tile_id, support_targets, resurect_targets):
 		if total_dead > 0:
 			resurect_targets.append(squad.get_path())
 
-
 func special_ability_activated():
 	.special_ability_activated()
 	
@@ -150,14 +152,42 @@ func special_ability_activated():
 	for tile_id in _support_area:
 		_get_squad_in_support_tile(tile_id, support_targets, resurect_targets)
 		
+	if squad_ability_idx == 44:
+		_caravan_ability_supply(support_targets)
+	elif squad_ability_idx == 45:
+		_caravan_ability_melee()
+	elif squad_ability_idx == 46:
+		_caravan_ability_range(support_targets)
+		
+func _caravan_ability_supply(support_targets):
 	for i in support_targets:
 		var squad = get_node_or_null(i)
-		if is_instance_valid(squad):
-			squad.set_modifiers([
-				[ modifier_damage_receive, -0.50, 25, 9], # damage receive
-				[ modifier_move_speed, -0.25, 25, 0], # movement speed
-			])
+		if not is_instance_valid(squad):
+			continue
+			
+		squad.set_modifiers([
+			[ modifier_damage_receive, -0.50, 25, 9], # damage receive
+			[ modifier_move_speed, -0.25, 25, 0], # movement speed
+		])
+		
+func _caravan_ability_melee():
+	Global.current_root.call_deferred("call_random_enlisted", self)
 	
+func _caravan_ability_range(support_targets):
+	if not Global.current_root:
+		return
+		
+	for i in support_targets:
+		var squad = get_node_or_null(i)
+		if not is_instance_valid(squad):
+			continue
+			
+		if not squad.has_range_weapon():
+			continue
+			
+		squad.set_modifiers([ [ modifier_range_damage, 0.25, 10, 12] ]) # range damage
+		Global.current_root.call_deferred("add_modifier_overtime_bleed_damage", squad)
+			
 func _on_siege_squad_destroyed():
 	#._on_siege_squad_destroyed()
 	yield(get_tree(),"idle_frame")

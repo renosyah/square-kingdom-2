@@ -89,7 +89,7 @@ func spawn_time() -> float:
 	if is_commander:
 		return 5.0 # commander always 5 second
 		
-	var _spawn_time = 15.0
+	var _spawn_time = 15.0 # base spawn time
 	_spawn_time += EntityIndex.melee_weapon_stats[member_melee_weapon_idx]["spawn_time"]
 	_spawn_time += EntityIndex.range_weapon_stats[member_range_weapon_idx]["spawn_time"]
 	_spawn_time += EntityIndex.head_armors_stats[member_headgear_idx]["spawn_time"]
@@ -100,7 +100,7 @@ func spawn_time() -> float:
 		_spawn_time += 10.0
 		
 	# this must be siege unit
-	if not scene_idx in [0, 1]:
+	if not scene_idx in [0, 1, 6]:
 		_spawn_time += 25.0
 		
 	# bonus by extra
@@ -187,16 +187,15 @@ func melee_attack_speed():
 
 func speed() -> float:
 	var _squad_attribute = squad_attribute()
-	var _is_siege = not scene_idx in [0, 1]
+	var _is_siege = not scene_idx in [0, 1, 6]
 	var _speed = 0.75 if not _is_siege else 0.34 # base speed
 	
 	if is_mounted: # cavalry
 		_speed = 1.85
 	
-	if not _is_siege:
-		_speed += EntityIndex.head_armors_stats[member_headgear_idx]["speed"]
-		_speed += EntityIndex.armors_stats[member_armor_idx]["speed"]
-		_speed += EntityIndex.shield_stats[member_shield_idx]["speed"]
+	_speed += EntityIndex.head_armors_stats[member_headgear_idx]["speed"]
+	_speed += EntityIndex.armors_stats[member_armor_idx]["speed"]
+	_speed += EntityIndex.shield_stats[member_shield_idx]["speed"]
 	
 	if extra.has("speed_bonus_percentage"):
 		_speed = _speed * (1.0 + extra["speed_bonus_percentage"])

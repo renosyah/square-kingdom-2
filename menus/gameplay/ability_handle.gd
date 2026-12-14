@@ -504,6 +504,28 @@ const squad_abilities = [
 		"cooldown" : 60.0,
 		"required_enemy": false,
 	},
+	{
+		# range hand grenade weapon 45
+		# affect : self spawn
+		"name": "Enlisted",
+		"icon": preload("res://assets/user_interface/ability/enlisted_ability.png"),
+		"detail": "The Caravan carries only a handful of men but has plenty of spare weapons. Recruit and arm local peasants to form a new fighting squad. Spawns one random squad from the current squad pool. Disbands the Caravan after recruitment.",
+		"type": "siege",
+		"weapon_idx": 0,
+		"cooldown" : 75.0,
+		"required_enemy": false,
+	},
+	{
+		# range hand grenade weapon 46
+		# affect : self spawn
+		"name": "Get Some!",
+		"icon": preload("res://assets/user_interface/ability/get_some_ability.png"),
+		"detail": "Nearby allied ranged units receive special ammunition. +25% ranged damage. First Attacks inflict bleed damage. Enemy Bleed for 10 seconds. After activated, Caravan suspends its normal support for 25 seconds while resupplying.",
+		"type": "siege",
+		"weapon_idx": 0,
+		"cooldown" : 55.0,
+		"required_enemy": false,
+	},
 ]
 
 const commander_only_ability = 18
@@ -1026,7 +1048,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 				elif squad_ability_idx == 32:
 					gameplay.call_deferred("force_command", 5, targets)
 					
-		34,35,36,44: # check
+		34, 35, 36, 44, 45, 46: # check
 			if squad is SiegeEngineSquad:
 				squad.use_special_ability()
 				squad.set_modifiers([[squad.modifier_move_speed, 0.10, 1, icon_fist_up]])

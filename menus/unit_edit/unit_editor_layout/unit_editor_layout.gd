@@ -661,19 +661,21 @@ func _on_squad_card_pressed(idx:int, squad :SquadData):
 				s = preload("res://scenes/tile_units/siege_engine/trebuchet/trebuchet.tscn").instance()
 				siege_engine_holder.add_child(s)
 			6:
-				dup_squad_data.squad_ability_idx = 44
 				s = preload("res://scenes/tile_units/siege_engine/caravan/caravan.tscn").instance()
 				siege_engine_holder.add_child(s)
 				
 				if squad.member_melee_weapon_idx == 2:
+					dup_squad_data.squad_ability_idx = 44
 					s.set_display_cargo(0)
+					
 				elif squad.member_melee_weapon_idx == 12:
+					dup_squad_data.squad_ability_idx = 45
 					s.set_display_cargo(1)
 				
 				if squad.member_range_weapon_idx == 3:
+					dup_squad_data.squad_ability_idx = 46
 					s.set_display_cargo(2)
 		
-	
 	# for shield scinanigan, 
 	# i regret made this shield and unshield varian 
 	# but what ever
