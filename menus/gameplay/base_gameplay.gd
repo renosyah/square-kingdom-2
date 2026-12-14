@@ -1338,6 +1338,7 @@ remotesync func _force_command(_type_command :int, _squads :Array):
 		if not is_instance_valid(squad):
 			continue
 			
+		# check if this squad owner peers side only
 		if squad.network_id != current_player_network_id:
 			continue
 			
@@ -1351,13 +1352,13 @@ remotesync func _force_command(_type_command :int, _squads :Array):
 			2: # revive all dead member 
 				# total member all - total alive 
 				var total_dead :int = squad.total_member - squad.member_alive
-				squad.resurecting(total_dead, false) # set false, no need to use RPC
+				squad.resurecting(total_dead)
 				
 			3: # instant cooldown
 				squad.start_ability_cooldown(1.0)
 				
 			4: # heal all squad member 
-				squad.healing(false) # set false, no need to use RPC
+				squad.healing()
 				
 			5: # stop squad then re assign the target randomly
 				squad.stop()
@@ -1370,7 +1371,7 @@ remotesync func _force_command(_type_command :int, _squads :Array):
 			6: # revive 1 at time
 				var total_dead :int = squad.total_member - squad.member_alive
 				if total_dead > 0:
-					squad.resurecting(1, false) # set false, no need to use RPC
+					squad.resurecting(1) # set false, no need to use RPC
 			
 # special spawning & cursing bullcrapt
 # [type_sigil :int, at_tile :Vector2, duration :float]

@@ -321,16 +321,26 @@ func load_squads(filepath :String = default_squads_filepath):
 	current_squads = []
 	var data = SaveLoad.load_save(filepath, true)
 	if data != null:
+		var _loaded_squads = []
 		for i in data["s"]:
 			var s :SquadData = SquadData.new()
 			s.from_dictionary(i)
-			current_squads.append(s)
-	
+			_loaded_squads.append(s)
+			
+		# set current by : templater + loaded
+		var _squads = template_squads + _loaded_squads
+		for sq in _squads:
+			current_squads.append(sq.duplicate())
+			
 func save_squads(filepath :String = default_squads_filepath):
 	var datas = []
 	for i in current_squads:
 		var s :SquadData = i
 		datas.append(s.to_dictionary())
+		
+	# remove template squad
+	for _i in template_squads.size():
+		datas.pop_front()
 		
 	var data :Dictionary = {"s":datas}
 	SaveLoad.save(filepath, data, true)
@@ -464,10 +474,12 @@ func create_bot_player() -> Array:
 	
 	while i < count:
 		var idx = randi() % current_squads.size()
-		if current_squads[idx].member_melee_weapon_idx in [17]:
-			continue
-			
-		if current_squads[idx].member_range_weapon_idx in [9]:
+		var s :SquadData = current_squads[idx]
+		
+		# prevent use of forbiden arsenal
+		var m = s.member_melee_weapon_idx
+		var r = s.member_range_weapon_idx
+		if m == 17 or r  == 9:
 			continue
 			
 		_bot_player_armies.append(idx)

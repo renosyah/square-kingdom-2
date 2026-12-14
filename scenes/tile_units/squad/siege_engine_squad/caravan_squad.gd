@@ -14,17 +14,15 @@ func _ready():
 	_halted_timer = Timer.new()
 	_halted_timer.one_shot = true
 	_halted_timer.wait_time = 25
+	_halted_timer.connect("timeout", self, "_halted_timer_timeout")
 	add_child(_halted_timer)
 	
 	minimum_range = 0
-	
-	_minimum_range_tiles = TileMapUtils.get_adjacent_tiles(
-		TileMapUtils.ARROW_DIRECTIONS, current_tile, minimum_range
-	)
+	_minimum_range_tiles = []
 	
 	_support_area = TileMapUtils.get_adjacent_tiles(
 		TileMapUtils.ARROW_DIRECTIONS, current_tile, 2
-	)
+	) + [current_tile]
 	
 func _init_formations():
 	#._init_formations()
@@ -38,7 +36,10 @@ func _init_formations():
 	
 func _spawn_members():
 	._spawn_members()
+	
+	_set_cargo()
 
+func _set_cargo():
 	if member_melee_weapon_idx == 2:
 		squad_ability_idx = 44
 		_support_type = 0
@@ -53,12 +54,15 @@ func _spawn_members():
 		_support_type = 2
 		_siege_engine.set_display_cargo(2)
 		
+func _halted_timer_timeout():
+	_set_cargo()
+	
 func _on_current_tile_updated(from_id :Vector2, to_id :Vector2):
 	._on_current_tile_updated(from_id, to_id)
 	
 	_support_area = TileMapUtils.get_adjacent_tiles(
 		TileMapUtils.ARROW_DIRECTIONS, current_tile, 2
-	)
+	) + [current_tile]
 	
 func _on_heal_timer():
 	._on_heal_timer()
@@ -142,6 +146,7 @@ func special_ability_activated():
 	.special_ability_activated()
 	
 	_halted_timer.start()
+	_siege_engine.set_display_cargo(-1)
 	
 	if not _is_master or is_dead:
 		return
