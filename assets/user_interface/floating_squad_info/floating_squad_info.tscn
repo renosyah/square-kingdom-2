@@ -92,30 +92,64 @@ mouse_filter = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="Control2"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control2"]
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = -18.0
-margin_top = -36.0
-margin_right = 18.0
-rect_min_size = Vector2( 36, 36 )
+margin_left = -35.0
+margin_top = -38.0
+margin_right = 35.0
+grow_vertical = 0
+mouse_filter = 2
+custom_constants/separation = 1
+
+[node name="debuff" type="VBoxContainer" parent="Control2/HBoxContainer"]
+margin_right = 16.0
+margin_bottom = 38.0
+rect_min_size = Vector2( 16, 0 )
+mouse_filter = 2
+custom_constants/separation = 1
+alignment = 2
+
+[node name="list" type="VBoxContainer" parent="Control2/HBoxContainer/debuff"]
+margin_top = 33.0
+margin_right = 16.0
+margin_bottom = 33.0
+rect_min_size = Vector2( 10, 0 )
+mouse_filter = 2
+custom_constants/separation = 1
+alignment = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Control2/HBoxContainer/debuff"]
+margin_top = 34.0
+margin_right = 16.0
+margin_bottom = 38.0
+rect_min_size = Vector2( 0, 4 )
 mouse_filter = 2
 
-[node name="ColorRect" type="ColorRect" parent="Control2/MarginContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="Control2/HBoxContainer"]
+margin_left = 17.0
+margin_top = 2.0
+margin_right = 53.0
+margin_bottom = 38.0
+rect_min_size = Vector2( 36, 36 )
+mouse_filter = 2
+size_flags_vertical = 8
+
+[node name="ColorRect" type="ColorRect" parent="Control2/HBoxContainer/MarginContainer"]
 margin_right = 36.0
 margin_bottom = 36.0
 mouse_filter = 2
 color = Color( 0, 0, 0, 1 )
 
-[node name="overlay" type="ColorRect" parent="Control2/MarginContainer"]
+[node name="overlay" type="ColorRect" parent="Control2/HBoxContainer/MarginContainer"]
 visible = false
 margin_right = 36.0
 margin_bottom = 36.0
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Control2/MarginContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="Control2/HBoxContainer/MarginContainer"]
 margin_left = 2.0
 margin_top = 2.0
 margin_right = 34.0
@@ -125,18 +159,18 @@ mouse_filter = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="color" type="ColorRect" parent="Control2/MarginContainer/MarginContainer"]
+[node name="color" type="ColorRect" parent="Control2/HBoxContainer/MarginContainer/MarginContainer"]
 margin_right = 32.0
 margin_bottom = 32.0
 mouse_filter = 2
 color = Color( 0.0431373, 0.352941, 0, 1 )
 
-[node name="MarginContainer2" type="MarginContainer" parent="Control2/MarginContainer/MarginContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="Control2/HBoxContainer/MarginContainer/MarginContainer"]
 margin_right = 32.0
 margin_bottom = 32.0
 mouse_filter = 2
 
-[node name="icon" type="TextureRect" parent="Control2/MarginContainer/MarginContainer/MarginContainer2"]
+[node name="icon" type="TextureRect" parent="Control2/HBoxContainer/MarginContainer/MarginContainer/MarginContainer2"]
 margin_left = 4.0
 margin_top = 4.0
 margin_right = 28.0
@@ -148,25 +182,25 @@ size_flags_vertical = 4
 texture = ExtResource( 2 )
 expand = true
 
-[node name="mounted" type="MarginContainer" parent="Control2/MarginContainer"]
+[node name="mounted" type="MarginContainer" parent="Control2/HBoxContainer/MarginContainer"]
 margin_right = 12.0
 margin_bottom = 12.0
 mouse_filter = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 
-[node name="color" type="ColorRect" parent="Control2/MarginContainer/mounted"]
+[node name="color" type="ColorRect" parent="Control2/HBoxContainer/MarginContainer/mounted"]
 margin_right = 12.0
 margin_bottom = 12.0
 mouse_filter = 2
 color = Color( 0, 0, 0, 1 )
 
-[node name="MarginContainer2" type="MarginContainer" parent="Control2/MarginContainer/mounted"]
+[node name="MarginContainer2" type="MarginContainer" parent="Control2/HBoxContainer/MarginContainer/mounted"]
 margin_right = 12.0
 margin_bottom = 12.0
 mouse_filter = 2
 
-[node name="icon" type="TextureRect" parent="Control2/MarginContainer/mounted/MarginContainer2"]
+[node name="icon" type="TextureRect" parent="Control2/HBoxContainer/MarginContainer/mounted/MarginContainer2"]
 margin_right = 12.0
 margin_bottom = 12.0
 rect_min_size = Vector2( 12, 12 )
@@ -176,17 +210,42 @@ size_flags_vertical = 4
 texture = ExtResource( 3 )
 expand = true
 
-[node name="hurt" type="ColorRect" parent="Control2/MarginContainer"]
+[node name="hurt" type="ColorRect" parent="Control2/HBoxContainer/MarginContainer"]
 margin_right = 36.0
 margin_bottom = 36.0
 mouse_filter = 2
 color = Color( 1, 0, 0, 0 )
 
-[node name="heal" type="ColorRect" parent="Control2/MarginContainer"]
+[node name="heal" type="ColorRect" parent="Control2/HBoxContainer/MarginContainer"]
 margin_right = 36.0
 margin_bottom = 36.0
 mouse_filter = 2
 color = Color( 0, 1, 0.133333, 0 )
+
+[node name="buff" type="VBoxContainer" parent="Control2/HBoxContainer"]
+margin_left = 54.0
+margin_right = 70.0
+margin_bottom = 38.0
+rect_min_size = Vector2( 16, 0 )
+mouse_filter = 2
+custom_constants/separation = 1
+alignment = 2
+
+[node name="list" type="VBoxContainer" parent="Control2/HBoxContainer/buff"]
+margin_top = 33.0
+margin_right = 16.0
+margin_bottom = 33.0
+rect_min_size = Vector2( 10, 0 )
+mouse_filter = 2
+custom_constants/separation = 1
+alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control2/HBoxContainer/buff"]
+margin_top = 34.0
+margin_right = 16.0
+margin_bottom = 38.0
+rect_min_size = Vector2( 0, 4 )
+mouse_filter = 2
 
 [node name="Control3" type="Control" parent="."]
 margin_right = 80.0

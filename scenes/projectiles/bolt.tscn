@@ -3,7 +3,7 @@
 [ext_resource path="res://scenes/projectiles/bolt.gd" type="Script" id=1]
 [ext_resource path="res://scenes/projectiles/bolt.obj" type="ArrayMesh" id=2]
 [ext_resource path="res://scenes/tiles/materials/wood_material.tres" type="Material" id=3]
-[ext_resource path="res://scenes/equipment/material/unsanded_white.tres" type="Material" id=4]
+[ext_resource path="res://scenes/equipment/material/white_unshaded.tres" type="Material" id=4]
 
 [node name="bolt" type="Spatial"]
 script = ExtResource( 1 )

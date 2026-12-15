@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=2]
+[gd_scene load_steps=40 format=2]
 
 [ext_resource path="res://scenes/tile_units/siege_engine/caravan/caravan.gd" type="Script" id=1]
 [ext_resource path="res://scenes/tile_units/squad_member/cavalry_member/horse.obj" type="ArrayMesh" id=2]
@@ -7,9 +7,9 @@
 [ext_resource path="res://scenes/tile_units/squad_member/cavalry_member/horse_leg.obj" type="ArrayMesh" id=5]
 [ext_resource path="res://scenes/tiles/materials/wood_material.tres" type="Material" id=6]
 [ext_resource path="res://scenes/equipment/material/leather.tres" type="Material" id=7]
-[ext_resource path="res://scenes/tiles/materials/desert.tres" type="Material" id=8]
-[ext_resource path="res://scenes/tiles/materials/water_material.tres" type="Material" id=9]
-[ext_resource path="res://scenes/buildings/camp/barrel_2.obj" type="ArrayMesh" id=10]
+[ext_resource path="res://scenes/buildings/camp/sack.obj" type="ArrayMesh" id=8]
+[ext_resource path="res://scenes/tiles/materials/rock_material.tres" type="Material" id=9]
+[ext_resource path="res://scenes/tiles/materials/desert.tres" type="Material" id=10]
 [ext_resource path="res://scenes/buildings/camp/crate_1.obj" type="ArrayMesh" id=11]
 [ext_resource path="res://scenes/buildings/camp/barrel_1.obj" type="ArrayMesh" id=12]
 [ext_resource path="res://scenes/equipment/material/iron.tres" type="Material" id=13]
@@ -20,6 +20,7 @@
 [ext_resource path="res://scenes/equipment/weapons/sword/sword_curve.obj" type="ArrayMesh" id=18]
 [ext_resource path="res://scenes/equipment/weapons/bow/bow.obj" type="ArrayMesh" id=19]
 [ext_resource path="res://scenes/equipment/material/white.tres" type="Material" id=20]
+[ext_resource path="res://scenes/buildings/camp/rolled_tent.obj" type="ArrayMesh" id=21]
 
 [sub_resource type="Animation" id=4]
 length = 0.001
@@ -691,29 +692,28 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.300111, 0 )
 transform = Transform( -0.0116586, 0.999932, 0, -0.999932, -0.0116586, 0, 0, 0, 1, 0, 0, 0 )
 
 [node name="supply" type="Spatial" parent="pivot/body"]
+visible = false
 
 [node name="barrel2" type="MeshInstance" parent="pivot/body/supply"]
-transform = Transform( -3.02665e-08, -0.102754, 0.692417, -0.032523, 0.691669, 0.102643, -0.699244, -0.0321707, -0.00477412, 0.155892, 0.00667617, 0.100691 )
+transform = Transform( 0.00470809, -0.172, 0.469461, -0.0227486, 0.468922, 0.172031, -0.49946, -0.0229791, -0.00341009, 0.146406, 0.00193334, 0.146934 )
 cast_shadow = 0
-mesh = ExtResource( 10 )
+mesh = ExtResource( 8 )
 skeleton = NodePath("../../..")
 software_skinning_transform_normals = false
 material/0 = ExtResource( 6 )
-material/1 = ExtResource( 7 )
-material/2 = ExtResource( 9 )
+material/1 = ExtResource( 10 )
 
 [node name="barrel3" type="MeshInstance" parent="pivot/body/supply"]
-transform = Transform( -3.02938e-08, 0.0984494, 0.693042, -0.032523, 0.692293, -0.0983431, -0.699244, -0.0321997, 0.00457406, -0.160665, 0.00667617, 0.100691 )
+transform = Transform( -0.00413579, 0.157232, 0.474616, -0.0228596, 0.474077, -0.157253, -0.49946, -0.0229998, 0.00326718, -0.148808, 0.00311902, 0.146934 )
 cast_shadow = 0
-mesh = ExtResource( 10 )
+mesh = ExtResource( 8 )
 skeleton = NodePath("../../..")
 software_skinning_transform_normals = false
 material/0 = ExtResource( 6 )
-material/1 = ExtResource( 7 )
-material/2 = ExtResource( 8 )
+material/1 = ExtResource( 10 )
 
 [node name="barrel4" type="MeshInstance" parent="pivot/body/supply"]
-transform = Transform( -2.52485e-08, 0.0652056, 0.596446, 0.0230118, 0.596007, -0.0651576, -0.599559, 0.0228754, -0.00250085, -0.162701, 0.00667617, -0.1034 )
+transform = Transform( -1.07568e-08, 0.0434704, 0.397631, 0.0268471, 0.397338, -0.0434384, -0.699485, 0.0152503, -0.00166723, -0.133221, 0.0158251, -0.0571574 )
 cast_shadow = 0
 mesh = ExtResource( 11 )
 skeleton = NodePath("../../..")
@@ -722,7 +722,7 @@ material/0 = ExtResource( 6 )
 material/1 = ExtResource( 7 )
 
 [node name="barrel5" type="MeshInstance" parent="pivot/body/supply"]
-transform = Transform( -2.48414e-08, -0.0844474, 0.594028, 0.0230117, 0.593591, 0.0843852, -0.599559, 0.0227827, 0.00323878, 0.166191, 0.00667617, -0.1034 )
+transform = Transform( -6.51926e-08, -0.0562982, 0.396018, 0.026847, 0.395727, 0.0562568, -0.699485, 0.0151884, 0.00215916, 0.137727, 0.0168417, -0.0571574 )
 cast_shadow = 0
 mesh = ExtResource( 11 )
 skeleton = NodePath("../../..")
@@ -738,6 +738,24 @@ skeleton = NodePath("../../..")
 software_skinning_transform_normals = false
 material/0 = ExtResource( 6 )
 material/1 = ExtResource( 7 )
+
+[node name="barrel8" type="MeshInstance" parent="pivot/body/supply"]
+transform = Transform( 0.3, 0, 0, 0, 0.299915, 0.00713075, 0, -0.00713075, 0.299915, 0.11405, 0.110253, -0.0747533 )
+cast_shadow = 0
+mesh = ExtResource( 21 )
+skeleton = NodePath("../../..")
+software_skinning_transform_normals = false
+material/0 = ExtResource( 6 )
+material/1 = ExtResource( 9 )
+
+[node name="barrel9" type="MeshInstance" parent="pivot/body/supply"]
+transform = Transform( 0.3, 0, 0, 0, 0.299378, 0.0193127, 0, -0.0193127, 0.299378, -0.130177, 0.110253, -0.0684609 )
+cast_shadow = 0
+mesh = ExtResource( 21 )
+skeleton = NodePath("../../..")
+software_skinning_transform_normals = false
+material/0 = ExtResource( 6 )
+material/1 = ExtResource( 9 )
 
 [node name="melee" type="Spatial" parent="pivot/body"]
 visible = false
@@ -860,7 +878,6 @@ material/0 = ExtResource( 13 )
 material/1 = ExtResource( 6 )
 
 [node name="range" type="Spatial" parent="pivot/body"]
-visible = false
 
 [node name="barrel4" type="MeshInstance" parent="pivot/body/range"]
 transform = Transform( -2.52485e-08, 0.0652055, 0.596445, -0.117917, 0.584814, -0.0639339, -0.588299, -0.117218, 0.0128147, -0.162701, 0.00667617, 0.10948 )
@@ -889,14 +906,6 @@ software_skinning_transform_normals = false
 material/0 = ExtResource( 6 )
 material/1 = ExtResource( 7 )
 
-[node name="MeshInstance" type="MeshInstance" parent="pivot/body/range"]
-transform = Transform( 0.997349, -0.0711585, 0.0151369, -0.0727507, -0.975522, 0.207514, 0, -0.208065, -0.978115, -0.120316, 0.0701657, -0.0367777 )
-cast_shadow = 0
-mesh = ExtResource( 18 )
-software_skinning_transform_normals = false
-material/1 = ExtResource( 7 )
-material/2 = ExtResource( 20 )
-
 [node name="Spatial" type="Spatial" parent="pivot/body/range"]
 transform = Transform( 1, 0, 0, 0, 0.999992, -0.00396168, 0, 0.00396168, 0.999992, 0.0248851, 0.0903788, 0.00268259 )
 
@@ -919,7 +928,7 @@ material/1 = ExtResource( 13 )
 material/2 = ExtResource( 7 )
 
 [node name="Spatial2" type="Spatial" parent="pivot/body/range"]
-transform = Transform( 1, 0, 0, 0, 0.839041, -0.544068, 0, 0.544068, 0.839041, -0.099798, 0.137962, -0.0624011 )
+transform = Transform( 1, 0, 0, 0, 0.839041, -0.544068, 0, 0.544068, 0.839041, -0.099798, 0.137962, -0.0367761 )
 
 [node name="MeshInstance" type="MeshInstance" parent="pivot/body/range/Spatial2"]
 transform = Transform( -1, 0, -8.74228e-08, 6.84311e-08, -0.622323, -0.78276, -5.44052e-08, -0.78276, 0.622323, 0, -0.0855581, 0.114803 )
@@ -936,6 +945,15 @@ mesh = ExtResource( 19 )
 software_skinning_transform_normals = false
 material/0 = ExtResource( 6 )
 material/1 = ExtResource( 13 )
+
+[node name="MeshInstance3" type="MeshInstance" parent="pivot/body/range/Spatial2"]
+transform = Transform( 0.997349, -0.0711585, 0.0151369, -0.0610408, -0.931705, -0.358048, 0.0395813, 0.356175, -0.933581, -0.020518, -0.0380555, 0.0659222 )
+cast_shadow = 0
+mesh = ExtResource( 18 )
+skeleton = NodePath("../..")
+software_skinning_transform_normals = false
+material/1 = ExtResource( 7 )
+material/2 = ExtResource( 20 )
 
 [node name="body" type="MeshInstance" parent="pivot/body"]
 transform = Transform( -1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0 )

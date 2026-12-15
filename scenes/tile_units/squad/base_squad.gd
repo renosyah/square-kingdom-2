@@ -8,6 +8,7 @@ signal on_squad_taking_damage(squad, amount)
 signal on_squad_taking_heal(squad)
 signal on_squad_dead(unit)
 signal on_squad_set_modifier(squad, datas)
+signal on_squad_modifier_expired(squad, datas)
 signal on_squad_modifier_clear(squad)
 
 const hurt_sounds = [
@@ -1175,8 +1176,9 @@ remote func _start_ability_cooldown(v :float):
 # 0=melee speed, 1:range speed, 2:move speed, 3:damage receive, 4:melee damage, 5:range damage, value is percentage
 func set_modifiers(datas :Array, remove_modifier :Array = []):
 	for data in datas:
-		var id = int(rand_range(-100, 100))
-		data.append(id)
+		var id = _modifier_idx # int(rand_range(-100, 100))
+		data.append(id) # add unique id at END
+		_modifier_idx += 1
 		
 	_pending_modifier_send.append([datas, remove_modifier])
 	
@@ -1188,7 +1190,11 @@ const modifier_damage_receive = 3
 const modifier_melee_damage = 4
 const modifier_range_damage = 5
 
+var _modifier_idx :int # make id random dont make it unique, so use increment
 var _modifiers :Dictionary = {} # {type:{id:value}}
+
+func get_modifiers():
+	return _modifiers
 
 remotesync func _set_modifiers(datas :Array):
 	for i in datas:
@@ -1242,11 +1248,25 @@ func _on_buff_debuff_expired(type :int, id:int, timer :Timer):
 	_update_multiplier(type)
 	timer.queue_free()
 	
-func _get_modifiers_value(type :int) -> float:
-	var v = 0.0
+	emit_signal("on_squad_modifier_expired", self, [type, id])
+	
+func is_modifier_have_value(type :int) -> bool:
 	if not _modifiers.has(type):
+		return false
+		
+	if _modifiers[type].empty():
+		return false
+		
+	return true
+	
+func get_modifiers_value(type :int) -> float:
+	var v = 0.0
+	
+	if not is_modifier_have_value(type):
 		return v
 		
+	# note
+	# _modifiers[type modifier] = {id:value}.values()
 	for values in _modifiers[type].values():
 		v += values
 	
@@ -1255,17 +1275,17 @@ func _get_modifiers_value(type :int) -> float:
 func _update_multiplier(type :int):
 	match type:
 		modifier_melee_speed:
-			melee_attack_speed_mul = _get_modifiers_value(type)
+			melee_attack_speed_mul = get_modifiers_value(type)
 		modifier_range_speed:
-			range_attack_speed_mul = _get_modifiers_value(type)
+			range_attack_speed_mul = get_modifiers_value(type)
 		modifier_move_speed:
-			speed_mul = _get_modifiers_value(type)
+			speed_mul = get_modifiers_value(type)
 		modifier_damage_receive:
-			damage_receive_mul = _get_modifiers_value(type)
+			damage_receive_mul = get_modifiers_value(type)
 		modifier_melee_damage:
-			melee_damage_mul = _get_modifiers_value(type)
+			melee_damage_mul = get_modifiers_value(type)
 		modifier_range_damage:
-			range_damage_mul = _get_modifiers_value(type)
+			range_damage_mul = get_modifiers_value(type)
 			
 func _get_attack_damage(type:int, unmod :int) -> int:
 	match type:

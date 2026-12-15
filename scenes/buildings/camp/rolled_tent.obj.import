@@ -1,0 +1,21 @@
+[remap]
+
+importer="wavefront_obj"
+type="Mesh"
+path="res://.import/rolled_tent.obj-c243b52a26d9c768faf7059399106fee.mesh"
+
+[deps]
+
+files=[ "res://.import/rolled_tent.obj-c243b52a26d9c768faf7059399106fee.mesh" ]
+
+source_file="res://scenes/buildings/camp/rolled_tent.obj"
+dest_files=[ "res://.import/rolled_tent.obj-c243b52a26d9c768faf7059399106fee.mesh", "res://.import/rolled_tent.obj-c243b52a26d9c768faf7059399106fee.mesh" ]
+
+[params]
+
+scale_mesh=Vector3( 1, 1, 1 )
+offset_mesh=Vector3( 0, 0, 0 )
+optimize_mesh_flags=4286
+generate_tangents=true
+vertex_cache_optimization=true
+octahedral_compression=true

@@ -1,6 +1,42 @@
 extends MarginContainer
 class_name FloatingSquadInfo
 
+const modifier_icon = preload("res://assets/user_interface/floating_squad_info/modifier_icon/modifier_icon.tscn")
+
+# modifier_melee_speed = 0
+# modifier_range_speed = 1
+# modifier_move_speed = 2
+# modifier_damage_receive = 3
+# modifier_melee_damage = 4
+# modifier_range_damage = 5
+
+const type_modifier = {
+	0: [
+		preload("res://assets/user_interface/icons/modifier_effect/beserk.png"),
+		preload("res://assets/user_interface/icons/modifier_effect/zap.png"),
+	],
+	1: [
+		preload("res://assets/user_interface/icons/refresh.png"),
+		preload("res://assets/user_interface/icons/modifier_effect/debuffed.png")
+	],
+	2: [
+		preload("res://assets/user_interface/icons/modifier_effect/move_speed.png"),
+		preload("res://assets/user_interface/icons/modifier_effect/slowed.png")
+	],
+	3:[
+		preload("res://assets/user_interface/icons/modifier_effect/defence_up.png"),
+		preload("res://assets/user_interface/icons/dead.png")
+	],
+	4: [
+		preload("res://assets/user_interface/icons/sword_attack.png"),
+		preload("res://assets/user_interface/icons/sword_attack.png"),# ??
+	],
+	5: [
+		preload("res://assets/user_interface/icons/attack.png"),
+		preload("res://assets/user_interface/icons/attack.png") # ??
+	],
+}
+
 export var icon :StreamTexture
 export var color :Color
 export var floating_hurt :bool
@@ -11,17 +47,16 @@ export var side_state :int # 0:own, 1:friendly, 2:enemy
 var selected_squads :Array # refrences
 var squad # refrences of BaseSquad
 
-onready var _bg_color = $Control2/MarginContainer/ColorRect
-onready var _bg_color_icn = $Control2/MarginContainer/mounted/color
+onready var _bg_color = $Control2/HBoxContainer/MarginContainer/ColorRect
+onready var _bg_color_icn = $Control2/HBoxContainer/MarginContainer/mounted/color
 
-
-onready var _color = $Control2/MarginContainer/MarginContainer/color
-onready var _icon = $Control2/MarginContainer/MarginContainer/MarginContainer2/icon
-onready var _overlay = $Control2/MarginContainer/overlay
-onready var _hurt = $Control2/MarginContainer/hurt
-onready var _heal = $Control2/MarginContainer/heal
-onready var _color2 = $Control2/MarginContainer/mounted/color
-onready var _icon2 = $Control2/MarginContainer/mounted/MarginContainer2/icon
+onready var _color = $Control2/HBoxContainer/MarginContainer/MarginContainer/color
+onready var _icon = $Control2/HBoxContainer/MarginContainer/MarginContainer/MarginContainer2/icon
+onready var _overlay = $Control2/HBoxContainer/MarginContainer/overlay
+onready var _hurt = $Control2/HBoxContainer/MarginContainer/hurt
+onready var _heal = $Control2/HBoxContainer/MarginContainer/heal
+onready var _color2 = $Control2/HBoxContainer/MarginContainer/mounted/color
+onready var _icon2 = $Control2/HBoxContainer/MarginContainer/mounted/MarginContainer2/icon
 
 onready var _temp_green = $Control/temp_green
 onready var _temp_red = $Control/temp_red
@@ -32,9 +67,13 @@ onready var _hp_bar = $Control/MarginContainer/hp_bar
 
 onready var _green_color = $Control/temp_green.color
 onready var _red_color = $Control/temp_red.color
-onready var _mounted = $Control2/MarginContainer/mounted
+onready var _mounted = $Control2/HBoxContainer/MarginContainer/mounted
+
+onready var _debuff_list = $Control2/HBoxContainer/debuff/list
+onready var _buff_list = $Control2/HBoxContainer/buff/list
 
 var _member_bars :Dictionary = {} # {member:colorrect}
+var _modifiers :Dictionary
 
 func _ready():
 	visible = false
@@ -46,12 +85,17 @@ func _ready():
 	_bg_color.color = side_color
 	_bg_color_icn.color = side_color
 	
-	
 	squad.connect("on_squad_taking_damage", self, "_on_squad_taking_damage")
 	squad.connect("on_squad_taking_heal", self, "_on_squad_taking_heal")
 	squad.connect("on_squad_member_dead", self, "_on_squad_member_updated")
 	squad.connect("on_squad_member_resurect", self, "_on_squad_member_updated")
 	squad.connect("on_unit_clicked", self, "_on_unit_clicked")
+	
+	squad.connect("on_squad_set_modifier", self, "_on_squad_modifier_update")
+	squad.connect("on_squad_modifier_expired", self, "_on_squad_modifier_update")
+	
+	# empty string as dummy 2nd param
+	squad.connect("on_squad_modifier_clear", self, "_on_squad_modifier_update", [ [] ]) 
 	
 	yield(squad,"on_squad_member_ready")
 	_update_bar()
@@ -64,6 +108,8 @@ func _ready():
 		_hp_bar.max_value = squad.get_members()[0].max_hp
 		_hp_bar.value = squad.get_members()[0].hp
 		
+	_modifiers = squad.get_modifiers()
+	
 func _process(delta):
 	if floating_hurt and visible:
 		_hurt.color.a = lerp(_hurt.color.a, 0, 5 * delta)
@@ -164,3 +210,45 @@ func _on_unit_clicked(_v):
 	
 func _on_Button_pressed():
 	squad.click()
+
+func _on_squad_modifier_update(squad, _i :Array):
+	for i in _debuff_list.get_children():
+		_debuff_list.remove_child(i)
+		i.queue_free()
+		
+	for i in _buff_list.get_children():
+		_buff_list.remove_child(i)
+		i.queue_free()
+		
+	for type in _modifiers.keys():
+		if not squad.is_modifier_have_value(type):
+			continue
+			
+		add_modifier_icon(type, squad.get_modifiers_value(type))
+		
+func add_modifier_icon(type :int, val :float):
+	var value :float = clamp(val, -0.99, 0.99)
+	var is_buff :bool = value > 0.0
+	if type == squad.modifier_damage_receive:
+		is_buff = value < 0.0
+		
+	var item = modifier_icon.instance()
+	item.color = _green_color if is_buff else _red_color
+
+	if is_buff:
+		item.icon = type_modifier[type][0]
+		_buff_list.add_child(item)
+		
+	else:
+		item.icon = type_modifier[type][1]
+		_debuff_list.add_child(item)
+
+
+
+
+
+
+
+
+
+

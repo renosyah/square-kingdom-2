@@ -1561,8 +1561,8 @@ func call_random_enlisted(caravan :BaseSquad):
 	
 func add_modifier_overtime_bleed_damage(to_squad :BaseSquad):
 	var bleed_damage = preload("res://assets/overtime_damage/overtime_damage.tscn").instance()
-	bleed_damage.damage = int(rand_range(6,8))
-	bleed_damage.duration = 15
+	bleed_damage.damage = int(rand_range(24,45))
+	bleed_damage.duration = 25
 	bleed_damage.by = to_squad.get_path()
 	to_squad.attach_melee_targets = [bleed_damage]
 	

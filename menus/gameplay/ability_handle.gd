@@ -520,10 +520,10 @@ const squad_abilities = [
 		# affect : self spawn
 		"name": "Get Some!",
 		"icon": preload("res://assets/user_interface/ability/get_some_ability.png"),
-		"detail": "Nearby allied ranged units receive special ammunition. +25% ranged damage. First Attacks inflict bleed damage. Enemy Bleed for 10 seconds. After activated, Caravan suspends its normal support for 25 seconds while resupplying.",
+		"detail": "Nearby allied ranged units receive very special ammunition. +25% ranged damage. First Attacks inflict bleed damage. Enemy Bleed for 10 seconds. After activated, Caravan suspends its normal support for 25 seconds while resupplying.",
 		"type": "siege",
 		"weapon_idx": 0,
-		"cooldown" : 55.0,
+		"cooldown" : 85.0,
 		"required_enemy": false,
 	},
 ]

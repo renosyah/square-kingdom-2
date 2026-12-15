@@ -133,7 +133,7 @@ func _get_squad_in_support_tile(tile_id, support_targets, resurect_targets):
 		if not is_instance_valid(squad):
 			continue
 			
-		if squad.team != team:
+		if squad.team != team or squad == self:
 			continue
 			
 		support_targets.append(squad.get_path())
