@@ -304,7 +304,9 @@ const squad_icon = [
 	preload("res://assets/user_interface/icons/squad/caravan_supply.png"),
 	preload("res://assets/user_interface/icons/squad/caravan_vanguard.png"),
 	preload("res://assets/user_interface/icons/squad/caravan_marksman.png"), 
-	
+	preload("res://assets/user_interface/icons/squad/icon_sack.png"),
+	preload("res://assets/user_interface/icons/squad/icon_anvil.png"),
+	preload("res://assets/user_interface/icons/squad/icon_ammo.png")
 ]
 const squad_potraits = [
 	preload("res://assets/user_interface/squad_potrait/infantry/peasant.png"), #0
