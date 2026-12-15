@@ -260,6 +260,12 @@ func view_range() -> int:
 	base += 1 if is_mounted else 0
 	return int(max(base, 1)) # prevent less than 1
 
+func damage_negation_chance()-> float:
+	var _v = 0.0
+	_v += EntityIndex.head_armors_stats[member_headgear_idx]["damage_negation_chance"]
+	_v += EntityIndex.shield_stats[member_armor_idx]["damage_negation_chance"]
+	return clamp(_v, 0.0, 0.25)
+
 func from_dictionary(_data : Dictionary):
 	.from_dictionary(_data)
 	scene_idx = _data.get("a", 0)

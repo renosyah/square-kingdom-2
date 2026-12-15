@@ -131,14 +131,14 @@ func save_edited_map(vp :Viewport):
 	yield(_save_manifest(map_file,vp),"completed")
 	
 func _save_map() -> String:
-	var map_name = current_tile_map_manifest_data.map_name
+	var map_name = current_tile_map_manifest_data.map_name.hash()
 	var file_path = "user://%s/%s.map" % [map_dir, map_name]
 	save_map(file_path, current_tile_map_file_data.to_dictionary(), false)
 	yield(save_load_map,"save_done")
 	return file_path
 	
 func _save_manifest(map_file:String,vp :Viewport):
-	var map_name = current_tile_map_manifest_data.map_name
+	var map_name = current_tile_map_manifest_data.map_name.hash()
 	var file_path = "user://%s/%s.manifest" % [map_dir, map_name]
 	var img_path = yield(save_ss(map_name,vp), "completed")
 	current_tile_map_manifest_data.map_image_file_path = img_path
@@ -148,7 +148,7 @@ func _save_manifest(map_file:String,vp :Viewport):
 	SaveLoad.save(file_path, current_tile_map_manifest_data.to_dictionary(), false)
 	
 func delete_map():
-	var map_name = current_tile_map_manifest_data.map_name
+	var map_name = current_tile_map_manifest_data.map_name.hash()
 	SaveLoad.delete_save("user://%s/%s.manifest" % [map_dir, map_name], false)
 	SaveLoad.delete_save("user://%s/%s.map" % [map_dir, map_name], false)
 	

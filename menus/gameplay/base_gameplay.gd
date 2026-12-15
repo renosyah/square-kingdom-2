@@ -869,6 +869,7 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 	squad.squad_ability_idx = data.squad_ability_idx
 	squad.rapid_fire_mode = (data.range_fire_mode == 1) and (not data.is_hero)
 	squad.is_hero = data.is_hero
+	squad.damage_negation_chance = data.damage_negation_chance()
 	
 	squad.banner_icon_idx = data.banner_icon_idx
 	squad.banner_icon = EntityIndex.banner_icons[data.banner_icon_idx]

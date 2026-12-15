@@ -107,21 +107,21 @@ const head_armors = [
 	preload("res://scenes/equipment/headgear/helm/helm_5.tscn"),#14
 ]
 const head_armors_stats = {
-	0:{'hp':0,'speed':0,'spawn_time':1,'view':3},
-	1:{'hp':5,'speed':0,'spawn_time':1,'view':2},
-	2:{'hp':12,'speed':-0.012,'spawn_time':2,'view':1},
-	3:{'hp':22,'speed':-0.023,'spawn_time':3,'view':0},
-	4:{'hp':23,'speed':-0.035,'spawn_time':3,'view':0},
-	5:{'hp':28,'speed':-0.062,'spawn_time':4,'view':-2},
-	6:{'hp':11,'speed':-0.008,'spawn_time':2,'view':1},
-	7:{'hp':24,'speed':-0.015,'spawn_time':2,'view':-2},
-	8:{'hp':5,'speed':0,'spawn_time':1,'view':2},
-	9:{'hp':5,'speed':0,'spawn_time':1,'view':2},
-	10:{'hp':28,'speed':-0.062,'spawn_time':4,'view':-2},
-	11:{'hp':35,'speed':-0.068,'spawn_time':5,'view':-2},
-	12:{'hp':12,'speed':-0.008,'spawn_time':2,'view':1},
-	13:{'hp':27,'speed':-0.067,'spawn_time':4,'view':0},
-	14:{'hp':28,'speed':-0.065,'spawn_time':4,'view':-2},
+	0:{'hp':0,'speed':0,'spawn_time':1,'view':3,'damage_negation_chance':0.0},
+	1:{'hp':5,'speed':0,'spawn_time':1,'view':2,'damage_negation_chance':0.0},
+	2:{'hp':12,'speed':-0.012,'spawn_time':2,'view':1,'damage_negation_chance':0.02},
+	3:{'hp':22,'speed':-0.023,'spawn_time':3,'view':0,'damage_negation_chance':0.04},
+	4:{'hp':23,'speed':-0.035,'spawn_time':3,'view':0,'damage_negation_chance':0.04},
+	5:{'hp':28,'speed':-0.062,'spawn_time':4,'view':-2,'damage_negation_chance':0.07},
+	6:{'hp':11,'speed':-0.008,'spawn_time':2,'view':1,'damage_negation_chance':0.02},
+	7:{'hp':24,'speed':-0.015,'spawn_time':2,'view':-2,'damage_negation_chance':0.06},
+	8:{'hp':5,'speed':0,'spawn_time':1,'view':2,'damage_negation_chance':0.0},
+	9:{'hp':5,'speed':0,'spawn_time':1,'view':2,'damage_negation_chance':0.0},
+	10:{'hp':28,'speed':-0.062,'spawn_time':4,'view':-2,'damage_negation_chance':0.08},
+	11:{'hp':35,'speed':-0.068,'spawn_time':5,'view':-2,'damage_negation_chance':0.08},
+	12:{'hp':12,'speed':-0.008,'spawn_time':2,'view':1,'damage_negation_chance':0.07},
+	13:{'hp':27,'speed':-0.067,'spawn_time':4,'view':0,'damage_negation_chance':0.04},
+	14:{'hp':28,'speed':-0.065,'spawn_time':4,'view':-2,'damage_negation_chance':0.07},
 }
 
 const heavy_armor_idxs = [2, 5]
@@ -152,12 +152,12 @@ const shields = [
 	preload("res://scenes/equipment/shield/shield_kite_cross.tscn"),#5
 ]
 const shield_stats = {
-	0:{'hp':0,'speed':0,'spawn_time':1},
-	1:{'hp':35,'speed':-0.07,'spawn_time':4},
-	2:{'hp':15,'speed':-0.06,'spawn_time':3},
-	3:{'hp':35,'speed':-0.07,'spawn_time':4},
-	4:{'hp':13,'speed':-0.05,'spawn_time':3},
-	5:{'hp':13,'speed':-0.05,'spawn_time':3},
+	0:{'hp':0,'speed':0,'spawn_time':1,'damage_negation_chance':0.0},
+	1:{'hp':35,'speed':-0.07,'spawn_time':4,'damage_negation_chance':0.08},
+	2:{'hp':15,'speed':-0.06,'spawn_time':3,'damage_negation_chance':0.09},
+	3:{'hp':35,'speed':-0.07,'spawn_time':4,'damage_negation_chance':0.08},
+	4:{'hp':13,'speed':-0.05,'spawn_time':3,'damage_negation_chance':0.04},
+	5:{'hp':13,'speed':-0.05,'spawn_time':3,'damage_negation_chance':0.04},
 }
 
 

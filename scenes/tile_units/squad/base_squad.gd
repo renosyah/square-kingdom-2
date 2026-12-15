@@ -82,6 +82,7 @@ export var banner_icon_idx :int
 export var banner_icon :StreamTexture
 export var rapid_fire_mode :bool = false
 export var is_hero :bool
+export var damage_negation_chance :float
 
 var member_alive :int
 
@@ -865,9 +866,9 @@ func take_damage(amount :int, member_idx :int, from :NodePath):
 	if is_dead:
 		return
 		
-	# shield provide 20% chance of receive no damage
-	# even if this hybrid unit using a range weapon
-	if _has_shield and randf() < 0.20:
+	# check damage negation
+	# provided by shield & helment
+	if randf() < damage_negation_chance:
 		return
 		
 	if member_idx > _members.size() - 1 or member_idx == -1:
