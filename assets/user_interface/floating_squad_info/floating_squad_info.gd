@@ -24,7 +24,7 @@ const type_modifier = {
 		preload("res://assets/user_interface/icons/modifier_effect/slowed.png")
 	],
 	3:[
-		preload("res://assets/user_interface/icons/modifier_effect/defence_up.png"),
+		preload("res://assets/user_interface/icons/shield_2.png"),
 		preload("res://assets/user_interface/icons/dead.png")
 	],
 	4: [
@@ -34,6 +34,10 @@ const type_modifier = {
 	5: [
 		preload("res://assets/user_interface/icons/attack.png"),
 		preload("res://assets/user_interface/icons/attack.png") # ??
+	],
+	6: [
+		preload("res://assets/user_interface/icons/modifier_effect/cross.png"),
+		preload("res://assets/user_interface/icons/modifier_effect/bone_break.png")
 	],
 }
 

@@ -92,6 +92,13 @@ func _support_supply(support_targets, resurect_targets):
 	if not Global.current_root:
 		return
 		
+	for i in support_targets:
+		var squad = get_node_or_null(i)
+		if not is_instance_valid(squad):
+			continue
+			
+		squad.set_modifiers([ [ modifier_heal, 0.1, 4, 0] ])
+		
 	Global.current_root.call_deferred("force_command", 4, support_targets)
 	if not resurect_targets.empty():
 		Global.current_root.call_deferred("force_command", 6, resurect_targets)

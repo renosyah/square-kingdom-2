@@ -31,26 +31,36 @@ static func ensure_dir(path: String) -> void:
 		var err = dir.make_dir_recursive(path)
 		if err != OK:
 			push_error("Failed to create directory: " + path)
-
-static func delete_save(_filename: String, use_prefix = true):
-	var path = prefix + _filename if use_prefix else _filename
+		
+		
+static func delete_save(_filename: String, use_prefix = true) -> int:
+	var path = prefix.plus_file(_filename) if use_prefix else _filename
 	var dir = Directory.new()
-	
-	if dir.open(path) != OK:
-		return
-	
-	dir.list_dir_begin(true, true)
-	var file_name = dir.get_next()
-	
-	while file_name != "":
-		var file_path = path.plus_file(file_name)
-	
-		if dir.current_is_dir():
-			delete_save(file_path, false)
-		else:
-			dir.remove(file_name)
-	
-		file_name = dir.get_next()
-	
-	dir.list_dir_end()
-	dir.remove(path)
+	# Check whether target is a directory
+	var err = dir.open(path)
+	if err == OK:
+		# Target is a directory
+		dir.list_dir_begin(true, true)
+		while true:
+			var file_name = dir.get_next()
+			if file_name == "":
+				break
+				
+			var file_path = path.plus_file(file_name)
+			var is_dir = dir.current_is_dir()
+			err = delete_save(file_path, false)
+			if err != OK:
+				dir.list_dir_end()
+				return err
+				
+		dir.list_dir_end()
+		
+		var parent = Directory.new()
+		return parent.remove(path)
+		
+	else:
+		
+		var parent = Directory.new()
+		return parent.remove(path)
+
+

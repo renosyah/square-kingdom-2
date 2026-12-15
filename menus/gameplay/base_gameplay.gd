@@ -746,8 +746,8 @@ func _on_ui_route_button_pressed():
 		ui_sound.play()
 		
 	for squad in dup:
-		squad.retreat()
 		squad.click() # unselected
+		squad.retreat()
 		
 func _on_use_ability():
 	var squad :BaseSquad = ui.squad_with_ability
@@ -1060,6 +1060,9 @@ func _on_squad_set_modifier(squad :BaseSquad, i :Array):
 	var value :float = clamp(i[1], -0.99, 0.99)
 	var icon_idx :int = i[3]
 	
+	if type == squad.modifier_heal:
+		return
+		
 	var is_buff :bool = value > 0
 	if type == squad.modifier_damage_receive:
 		is_buff = value < 0
@@ -1347,7 +1350,7 @@ remotesync func _force_command(_type_command :int, _squads :Array):
 			0: # stop squad
 				squad.stop()
 				
-			1: # retreat squad
+			1: # retreat squad + debuff
 				squad.retreat()
 				
 			2: # revive all dead member 

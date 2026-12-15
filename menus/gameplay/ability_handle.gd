@@ -633,10 +633,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 			var enemy = squad.enemy
 			if is_instance_valid(enemy):
 				if squad.is_in_melee_range(enemy):
-					enemy.set_modifiers([
-						[enemy.modifier_move_speed, 0.45, 10, icon_null],
-						[enemy.modifier_move_speed, -0.05, 10, icon_scared],
-					]) # movement speed
+					enemy.set_modifiers([ [enemy.modifier_move_speed, 0.45, 10, icon_null] ]) # movement speed
 					enemy.retreat()
 					
 		7: # if enemy got hit -80% move speed for 15 sec

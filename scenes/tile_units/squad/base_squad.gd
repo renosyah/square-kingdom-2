@@ -523,6 +523,13 @@ func has_range_weapon() -> bool:
 func retreat(use_rpc :bool = true):
 	if _is_master or not use_rpc:
 		_retreat()
+		
+		# pinalty on retreat
+		set_modifiers([
+			[modifier_melee_speed, -0.50, 10, 4],
+			[modifier_range_speed, -0.50, 10,0],
+			[modifier_move_speed, 0.20, 10, 0]
+		])
 		return
 		
 	# prevent rpc spam
@@ -533,7 +540,7 @@ func retreat(use_rpc :bool = true):
 	
 	# call stop, tell master to stop from other peer
 	rpc_id(get_network_master(), "_retreat")
-	
+
 remote func _retreat():
 	_is_moving = false
 	_paths.clear()
@@ -544,7 +551,7 @@ remote func _retreat():
 	chase_enemy = null
 	
 	if reinfoce_tiles.empty():
-		_move_to(current_tile - dir_front() * 2, true) # move back
+		_move_to(current_tile - dir_front() * 8, true) # move back 8 tile
 		return
 		
 	_move_to(reinfoce_tiles.pick_random(), true)
@@ -1189,6 +1196,7 @@ const modifier_move_speed = 2
 const modifier_damage_receive = 3
 const modifier_melee_damage = 4
 const modifier_range_damage = 5
+const modifier_heal = 6
 
 var _modifier_idx :int # make id random dont make it unique, so use increment
 var _modifiers :Dictionary = {} # {type:{id:value}}

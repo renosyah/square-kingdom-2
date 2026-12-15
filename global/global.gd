@@ -109,6 +109,8 @@ func empty_map_data(map_name :String, map_size :int):
 	current_tile_map_manifest_data = TileMapFileManifest.new()
 	current_tile_map_manifest_data.map_name = map_name
 	current_tile_map_manifest_data.map_size = map_size
+	current_tile_map_manifest_data.map_file_path = "user://%s/%s.map" % [map_dir, map_name.hash()]
+	current_tile_map_manifest_data.map_image_file_path = "user://%s/%s.png" % [map_dir, map_name.hash()]
 	
 	current_tile_map_file_data = TileMapUtils.generate_empty_tile_map(
 		current_tile_map_manifest_data.map_size, 1
@@ -127,46 +129,44 @@ func set_active_map(manif :TileMapFileManifest):
 	current_tile_map_file_data.from_dictionary(results[1])
 	
 func save_edited_map(vp :Viewport):
-	var map_file = yield(_save_map(),"completed")
-	yield(_save_manifest(map_file,vp),"completed")
+	yield(_save_map(),"completed")
+	yield(_save_manifest(vp),"completed")
 	
-func _save_map() -> String:
-	var map_name = current_tile_map_manifest_data.map_name.hash()
-	var file_path = "user://%s/%s.map" % [map_dir, map_name]
-	save_map(file_path, current_tile_map_file_data.to_dictionary(), false)
+func _save_map():
+	var map_file_path = current_tile_map_manifest_data.map_file_path
+	save_map(map_file_path, current_tile_map_file_data.to_dictionary(), false)
 	yield(save_load_map,"save_done")
-	return file_path
 	
-func _save_manifest(map_file:String,vp :Viewport):
-	var map_name = current_tile_map_manifest_data.map_name.hash()
-	var file_path = "user://%s/%s.manifest" % [map_dir, map_name]
-	var img_path = yield(save_ss(map_name,vp), "completed")
-	current_tile_map_manifest_data.map_image_file_path = img_path
-	current_tile_map_manifest_data.map_file_path = map_file
+func _save_manifest(vp :Viewport):
+	var map_name = current_tile_map_manifest_data.map_name
+	var file_path = "user://%s/%s.manifest" % [map_dir, map_name.hash()]
+	yield(save_ss(current_tile_map_manifest_data.map_image_file_path, vp), "completed")
 	
 	# uses save load, cause data not that many LOL
 	SaveLoad.save(file_path, current_tile_map_manifest_data.to_dictionary(), false)
 	
 func delete_map():
-	var map_name = current_tile_map_manifest_data.map_name.hash()
-	SaveLoad.delete_save("user://%s/%s.manifest" % [map_dir, map_name], false)
-	SaveLoad.delete_save("user://%s/%s.map" % [map_dir, map_name], false)
+	var map_name = current_tile_map_manifest_data.map_name
+	SaveLoad.delete_save("user://%s/%s.manifest" % [map_dir, map_name.hash()], false)
 	
-func save_ss(map_name:String, vp :Viewport) -> String:
+	var map_file_path = current_tile_map_manifest_data.map_file_path
+	SaveLoad.delete_save(map_file_path, false)
+	
+	var map_image_file_path = current_tile_map_manifest_data.map_image_file_path
+	SaveLoad.delete_save(map_image_file_path, false)
+	
+func save_ss(img_path:String, vp :Viewport):
 	var img: Image = vp.get_texture().get_data()
 	img.flip_y()
 	
 	var w = img.get_width()
 	var h = img.get_height()
 	var crop_rect = Rect2((w - 512)/2, (h - 512)/2, 512, 512)
-	var img_path = "user://%s/%s.png" % [map_dir, map_name]
 	var cropped_img = Image.new()
 	cropped_img.create(512, 512, false, img.get_format())
 	cropped_img.blit_rect(img, crop_rect, Vector2(0,0))
 	cropped_img.save_png(img_path)
 	yield(get_tree(),"idle_frame")
-	
-	return img_path
 	
 ##########################################  music  ############################################
 const main_music = "res://music/medieval_theme.ogg"

@@ -11,11 +11,27 @@ onready var batch_despawner = $batch_despawner
 onready var untouch_tiles = TileIndex.generate_spawn_points(Global.current_tile_map_manifest_data.map_size)
 
 onready var setting :SettingData = Global.setting_data
+onready var rng = RandomNumberGenerator.new()
+onready var map_noise = OpenSimplexNoise.new()
+onready var object_noise = OpenSimplexNoise.new()
+onready var generation_seed = rand_range(-100, 100)
 
 var nav_tiles :Dictionary
 var nav :NavTileMap
 
 func _ready():
+	# Terrain
+	map_noise.octaves = 2
+	map_noise.period = 8.0
+	map_noise.persistence = 0.5
+	map_noise.lacunarity = 2.0
+
+	# Objects
+	object_noise.octaves = 2
+	object_noise.period = 16.0
+	object_noise.persistence = 0.5
+	object_noise.lacunarity = 2.0
+	
 	Global.connect("on_setting_updated", self, "_on_setting_updated")
 	
 	var map_size :int = Global.current_tile_map_manifest_data.map_size
@@ -61,53 +77,76 @@ func _process(delta):
 	ui.minimap.rotation_rad = movable_camera.rotation.y
 	ui.minimap.offset = Vector2(pos.x, pos.z) * 10
 	
-	
-func randomize_map_data(untouch :Array = [], _seed :int = rand_range(-100, 100)):
+func randomize_map_data(untouch :Array = []):
 	var map_data :TileMapFileData = Global.current_tile_map_file_data
 	var blocked = []
-	var rng = RandomNumberGenerator.new()
-	rng.seed = _seed
 	
-	var noise = OpenSimplexNoise.new()
-	noise.seed = _seed
-	noise.octaves = 3
-	noise.period = 12.0
-	noise.persistence = 0.856
-	noise.lacunarity = 1.745
+	generation_seed = rand_range(-100, 100)
+	
+	map_noise.seed = generation_seed
+	rng.seed = generation_seed
 	
 	var trees = TileIndex.tile_names[TileIndex.trees]
 	var rocks = TileIndex.tile_names[TileIndex.rocks]
-	var rotates =TileIndex.tile_names[TileIndex.rotates]
+	var rotates = TileIndex.tile_names[TileIndex.rotates]
 	
 	for i in map_data.tiles:
 		var x :TileMapData = i
 		x.scene_idx = TileIndex.tile_names[TileIndex.ground]
-		var in_untouch = x.id in untouch
 		
-		var value = 2 * abs(noise.get_noise_2dv(x.id))
-		if value > 0.4 and value < 0.5 and not in_untouch:
-			if rng.randf() < 0.2:
-				x.rotation_idx = Utils.get_random(rng, rotates)
-				x.scene_idx = Utils.get_random(rng, rocks)
-				blocked.append(x.id)
-				
-		elif value > 0.3 and value < 0.4 and not in_untouch:
-			if rng.randf() < 0.4:
-				x.rotation_idx = Utils.get_random(rng, rotates)
-				x.scene_idx = Utils.get_random(rng, trees)
-				blocked.append(x.id)
-				
-		elif value > 0.2 and value < 0.3:
-			x.scene_idx = TileIndex.tile_names[TileIndex.mud]
-		elif value > 0.1 and value < 0.2:
-			x.scene_idx = TileIndex.tile_names[TileIndex.sand]
-		elif value < 0.1 and not in_untouch:
-			x.scene_idx = TileIndex.tile_names[TileIndex.water]
+		if x.id in untouch:
+			continue
+			
+		x.scene_idx = _get_tile_type(x.id)
+		if x.scene_idx == TileIndex.tile_names[TileIndex.water]:
 			blocked.append(x.id)
 			
+		else:
+			x.rotation_idx = Utils.get_random(rng, rotates)
+			
+			var value = object_noise.get_noise_2d(x.id.x, x.id.y)
+			var tile_type :int = _get_tile_type(x.id)
+			var density = 0.0
+			
+			if tile_type == TileIndex.tile_names[TileIndex.ground]:
+				density = 0.65
+			elif tile_type == TileIndex.tile_names[TileIndex.mud]:
+				density = 0.35
+			elif tile_type == TileIndex.tile_names[TileIndex.sand]:
+				density = 0.10
+				
+			# Noise determines local density
+			var chance = density * clamp((value + 0.5) / 1.5, 0.0, 1.0)
+			
+			if rng.randf() < chance:
+				var valid = true
+				for offset in TileMapUtils.ARROW_DIRECTIONS:
+					if blocked.has(x.id + offset):
+						valid = false
+						break
+						
+				if valid:
+					if rng.randf() < 0.75:
+						x.scene_idx = Utils.get_random(rng, trees)
+					else:
+						x.scene_idx = Utils.get_random(rng, rocks)
+						
+					blocked.append(x.id)
+				
 	for i in map_data.navigations[0]:
 		i.enable = not (i.id in blocked)
 		
+func _get_tile_type(tile :Vector2) -> int:
+	var value = map_noise.get_noise_2d(tile.x, tile.y)
+	if value < -0.20:
+		return TileIndex.tile_names[TileIndex.water]
+	elif value < -0.15:
+		return TileIndex.tile_names[TileIndex.sand]
+	elif value < 0.0:
+		return TileIndex.tile_names[TileIndex.mud]
+		
+	return TileIndex.tile_names[TileIndex.ground]
+	
 func display_selected_nav(layer_id :int):
 	nav_tiles.clear()
 	
