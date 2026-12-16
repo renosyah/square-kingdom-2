@@ -1,6 +1,7 @@
 extends Spatial
 class_name EditableTileMap
 
+signal on_map_progress(value, total)
 signal on_map_ready
 signal on_tile_updated(id, data, node)
 
@@ -54,6 +55,9 @@ func _load_data_map():
 func _on_batch_spawner_on_spawn(data :TileMapData):
 	_spawned_tiles[data.id] = _spawn_tile(data)
 	_tile_datas[data.id] = data
+	
+	var p = _batch_spawner.get_progress()
+	emit_signal("on_map_progress", p[0], p[1])
 
 func _on_batch_spawner_on_finish():
 	if _chunk_system:

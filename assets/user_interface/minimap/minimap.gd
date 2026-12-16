@@ -1,6 +1,7 @@
 extends Control
 class_name MiniMap
 
+signal on_minimap_progress(value, total)
 signal on_minimap_ready
 
 const object_2d = preload("res://assets/user_interface/minimap/object_2d/object_2d.tscn")
@@ -80,6 +81,8 @@ func get_spawned_tile(tile :Vector2):
 	
 func _on_batch_spawner_on_spawn(data :TileMapData):
 	_spawned_tiles[data.id] = _spawn_tile(data)
+	var p = _batch_spawner.get_progress()
+	emit_signal("on_minimap_progress", p[0], p[1])
 	
 func _on_batch_spawner_on_finish():
 	set_process(true)

@@ -253,6 +253,13 @@ func setup_transition():
 func change_scene(scene :String, use :bool = false, bg_idx :int = 0):
 	transition.change_scene(scene, use, bg_idx)
 	
+func use_progress(v):
+	transition.update_progress(0,1)
+	transition.use_progress(v)
+	
+func update_progress(v,t):
+	transition.update_progress(v,t)
+	
 func hide_transition():
 	transition.hide_transition()
 	

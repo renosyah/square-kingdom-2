@@ -1,7 +1,10 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=8 format=2]
 
+[ext_resource path="res://assets/user_interface/transision_screen/bg.png" type="Texture" id=1]
 [ext_resource path="res://assets/user_interface/loading/loading.tscn" type="PackedScene" id=2]
 [ext_resource path="res://assets/user_interface/transision_screen/transision_screen.gd" type="Script" id=3]
+[ext_resource path="res://assets/user_interface/fonts/montserrat_eb_28.tres" type="DynamicFont" id=4]
+[ext_resource path="res://assets/user_interface/fonts/montserrat_eb_22.tres" type="DynamicFont" id=5]
 
 [sub_resource type="Animation" id=2]
 length = 0.001
@@ -84,6 +87,7 @@ margin_bottom = 600.0
 rect_min_size = Vector2( 80, 80 )
 
 [node name="loading" parent="transision_screen/Control" instance=ExtResource( 2 )]
+visible = false
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
@@ -92,6 +96,79 @@ margin_left = -100.0
 margin_top = -200.0
 margin_right = 100.0
 margin_bottom = 0.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="transision_screen/Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_constants/separation = 0
+alignment = 2
+
+[node name="ColorRect" type="ColorRect" parent="transision_screen/Control/VBoxContainer"]
+margin_left = 312.0
+margin_top = 430.0
+margin_right = 712.0
+margin_bottom = 490.0
+rect_min_size = Vector2( 400, 60 )
+size_flags_horizontal = 4
+size_flags_vertical = 0
+color = Color( 0.21, 0.21, 0.21, 0.85 )
+
+[node name="Label" type="Label" parent="transision_screen/Control/VBoxContainer/ColorRect"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = ExtResource( 4 )
+text = "Loading..."
+align = 1
+valign = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="transision_screen/Control/VBoxContainer"]
+margin_left = 212.0
+margin_top = 490.0
+margin_right = 812.0
+margin_bottom = 560.0
+size_flags_horizontal = 4
+
+[node name="ColorRect" type="ColorRect" parent="transision_screen/Control/VBoxContainer/MarginContainer"]
+margin_right = 600.0
+margin_bottom = 70.0
+color = Color( 0.21, 0.21, 0.21, 0.85 )
+
+[node name="MarginContainer" type="MarginContainer" parent="transision_screen/Control/VBoxContainer/MarginContainer"]
+margin_right = 600.0
+margin_bottom = 70.0
+rect_min_size = Vector2( 600, 70 )
+custom_constants/margin_right = 8
+custom_constants/margin_top = 8
+custom_constants/margin_left = 8
+custom_constants/margin_bottom = 8
+
+[node name="ProgressBar" type="TextureProgress" parent="transision_screen/Control/VBoxContainer/MarginContainer/MarginContainer"]
+margin_left = 8.0
+margin_top = 8.0
+margin_right = 592.0
+margin_bottom = 62.0
+value = 25.0
+texture_under = ExtResource( 1 )
+texture_progress = ExtResource( 1 )
+tint_under = Color( 0.65098, 0.65098, 0.65098, 1 )
+tint_progress = Color( 0.0196078, 0.572549, 0, 1 )
+nine_patch_stretch = true
+
+[node name="text_progress" type="Label" parent="transision_screen/Control/VBoxContainer/MarginContainer/MarginContainer"]
+margin_left = 8.0
+margin_top = 21.0
+margin_right = 592.0
+margin_bottom = 49.0
+custom_fonts/font = ExtResource( 5 )
+text = "63%"
+align = 1
+valign = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="transision_screen/Control/VBoxContainer"]
+margin_top = 560.0
+margin_right = 1024.0
+margin_bottom = 600.0
+rect_min_size = Vector2( 0, 40 )
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 anims/RESET = SubResource( 2 )

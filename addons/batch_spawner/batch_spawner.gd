@@ -19,6 +19,9 @@ func start(p_datas:Array, p_batch_size:int = 20):
 	_running = true
 	set_process(true)
 	
+func get_progress() -> Array:
+	return [_index, _datas.size()]
+	
 func is_running() -> bool:
 	return _running
 	

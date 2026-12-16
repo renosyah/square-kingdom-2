@@ -4,6 +4,7 @@ class_name BaseGameplay
 onready var is_server = NetworkLobbyManager.is_server()
 
 func _ready():
+	set_process(false)
 	Global.current_root = self
 	
 	self.name = "gameplay"
@@ -20,12 +21,14 @@ func _ready():
 	setup_bandit_mob()
 	setup_ambient_audio()
 	setup_unit_position_manager()
-	spawn_tile_map()
+	prepare_tile_map_data()
 	spawn_movable_camera()
 	spawn_enviroment()
 	setup_clickable_floor()
 	setup_ui()
 	set_tap()
+	
+	Global.use_progress(true)
 	
 func _notification(what):
 	match what:
@@ -281,6 +284,9 @@ func setup_unit_position_manager():
 	tile_position_manager.name = "tile_position_manager"
 	add_child(tile_position_manager)
 	
+	# init grandmap unit position
+	tile_position_manager.init_position(current_tile_map_manifest_data.map_size)
+	
 func create_tile_visibility_manager(team :int, map_size: int):
 	if team_tile_visibility_manager.has(team):
 		return
@@ -299,13 +305,14 @@ var current_tile_map_file_data :TileMapFileData
 var tile_map :EditableTileMap
 var nav :NavTileMap
 
-func spawn_tile_map():
-	
+func prepare_tile_map_data():
 	# dup and assign
 	current_tile_map_file_data = TileMapFileData.new()
 	current_tile_map_file_data.from_dictionary(Global.current_tile_map_file_data.to_dictionary())
-	
+
+func spawn_tile_map():
 	tile_map = preload("res://addons/custom_tile_map/scenes/editable_tile_map/editable_tile_map.tscn").instance()
+	tile_map.connect("on_map_progress", self, "_on_map_progress")
 	tile_map.connect("on_map_ready", self, "_on_tile_map_ready")
 	tile_map.name = "tile_map"
 	tile_map.biom = Global.biom
@@ -313,10 +320,13 @@ func spawn_tile_map():
 	add_child(tile_map)
 	tile_map.load_data_map(current_tile_map_file_data)
 	
-	# init grandmap unit position
-	tile_position_manager.init_position(current_tile_map_manifest_data.map_size)
+func _on_map_progress(progress: int, _total: int):
+	Global.update_progress(progress_loading + progress, total_loading)
 	
 func _on_tile_map_ready():
+	progress_loading += current_tile_map_file_data.tiles.size()
+	set_process(true)
+	
 	nav = tile_map.get_nav_tile_map()
 	
 	# this function only be called
@@ -345,9 +355,6 @@ func _on_tile_map_ready():
 		
 	for t in tile_map.get_tiles_instances():
 		t.set_visibility(false)
-		
-	ui.minimap.biom = Global.biom
-	ui.minimap.load_data_map(current_tile_map_file_data)
 	
 	if is_server:
 		NetworkLobbyManager.set_host_ready()
@@ -679,6 +686,9 @@ func set_tap():
 var ui :GameplayUi
 onready var setting :SettingData = Global.setting_data
 
+onready var progress_loading :int = 0
+onready var total_loading :int = 0
+
 func setup_ui():
 	ui = preload("res://menus/gameplay/ui/ui.tscn").instance()
 	ui.name = "ui"
@@ -692,6 +702,13 @@ func setup_ui():
 	add_child(ui)
 	
 	ui.scoreboard.init_scoreboard(players + bot_players)
+	
+	ui.minimap.connect("on_minimap_progress", self, "_on_minimap_progress")
+	ui.minimap.connect("on_minimap_ready", self, "_on_minimap_ready")
+	ui.minimap.biom = Global.biom
+	ui.minimap.load_data_map(current_tile_map_file_data)
+	
+	total_loading = current_tile_map_file_data.tiles.size() * 2
 	
 	ui.squad_spawner.connect("on_squads_ready", self, "_on_squad_spawner_squads_ready")
 	ui.route_button.connect("pressed", self, "_on_ui_route_button_pressed")
@@ -709,7 +726,7 @@ func setup_ui():
 	var map_size :int = current_tile_map_manifest_data.map_size
 	ui.movable_camera_ui.target = movable_camera
 	ui.movable_camera_ui.camera_limit_bound = Vector3(map_size, 0, map_size)
-	ui.movable_camera_ui.center_pos = tile_map.global_position
+	ui.movable_camera_ui.center_pos = Vector3.ZERO # at center anyway
 	ui.movable_camera_ui.move_speed = setting.camera_move_speed
 	ui.movable_camera_ui.zoom_speed = setting.camera_zoom_speed
 	
@@ -721,9 +738,16 @@ func setup_ui():
 	
 	ui.movable_camera_minimap.target = movable_camera
 	ui.movable_camera_minimap.camera_limit_bound = Vector3(map_size, 0, map_size)
-	ui.movable_camera_minimap.center_pos = tile_map.global_position
+	ui.movable_camera_minimap.center_pos = Vector3.ZERO # at center anyway
 	
 	ui.log_event.current_player = current_player
+	
+func _on_minimap_progress(progress :int, _total :int):
+	Global.update_progress(progress_loading + progress, total_loading)
+	
+func _on_minimap_ready():
+	progress_loading += current_tile_map_file_data.tiles.size()
+	spawn_tile_map()
 	
 func _on_setting_updated(d :SettingData):
 	ui.movable_camera_ui.move_speed = d.camera_move_speed

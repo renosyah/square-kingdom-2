@@ -109,11 +109,11 @@ func randomize_map_data(untouch :Array = []):
 			var density = 0.0
 			
 			if tile_type == TileIndex.tile_names[TileIndex.ground]:
-				density = 0.65
+				density = 0.75
 			elif tile_type == TileIndex.tile_names[TileIndex.mud]:
-				density = 0.35
+				density = 0.55
 			elif tile_type == TileIndex.tile_names[TileIndex.sand]:
-				density = 0.10
+				density = 0.20
 				
 			# Noise determines local density
 			var chance = density * clamp((value + 0.5) / 1.5, 0.0, 1.0)
