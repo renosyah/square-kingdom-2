@@ -79,3 +79,6 @@ func init_position(size :int):
 	for id in tiles:
 		_tile_map_unit_positions[id] = []
 
+func remove_position(id :Vector2):
+	if _tile_map_unit_positions.has(id):
+		_tile_map_unit_positions.erase(id)

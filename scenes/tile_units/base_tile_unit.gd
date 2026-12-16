@@ -123,7 +123,7 @@ func stop(use_rpc :bool = true):
 	
 	# call stop, tell master to stop from other peer
 	rpc_id(get_network_master(), "_stop")
-	
+
 remote func _stop():
 	_is_moving = false
 	_paths.clear()
@@ -174,7 +174,7 @@ func last_sync_update() -> void:
 	if _is_master and _is_online:
 		rset("_puppet_translation", global_position)
 		rset("_puppet_current_tile", current_tile)
-		
+	
 func _follow_path_proccess(delta :float, pos :Vector3):
 	# safeguard
 	if not _is_moving:
@@ -188,8 +188,7 @@ func _follow_path_proccess(delta :float, pos :Vector3):
 	var p :TileUnitPath = _paths.front()
 	
 	if p.tile_id in blocked_tiles:
-		_is_moving = false
-		_paths.clear()
+		stop(false)
 		_on_finish_travel(_last_tile, current_tile)
 		return
 		

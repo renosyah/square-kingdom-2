@@ -865,6 +865,9 @@ remotesync func _kill_members(indexs :Array, use_hide :bool = false):
 			_on_members_dead([member_idx, m.attacked_by])
 	
 func _is_on_flank_of(target) -> bool:
+	if current_tile == target.current_tile:
+		return false
+		
 	var dir = target.current_tile.direction_to(current_tile)
 	var forward = Vector2(-target.transform.basis.z.x,-target.transform.basis.z.z).normalized()
 	var dot = forward.dot(dir)

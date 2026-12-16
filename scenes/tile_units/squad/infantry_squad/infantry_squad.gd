@@ -19,6 +19,48 @@ func _init_formations():
 	]
 	_formation_positions = _formation_offsets.duplicate()
 	
+func _move_to(tile_id :Vector2, use_safe :bool):
+	._move_to(tile_id, use_safe)
+	
+	if attack_move:
+		return
+		
+	if _paths.empty():
+		return
+		
+	if _is_blocked(_paths.front().tile_id):
+		chase_enemy = null
+		stop(false)
+		
+func _on_current_tile_updated(from_id :Vector2, to_id :Vector2):
+	._on_current_tile_updated(from_id, to_id)
+	
+	if attack_move:
+		return
+		
+	if _paths.size() < 2:
+		return
+		
+	if _is_blocked(next_tile()):
+		chase_enemy = null
+		stop(false)
+	
+func _is_blocked(_front :Vector2) -> bool:
+	if _paths.size() < 2:
+		return false
+		
+	if unit_position.has(_front):
+		var results = _get_enemy_in_position(unit_position[_front], true)
+		
+		# ignore target chase
+		if results[0] == chase_enemy:
+			return false
+			
+		if results[1]:
+			return true
+		
+	return false
+
 func master_moving(delta :float) -> void:
 	.master_moving(delta)
 	
@@ -31,12 +73,18 @@ func master_moving(delta :float) -> void:
 	_follow_path_proccess(delta, global_position)
 	
 func _on_walking(delta :float):
-	if visible and _is_moving and _walk_timer.is_stopped():
-		_walk_timer.wait_time = 0.43
-		_walk_timer.start()
-		_step_audio.stream = walk_sounds.pick_random()
-		_step_audio.play()
+	if not visible or not _is_moving or _has_enemy:
+		return
 		
+	if not _walk_timer.is_stopped():
+		return
+		
+	_walk_timer.wait_time = 0.43
+	_walk_timer.start()
+	
+	_step_audio.stream = walk_sounds.pick_random()
+	_step_audio.play()
+	
 func _on_enemy_in_melee_range(delta :float, pos :Vector3, enemy_pos :Vector3):
 	._on_enemy_in_melee_range(delta, pos, enemy_pos)
 	

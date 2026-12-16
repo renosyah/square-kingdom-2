@@ -593,6 +593,8 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 	var extra_buff_value :float = extra.get("extra_buff_value", 0.0)
 	var extra_debuff_value :float = extra.get("extra_debuff_value", 0.0)
 	
+	var unit_positions :Dictionary = position_manager.get_positions()
+	
 	match squad_ability_idx:
 		1: # stop enemy and -50% speed for them
 			var p_modif = pending_modifier.instance()
@@ -675,7 +677,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 			])
 			
 			var ranges :Array = TileMapUtils.get_adjacent_tiles(TileMapUtils.ARROW_DIRECTIONS, squad.current_tile, 1) + [squad.current_tile]
-			var squads :Array = _get_squad_in_range(position_manager.get_positions(), ranges)
+			var squads :Array = _get_squad_in_range(unit_positions, ranges)
 			for i in squads:
 				var s :BaseSquad = i
 				if s.team == squad.team and s != squad:
@@ -722,13 +724,13 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 			])
 			
 			dur = (15 + extra_debuff_duration)
-			var squads :Array = _get_squad_in_range(position_manager.get_positions(), [squad.tile_front()])
+			var squads :Array = _get_squad_in_range(unit_positions, [squad.tile_front()])
 			for s in squads:
 				s.set_modifiers([[s.modifier_damage_receive, 0.25, dur, icon_defence_down]])
 			
 		16, 17, 18, 21: # get nearby squads
 			var ranges :Array = TileMapUtils.get_adjacent_tiles(TileMapUtils.ARROW_DIRECTIONS, squad.current_tile, 1) + [squad.current_tile]
-			var squads :Array = _get_squad_in_range(position_manager.get_positions(), ranges)
+			var squads :Array = _get_squad_in_range(unit_positions, ranges)
 			for i in squads:
 				var s :BaseSquad = i
 				var ability_caster :bool = (s == squad)
@@ -788,7 +790,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 		20: # get all squad in enemy tiles
 			var enemy = squad.enemy
 			if is_instance_valid(enemy):
-				var squads :Array = _get_squad_in_range(position_manager.get_positions(), [enemy.current_tile])
+				var squads :Array = _get_squad_in_range(unit_positions, [enemy.current_tile])
 				for i in squads:
 					var s :BaseSquad = i
 					s.set_modifiers([
@@ -825,7 +827,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 		
 		25,26: # get nearby squads
 			var ranges :Array = TileMapUtils.get_adjacent_tiles(TileMapUtils.ARROW_DIRECTIONS, squad.current_tile, 1) + [squad.current_tile]
-			var squads :Array = _get_squad_in_range(position_manager.get_positions(), ranges)
+			var squads :Array = _get_squad_in_range(unit_positions, ranges)
 			var sigils = []
 			
 			var _targets = []
@@ -860,7 +862,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 			var enemy_valid :bool = is_instance_valid(enemy)
 			
 			var ranges :Array = TileMapUtils.get_adjacent_tiles(TileMapUtils.ARROW_DIRECTIONS, squad.current_tile, 1) + [squad.current_tile]
-			var squads :Array = _get_squad_in_range(position_manager.get_positions(), ranges)
+			var squads :Array = _get_squad_in_range(unit_positions, ranges)
 			
 			if squads.has(squad):
 				squads.erase(squad)
@@ -905,7 +907,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 			)
 			var target_tile = tiles.pick_random()
 			
-			if not position_manager.get_positions().has(target_tile):
+			if not unit_positions.has(target_tile):
 				squad.start_ability_cooldown(5.0)
 				return
 				
@@ -930,7 +932,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 			squad.stop()
 			
 			var ranges :Array = TileMapUtils.get_adjacent_tiles(TileMapUtils.ARROW_DIRECTIONS, squad.current_tile, 1) + [squad.current_tile]
-			var squads :Array = _get_squad_in_range(position_manager.get_positions(), ranges)
+			var squads :Array = _get_squad_in_range(unit_positions, ranges)
 			
 			if squads.has(squad):
 				squads.erase(squad)
@@ -961,7 +963,6 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 			var tiles :Array = TileMapUtils.get_adjacent_tiles(TileMapUtils.get_directions(), squad.current_tile, 3) + [squad.current_tile]
 			var target_tiles = []
 			var amount = int(rand_range(12, 24))
-			var get_positions = position_manager.get_positions()
 			
 			squad.set_modifiers([
 				[squad.modifier_move_speed, -0.40, 15, icon_null],
@@ -970,14 +971,14 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 			
 			for _i in amount:
 				var t = tiles.pick_random()
-				if get_positions.has(t):
+				if unit_positions.has(t):
 					target_tiles.append(t)
 				
 			gameplay.call_deferred("drop_projectiles", 0, target_tiles, squad.get_path())
 			
 		30: # force masive retreat
 			var ranges :Array = TileMapUtils.get_adjacent_tiles(TileMapUtils.get_directions(), squad.current_tile, 2) + [squad.current_tile]
-			var squads :Array = _get_squad_in_range(position_manager.get_positions(), ranges)
+			var squads :Array = _get_squad_in_range(unit_positions, ranges)
 			var targets = []
 			for i in squads:
 				var s :BaseSquad = i
@@ -1012,7 +1013,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 				var targets = []
 				var sigils :Array = []
 				
-				var squads :Array = _get_squad_in_range(position_manager.get_positions(), ranges)
+				var squads :Array = _get_squad_in_range(unit_positions, ranges)
 				for i in squads:
 					var s :BaseSquad = i
 					if s == squad:
@@ -1065,7 +1066,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 			var trap = tile_trap.instance()
 			trap.duration = 60
 			trap.tile = tile_front
-			trap.unit_position = position_manager.get_positions()
+			trap.unit_position = unit_positions
 			
 			if squad_ability_idx == 37: # tar pit
 				var p_modif = pending_modifier.instance()
@@ -1131,7 +1132,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 			var c = [0.25, 0.30, 0.40, 0.50, 0.60, 0.75]
 			if randf() < c.pick_random():
 				var ranges :Array = TileMapUtils.get_adjacent_tiles(TileMapUtils.get_directions(), squad.current_tile, 1) + [squad.current_tile]
-				var squads :Array = _get_squad_in_range(position_manager.get_positions(), ranges)
+				var squads :Array = _get_squad_in_range(unit_positions, ranges)
 				
 				for s in squads:
 					var dmg :int = int(rand_range(20, 60))
@@ -1148,7 +1149,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 		
 		42: # check
 			var ranges :Array = TileMapUtils.get_adjacent_tiles(TileMapUtils.ARROW_DIRECTIONS, squad.current_tile, 1) + [squad.current_tile]
-			var ok :bool = _reinforce(squad, _get_squad_in_range(position_manager.get_positions(), ranges))
+			var ok :bool = _reinforce(squad, _get_squad_in_range(unit_positions, ranges))
 			if not ok:
 				squad.start_ability_cooldown(10)
 				return
@@ -1214,9 +1215,9 @@ static func _reinforce(squad :BaseSquad, squads :Array) -> bool:
 	squad.kill_members(member_leave_idx, true)
 	return true
 	
-static func _get_allied_count(current_tile :Vector2, team :int, position_manager) -> int:
+static func _get_allied_count(current_tile :Vector2, team :int, unit_positions) -> int:
 	var ranges :Array = TileMapUtils.get_adjacent_tiles(TileMapUtils.get_directions(), current_tile, 1) + [current_tile]
-	var squads :Array = _get_squad_in_range(position_manager.get_positions(), ranges)
+	var squads :Array = _get_squad_in_range(unit_positions, ranges)
 	var count :int = 0
 	for i in squads:
 		var s :BaseSquad = i

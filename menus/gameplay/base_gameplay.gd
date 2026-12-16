@@ -284,9 +284,6 @@ func setup_unit_position_manager():
 	tile_position_manager.name = "tile_position_manager"
 	add_child(tile_position_manager)
 	
-	# init grandmap unit position
-	tile_position_manager.init_position(current_tile_map_manifest_data.map_size)
-	
 func create_tile_visibility_manager(team :int, map_size: int):
 	if team_tile_visibility_manager.has(team):
 		return
@@ -309,6 +306,15 @@ func prepare_tile_map_data():
 	# dup and assign
 	current_tile_map_file_data = TileMapFileData.new()
 	current_tile_map_file_data.from_dictionary(Global.current_tile_map_file_data.to_dictionary())
+	
+	# init grandmap unit position
+	tile_position_manager.init_position(current_tile_map_manifest_data.map_size)
+	
+	# make smaller by removing disabled one
+	for i in current_tile_map_file_data.navigations[0]:
+		var nav :NavigationData = i
+		if not nav.enable:
+			tile_position_manager.remove_position(nav.id)
 
 func spawn_tile_map():
 	tile_map = preload("res://addons/custom_tile_map/scenes/editable_tile_map/editable_tile_map.tscn").instance()
@@ -1200,6 +1206,9 @@ func set_tile_fog_of_war(tile :Vector2, show :bool):
 		mini_tile.set_visibility(show)
 		
 func set_unit_fog_of_war(pos :Dictionary, tile :Vector2, show :bool):
+	if not pos.has(tile):
+		return
+		
 	for unit in pos[tile]:
 		if unit.team != current_player.team:
 			unit.set_spotted(show)
@@ -1228,11 +1237,17 @@ func update_team_tile_visibility(squad :BaseSquad) -> Dictionary :
 func squad_active_spotting(for_team :int, visibility_changes :Dictionary):
 	var pos = tile_position_manager.get_positions()
 	for tile in visibility_changes["unobserved"]:
+		if not pos.has(tile):
+			continue
+			
 		for unit in pos[tile]:
 			if unit.team != for_team:
 				spotted_enemy_units[for_team].erase(unit)
 			
 	for tile in visibility_changes["observed"]:
+		if not pos.has(tile):
+			continue
+			
 		for unit in pos[tile]:
 			var spotted_enemy_unit :Array = spotted_enemy_units[for_team]
 			if unit.team != for_team and not spotted_enemy_unit.has(unit):
