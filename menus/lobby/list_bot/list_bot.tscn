@@ -1,0 +1,94 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://assets/user_interface/fonts/montserrat_eb_28.tres" type="DynamicFont" id=1]
+[ext_resource path="res://menus/lobby/list_bot/list_bot.gd" type="Script" id=2]
+[ext_resource path="res://assets/user_interface/icons/close.png" type="Texture" id=4]
+
+[node name="list_bot" type="MarginContainer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource( 2 )
+
+[node name="ColorRect" type="ColorRect" parent="."]
+margin_right = 1024.0
+margin_bottom = 600.0
+mouse_filter = 2
+color = Color( 0.0823529, 0.0823529, 0.0823529, 1 )
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+margin_right = 1024.0
+margin_bottom = 600.0
+mouse_filter = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer"]
+margin_right = 1024.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 0, 60 )
+mouse_filter = 2
+
+[node name="ColorRect2" type="ColorRect" parent="VBoxContainer/MarginContainer2"]
+margin_right = 1024.0
+margin_bottom = 60.0
+mouse_filter = 2
+size_flags_horizontal = 3
+color = Color( 0.207843, 0.207843, 0.207843, 1 )
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2"]
+margin_right = 1024.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 60, 60 )
+mouse_filter = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="VBoxContainer/MarginContainer2/HBoxContainer"]
+margin_right = 120.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 120, 0 )
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MarginContainer2/HBoxContainer"]
+margin_left = 124.0
+margin_right = 872.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 24, 0 )
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/HBoxContainer/MarginContainer"]
+margin_top = 12.0
+margin_right = 748.0
+margin_bottom = 48.0
+custom_fonts/font = ExtResource( 1 )
+text = "Lords"
+align = 1
+valign = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/MarginContainer2/HBoxContainer"]
+margin_left = 876.0
+margin_right = 900.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 24, 0 )
+mouse_filter = 2
+
+[node name="close" type="Button" parent="VBoxContainer/MarginContainer2/HBoxContainer"]
+margin_left = 904.0
+margin_right = 1024.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 120, 60 )
+size_flags_horizontal = 8
+icon = ExtResource( 4 )
+icon_align = 1
+expand_icon = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer"]
+margin_top = 64.0
+margin_right = 1024.0
+margin_bottom = 600.0
+size_flags_vertical = 3
+
+[node name="holder" type="VBoxContainer" parent="VBoxContainer/ScrollContainer"]
+margin_right = 1024.0
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="VBoxContainer/MarginContainer2/HBoxContainer/close" to="." method="_on_close_pressed"]

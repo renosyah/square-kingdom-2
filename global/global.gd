@@ -466,6 +466,7 @@ func prepare_squad(i :int, squad_idx :int, player :PlayerData, tile_id :Vector2,
 	return data
 
 func create_bot_player() -> Array:
+	
 	var p = PlayerData.new()
 	p.player_network_id = 1
 	p.player_id = "bot_%s" % Utils.create_unique_id()
@@ -479,10 +480,16 @@ func create_bot_player() -> Array:
 	var count = int(rand_range(7, 9))
 	var i = 0
 	
+	var types = ['mix', 'inf']
+	var type = types.pick_random()
+	
 	while i < count:
 		var idx = randi() % current_squads.size()
 		var s :SquadData = current_squads[idx]
 		
+		if type == 'inf' and s.is_mounted:
+			continue
+			
 		# prevent use of forbiden arsenal
 		var m = s.member_melee_weapon_idx
 		var r = s.member_range_weapon_idx

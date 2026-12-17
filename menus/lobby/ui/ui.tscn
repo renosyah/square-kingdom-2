@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=2]
+[gd_scene load_steps=19 format=2]
 
 [ext_resource path="res://menus/lobby/ui/ui.gd" type="Script" id=1]
 [ext_resource path="res://assets/user_interface/fonts/montserrat_eb_22.tres" type="DynamicFont" id=2]
@@ -16,6 +16,7 @@
 [ext_resource path="res://menus/army_edit/army_editor_layout/army_editor_layout.tscn" type="PackedScene" id=14]
 [ext_resource path="res://menus/lobby/sync_map/sync_map.tscn" type="PackedScene" id=15]
 [ext_resource path="res://assets/background/armies.png" type="Texture" id=16]
+[ext_resource path="res://menus/lobby/list_bot/list_bot.tscn" type="PackedScene" id=17]
 
 [sub_resource type="StyleBoxFlat" id=1]
 bg_color = Color( 0.513726, 0.360784, 0, 1 )
@@ -520,6 +521,26 @@ color = Color( 0, 0, 0, 0.505882 )
 [node name="army_editor_layout" parent="CanvasLayer/army_editor" instance=ExtResource( 14 )]
 save_on_back = true
 
+[node name="list_bot" type="Control" parent="CanvasLayer"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/list_bot"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0, 0, 0, 0.717647 )
+
+[node name="list_bot" parent="CanvasLayer/list_bot" instance=ExtResource( 17 )]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -403.0
+margin_top = -262.5
+margin_right = 403.0
+margin_bottom = 262.5
+
 [connection signal="on_client_request_map" from="sync_map" to="." method="_on_sync_map_on_client_request_map"]
 [connection signal="on_map_received" from="sync_map" to="." method="_on_sync_map_on_map_received"]
 [connection signal="pressed" from="CanvasLayer/Control/Control/VBoxContainer/MarginContainer/HBoxContainer/back" to="." method="_on_back_pressed"]
@@ -529,3 +550,5 @@ save_on_back = true
 [connection signal="pressed" from="CanvasLayer/Control/Control/VBoxContainer/MarginContainer4/HBoxContainer/MarginContainer5/battle" to="." method="_on_battle_pressed"]
 [connection signal="close" from="CanvasLayer/army_editor/army_editor_layout" to="." method="_on_army_editor_layout_close"]
 [connection signal="save" from="CanvasLayer/army_editor/army_editor_layout" to="." method="_on_army_editor_layout_save"]
+[connection signal="close" from="CanvasLayer/list_bot/list_bot" to="." method="_on_list_bot_close"]
+[connection signal="selected" from="CanvasLayer/list_bot/list_bot" to="." method="_on_list_bot_selected"]

@@ -332,6 +332,7 @@ func prepare_tile_map_data():
 
 func spawn_tile_map():
 	tile_map = preload("res://addons/custom_tile_map/scenes/editable_tile_map/editable_tile_map.tscn").instance()
+	tile_map.connect("on_tile_updated", self, "_on_tile_updated")
 	tile_map.connect("on_map_progress", self, "_on_map_progress")
 	tile_map.connect("on_map_ready", self, "_on_tile_map_ready")
 	tile_map.name = "tile_map"
@@ -339,6 +340,9 @@ func spawn_tile_map():
 	tile_map.tile_scenes = TileIndex.tiles
 	add_child(tile_map)
 	tile_map.load_data_map(current_tile_map_file_data)
+	
+func _on_tile_updated(_id, data, _node):
+	ui.minimap.update_spawned_tile(data)
 	
 func _on_map_progress(progress: int, _total: int):
 	Global.update_progress(progress_loading + progress, total_loading)
@@ -971,11 +975,6 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 	if data.current_tile != Vector2.ZERO:
 		squad.look_at(Vector3.ZERO, Vector3.UP)
 	
-	if not companies.has(squad.player_id):
-		companies[squad.player_id] = []
-		
-	companies[squad.player_id].append(squad)
-	
 	_on_squad_spawned(squad, data)
 	
 func _on_squad_spawned(squad :BaseSquad, data :SquadData):
@@ -1028,6 +1027,11 @@ func _on_squad_spawned(squad :BaseSquad, data :SquadData):
 	# auto move after spawn
 	if data.current_tile != data.move_tile:
 		squad.move_to(data.move_tile)
+		
+	if not companies.has(squad.player_id):
+		companies[squad.player_id] = []
+		
+	companies[squad.player_id].append(squad)
 	
 func _move_squad_to(tile :TileMapData, lock_command :bool):
 	if selected_squads.empty():

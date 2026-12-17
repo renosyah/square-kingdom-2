@@ -19,6 +19,10 @@ onready var enable_bandit = $CanvasLayer/Control/Control/VBoxContainer/HBoxConta
 onready var enable_fort = $CanvasLayer/Control/Control/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/HBoxContainer3/enable_fort
 onready var biom_button = $CanvasLayer/Control/Control/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/HBoxContainer3/biom
 
+onready var list_bot = $CanvasLayer/list_bot
+onready var list_bot_menu = $CanvasLayer/list_bot/list_bot
+
+
 onready var current_player :PlayerData = Global.current_player
 onready var is_server = NetworkLobbyManager.is_server()
 var idx_bg = [1, 2, 3, 4]
@@ -293,13 +297,7 @@ func _on_battle_pressed():
 	Global.use_progress(true)
 	
 func _on_button_add_bot_pressed():
-	var results = Global.create_bot_player()
-	var p: PlayerData = results[0]
-	
-	Global.bot_players.append(p)
-	Global.bot_player_armies[p.player_id] = results[1]
-	
-	update_bot_player()
+	list_bot.visible = true
 
 func _on_edit_army_pressed():
 	army_editor.visible = true
@@ -329,6 +327,25 @@ func _on_change_biom():
 		biom = 0
 		
 	rpc("_update_mode", Global.enable_bandit, Global.enable_fort, biom)
+
+func _on_list_bot_close():
+	list_bot.visible = false
+
+func _on_list_bot_selected(player, squads):
+	var total_team = Global.bot_players.size() + Global.players.size() + 1
+	
+	var p: PlayerData = player
+	p.team = total_team
+	
+	Global.bot_players.append(p)
+	Global.bot_player_armies[p.player_id] = squads
+	
+	update_bot_player()
+	
+	if total_team >= 4:
+		_on_list_bot_close()
+		return
+
 
 
 
