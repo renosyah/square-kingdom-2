@@ -183,7 +183,11 @@ func _caravan_ability_supply(support_targets):
 		])
 		
 func _caravan_ability_melee():
-	Global.current_root.call_deferred("call_random_enlisted", self)
+	if not Global.current_root:
+		return
+		
+	if Global.current_root.call("has_squad_space", player_id):
+		Global.current_root.call_deferred("call_random_enlisted", self)
 	
 func _caravan_ability_range(support_targets):
 	if not Global.current_root:

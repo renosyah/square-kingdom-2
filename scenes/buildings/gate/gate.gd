@@ -44,6 +44,9 @@ func _on_global_tick():
 	
 func _friendly_squad_at_gates() -> bool:
 	for id in tile_ids:
+		if not unit_position.has(id):
+			continue
+			
 		if unit_position[id].empty():
 			continue
 			

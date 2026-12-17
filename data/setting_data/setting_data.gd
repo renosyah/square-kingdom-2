@@ -14,6 +14,7 @@ export var music :float = 0.8
 export var sfx :float = 0.7
 export var voice :float = 0.8
 export var mute :bool = false
+export var meme_mode :bool = false
 
 # graphic 
 export var shadow_type :int = 1
@@ -41,6 +42,7 @@ func from_dictionary(_data : Dictionary):
 	extra_effect = _data["m"]
 	show_feed = _data["n"]
 	profiler = _data["o"]
+	meme_mode = _data["p"]
 
 func to_dictionary() -> Dictionary :
 	var _data :Dictionary = .to_dictionary()
@@ -60,4 +62,5 @@ func to_dictionary() -> Dictionary :
 	_data["m"] = extra_effect
 	_data["n"] = show_feed
 	_data["o"] = profiler
+	_data["p"] = meme_mode
 	return _data

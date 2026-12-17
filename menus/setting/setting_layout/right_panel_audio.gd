@@ -12,6 +12,7 @@ onready var music_volume_label = $VBoxContainer/VBoxContainer/HBoxContainer/musi
 onready var sfx_volume_label = $VBoxContainer/VBoxContainer/HBoxContainer2/sfx_volume_label
 onready var voice_volume_label = $VBoxContainer/VBoxContainer/HBoxContainer3/voice_volume_label
 onready var mute_switch = $VBoxContainer/VBoxContainer/HBoxContainer4/mute_switch
+onready var meme_switch = $VBoxContainer/VBoxContainer/HBoxContainer6/meme_switch
 
 onready var setting_data = Global.setting_data
 
@@ -25,6 +26,7 @@ func _ready():
 	voice_volume_label.text = "%s%s" % [(setting_data.voice * max_value),"%"]
 	
 	mute_switch.icon = switch_on if setting_data.mute else switch_off
+	meme_switch.icon = switch_on if setting_data.meme_mode else switch_off
 	
 func _on_music_volume_slider_value_changed(value):
 	music_volume_label.text = "%s%s" % [value,"%"]
@@ -50,7 +52,11 @@ func _on_mute_switch_pressed_apply():
 	Global.set_bus_mute(Global.bus_sfx, setting_data.mute)
 	Global.set_bus_mute(Global.bus_music, setting_data.mute)
 	Global.set_bus_mute(Global.bus_voice, setting_data.mute)
-
+	
+func _on_meme_switch_pressed():
+	setting_data.meme_mode = not setting_data.meme_mode
+	meme_switch.icon = switch_on if setting_data.meme_mode else switch_off
+	
 func _on_reset_button_pressed():
 	var n = SettingData.new()
 	

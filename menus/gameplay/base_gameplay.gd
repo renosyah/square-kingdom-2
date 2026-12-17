@@ -792,7 +792,7 @@ func _on_use_ability():
 		if squad.squad_ability_idx == 18:
 			ui_sound.stream = regroup
 			
-		if randf() < 0.15:
+		if randf() < 0.25 and setting.meme_mode:
 			ui_sound.stream = memes.pick_random()
 		
 		ui_sound.play()
@@ -832,6 +832,9 @@ var player_debuf :Array = []
 # list of spotted enemy unit for the team
 # team : [ units ]
 var spotted_enemy_units :Dictionary = {}
+
+# {player_id:[ BaseSquad ]}
+var companies :Dictionary = {} 
 
 func spawn_squads(s :Array):
 	var list_bytes :Array = []
@@ -949,6 +952,11 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 	
 	if data.current_tile != Vector2.ZERO:
 		squad.look_at(Vector3.ZERO, Vector3.UP)
+	
+	if not companies.has(squad.player_id):
+		companies[squad.player_id] = []
+		
+	companies[squad.player_id].append(squad)
 	
 	_on_squad_spawned(squad, data)
 	
@@ -1113,7 +1121,7 @@ func _on_squad_set_modifier(squad :BaseSquad, i :Array):
 		if not ui_sound.playing:
 			ui_sound.stream = debuff
 			
-			if randf() < 0.14:
+			if randf() < 0.25 and setting.meme_mode:
 				ui_sound.stream = memes2.pick_random()
 				
 			ui_sound.play()
@@ -1154,7 +1162,7 @@ func _on_unit_clicked(clicked_squad :BaseSquad):
 			
 		if not ui_sound.playing:
 			ui_sound.stream = attack_sfx
-			if randf() < 0.07: # 7% chance of pria solo
+			if randf() < 0.25 and setting.meme_mode: # chance of pria solo
 				var s = [memes[2], memes[3]].pick_random()
 				ui_sound.stream = s
 				
@@ -1292,6 +1300,10 @@ func _on_squad_dead(squad :BaseSquad, data :SquadData):
 	if squad_datas.has(squad):
 		squad_datas.erase(squad)
 		
+	if companies.has(squad.player_id):
+		if companies[squad.player_id].has(squad):
+			companies[squad.player_id].erase(squad)
+		
 	_check_wining_team()
 	
 	if setting.show_feed:
@@ -1364,8 +1376,8 @@ func stash_corpses(pivot :Spatial, current_tile :Vector2):
 		
 	corpses.append(corpse)
 	
-func has_squad_space() -> bool:
-	return player_squads.size() < Global.max_army_size
+func has_squad_space(player_id :String) -> bool:
+	return companies[player_id].size() < Global.max_army_size
 	
 # broadcast command by any peer
 func force_command(_type_command :int, _squads :Array):
@@ -1587,7 +1599,11 @@ func _on_target_affected_by_bees(squad :BaseSquad):
 	])
 
 func call_random_enlisted(caravan :BaseSquad):
-	var pawn :SquadData = Global.current_squads.pick_random().duplicate()
+	# enlist peasant or 15% chance randoms
+	var pawn :SquadData = Global.current_squads[0].duplicate() 
+	if randf() < 0.15:
+		pawn = Global.current_squads.pick_random().duplicate()
+		
 	pawn.squad_id = -1 # not included
 	pawn.network_id = caravan.get_network_master()
 	pawn.player_id = caravan.player_id
@@ -1597,8 +1613,6 @@ func call_random_enlisted(caravan :BaseSquad):
 	pawn.current_tile = caravan.current_tile
 	pawn.move_tile = caravan.current_tile
 	pawn.color_idx = caravan.color_idx
-	
-	caravan.set_dead()
 	spawn_squad(pawn)
 	
 func add_modifier_overtime_bleed_damage(to_squad :BaseSquad):

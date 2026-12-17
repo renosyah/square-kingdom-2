@@ -512,7 +512,7 @@ const squad_abilities = [
 		"detail": "The Caravan carries only a handful of men but has plenty of spare weapons. Recruit and arm local peasants to form a new fighting squad. Spawns one random squad from the current squad pool. Disbands the Caravan after recruitment.",
 		"type": "siege",
 		"weapon_idx": 0,
-		"cooldown" : 75.0,
+		"cooldown" : 90.0,
 		"required_enemy": false,
 	},
 	{
@@ -923,7 +923,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 			pawn.color_idx = 10
 			
 			# chance will be friend
-			if gameplay.call("has_squad_space") and randf() < 0.06:
+			if gameplay.call("has_squad_space", squad.player_id) and randf() < 0.06:
 				pawn.network_id = player.player_network_id
 				pawn.player_id = squad.player_id
 				pawn.team = squad.team
