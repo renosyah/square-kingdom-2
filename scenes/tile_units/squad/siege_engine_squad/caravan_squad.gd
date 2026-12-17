@@ -24,6 +24,8 @@ func _ready():
 		TileMapUtils.ARROW_DIRECTIONS, current_tile, 2
 	) + [current_tile]
 	
+	_set_variant()
+	
 func _init_formations():
 	#._init_formations()
 	
@@ -39,19 +41,25 @@ func _spawn_members():
 	
 	_set_cargo()
 
-func _set_cargo():
+func _set_variant():
 	if member_melee_weapon_idx == 2:
 		squad_ability_idx = 44
 		_support_type = 0
-		_siege_engine.set_display_cargo(0)
 	elif member_melee_weapon_idx == 12:
 		squad_ability_idx = 45
 		_support_type = 1
-		_siege_engine.set_display_cargo(1)
 		
 	if member_range_weapon_idx == 3:
 		squad_ability_idx = 46
 		_support_type = 2
+
+func _set_cargo():
+	if _support_type == 0:
+		_siege_engine.set_display_cargo(0)
+	elif _support_type == 1:
+		_siege_engine.set_display_cargo(1)
+		
+	if _support_type == 2:
 		_siege_engine.set_display_cargo(2)
 		
 func _halted_timer_timeout():
@@ -185,9 +193,8 @@ func _caravan_ability_supply(support_targets):
 func _caravan_ability_melee():
 	if not Global.current_root:
 		return
-		
-	if Global.current_root.call("has_squad_space", player_id):
-		Global.current_root.call_deferred("call_random_enlisted", self)
+	
+	Global.current_root.call_deferred("call_random_enlisted", self)
 	
 func _caravan_ability_range(support_targets):
 	if not Global.current_root:

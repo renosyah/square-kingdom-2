@@ -47,7 +47,7 @@ func _bolt_explode_into_splinter(unit_positions :Array, tile_id :Vector2):
 			continue
 			
 		var bleed_damage = overtime_damage_scene.instance()
-		bleed_damage.damage = int(rand_range(4,7))
-		bleed_damage.duration = rand_range(10,15)
+		bleed_damage.damage = int(rand_range(24,87))
+		bleed_damage.duration = rand_range(10,25)
 		bleed_damage.by = get_path()
 		enemy_squad.add_child(bleed_damage)

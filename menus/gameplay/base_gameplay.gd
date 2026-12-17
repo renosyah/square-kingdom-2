@@ -279,6 +279,8 @@ func play_squad_spawn(is_commander :bool, is_hero :bool):
 var tile_position_manager :TilePositionManager
 var team_tile_visibility_manager :Dictionary # {team:TileVisibilityManager}
 
+var _enable_fow :bool = true
+
 func setup_unit_position_manager():
 	tile_position_manager = preload("res://assets/tile_position_manager/tile_position_manager.tscn").instance()
 	tile_position_manager.name = "tile_position_manager"
@@ -295,6 +297,18 @@ func create_tile_visibility_manager(team :int, map_size: int):
 	tile_visibility_manager.init_position(map_size)
 	team_tile_visibility_manager[team] = tile_visibility_manager
 	
+func disable_fow():
+	_enable_fow = false
+	
+	for squad in squads:
+		squad.set_spotted(true)
+	
+	for t in tile_map.get_tiles_instances():
+		t.set_visibility(true)
+		
+	for t in ui.minimap.get_tiles_instances():
+		t.set_visibility(true)
+		
 ########################################## tile map ############################################
 onready var current_tile_map_manifest_data :TileMapFileManifest = Global.current_tile_map_manifest_data
 var current_tile_map_file_data :TileMapFileData
@@ -753,6 +767,10 @@ func _on_minimap_progress(progress :int, _total :int):
 	
 func _on_minimap_ready():
 	progress_loading += current_tile_map_file_data.tiles.size()
+	
+	for t in ui.minimap.get_tiles_instances():
+		t.set_visibility(false)
+	
 	spawn_tile_map()
 	
 func _on_setting_updated(d :SettingData):
@@ -792,7 +810,7 @@ func _on_use_ability():
 		if squad.squad_ability_idx == 18:
 			ui_sound.stream = regroup
 			
-		if randf() < 0.25 and setting.meme_mode:
+		if setting.meme_mode:
 			ui_sound.stream = memes.pick_random()
 		
 		ui_sound.play()
@@ -1121,7 +1139,7 @@ func _on_squad_set_modifier(squad :BaseSquad, i :Array):
 		if not ui_sound.playing:
 			ui_sound.stream = debuff
 			
-			if randf() < 0.25 and setting.meme_mode:
+			if setting.meme_mode:
 				ui_sound.stream = memes2.pick_random()
 				
 			ui_sound.play()
@@ -1189,6 +1207,9 @@ func _on_current_tile_updated(squad :BaseSquad, from_id :Vector2, to_id :Vector2
 # for local current player only
 # update map fog of war of what current player and his team can see
 func update_current_player_fog_of_war(visibility_changes :Dictionary, squad :BaseSquad):
+	if not _enable_fow:
+		return
+		
 	# for enemy unit
 	if squad.team != current_player.team:
 		var tile_visibility_manager :TileVisibilityManager = team_tile_visibility_manager[current_player.team]
@@ -1332,6 +1353,13 @@ func _on_squad_dead(squad :BaseSquad, data :SquadData):
 		
 		play_squad_lost(is_commander, is_hero, squad is GuardTowerSquad)
 		
+		# for current player switch to mode spect
+		# if their all squad were wipedout
+		# off their UI panel too
+		if player_squads.empty():
+			disable_fow()
+			ui.player_squads_panel.visible = false
+		
 	# confirm the kill was yours
 	if squad.team != current_player.team:
 		var attacked_by :BaseSquad = get_node_or_null(squad.attacked_by)
@@ -1341,7 +1369,7 @@ func _on_squad_dead(squad :BaseSquad, data :SquadData):
 				
 	if squad.floating_info:
 		squad.floating_info.visible = false
-	
+		
 	yield(get_tree().create_timer(1),"timeout")
 	
 	# respawn squad of dead tower guard
@@ -1599,6 +1627,9 @@ func _on_target_affected_by_bees(squad :BaseSquad):
 	])
 
 func call_random_enlisted(caravan :BaseSquad):
+	if not has_squad_space(caravan.player_id):
+		return
+		
 	# enlist peasant or 15% chance randoms
 	var pawn :SquadData = Global.current_squads[0].duplicate() 
 	if randf() < 0.15:
@@ -1618,7 +1649,7 @@ func call_random_enlisted(caravan :BaseSquad):
 func add_modifier_overtime_bleed_damage(to_squad :BaseSquad):
 	var bleed_damage = preload("res://assets/overtime_damage/overtime_damage.tscn").instance()
 	bleed_damage.damage = int(rand_range(24,45))
-	bleed_damage.duration = 25
+	bleed_damage.duration = rand_range(10,25)
 	bleed_damage.by = to_squad.get_path()
 	to_squad.attach_melee_targets = [bleed_damage]
 	

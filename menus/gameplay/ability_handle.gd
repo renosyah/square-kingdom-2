@@ -494,8 +494,8 @@ const squad_abilities = [
 		"required_enemy": false,
 	},
 	{
-		# range hand grenade weapon 44
-		# affect : self spawn
+		# caravan ability 44
+		# affect : area allied
 		"name": "To Arms!",
 		"icon": preload("res://assets/user_interface/ability/to_arms_ability.png"),
 		"detail": "The Caravan and nearby allied squads brace for combat, increasing their defence by +50% for 25 second while this active, caravan will not provide any supply.",
@@ -505,19 +505,19 @@ const squad_abilities = [
 		"required_enemy": false,
 	},
 	{
-		# range hand grenade weapon 45
-		# affect : self spawn
+		# caravan melee ability 45
+		# affect : spawn
 		"name": "Enlisted",
 		"icon": preload("res://assets/user_interface/ability/enlisted_ability.png"),
-		"detail": "The Caravan carries only a handful of men but has plenty of spare weapons. Recruit and arm local peasants to form a new fighting squad. Spawns one random squad from the current squad pool. Disbands the Caravan after recruitment.",
+		"detail": "The Caravan carries plenty of spare weapons. Recruit locals to form a new fighting squad. Spawns one peasant squad from the current squad pool with 15% chance of proper squad.",
 		"type": "siege",
 		"weapon_idx": 0,
 		"cooldown" : 90.0,
 		"required_enemy": false,
 	},
 	{
-		# range hand grenade weapon 46
-		# affect : self spawn
+		# caravan ability 46
+		# affect : area allied
 		"name": "Get Some!",
 		"icon": preload("res://assets/user_interface/ability/get_some_ability.png"),
 		"detail": "Nearby allied ranged units receive very special ammunition. +25% ranged damage. First Attacks inflict bleed damage. Enemy Bleed for 10 seconds. After activated, Caravan suspends its normal support for 25 seconds while resupplying.",

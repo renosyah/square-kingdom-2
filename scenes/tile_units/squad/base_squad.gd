@@ -12,6 +12,8 @@ signal on_squad_modifier_expired(squad, datas)
 signal on_squad_modifier_clear(squad)
 
 const hurt_sounds = [
+	preload("res://assets/sounds/memes/jokowi_kaget.wav"),
+	preload("res://assets/sounds/memes/my_leg.wav"),
 	preload("res://assets/sounds/hurt/hurt_1.wav"),
 	preload("res://assets/sounds/hurt/hurt_2.wav"),
 	preload("res://assets/sounds/hurt/hurt_3.wav"),
@@ -28,18 +30,16 @@ const hurt_sounds = [
 	preload("res://assets/sounds/hurt/hurt_14.wav"),
 	preload("res://assets/sounds/hurt/hurt_15.wav"),
 	preload("res://assets/sounds/hurt/hurt_16.wav"),
-	preload("res://assets/sounds/memes/jokowi_kaget.wav"),
-	preload("res://assets/sounds/memes/my_leg.wav"),
 ]
 const death_sounds = [
+	preload("res://assets/sounds/memes/gila_kamu_3.wav"),
+	preload("res://assets/sounds/memes/wilhem_scream.wav"),
+	preload("res://assets/sounds/memes/gila_kamu_1.wav"),
 	preload("res://assets/sounds/death/dead_1.wav"),
 	preload("res://assets/sounds/death/dead_2.wav"),
 	preload("res://assets/sounds/death/dead_3.wav"),
-	preload("res://assets/sounds/memes/gila_kamu_3.wav"),
 	preload("res://assets/sounds/death/dead_4.wav"),
 	preload("res://assets/sounds/death/dead_5.wav"),
-	preload("res://assets/sounds/memes/wilhem_scream.wav"),
-	preload("res://assets/sounds/memes/gila_kamu_1.wav"),
 ]
 
 const MIN_MELEE_SPEED = 0.21
@@ -158,6 +158,8 @@ var _ability_cooldown :Timer
 var attach_melee_targets :Array # any
 var attach_range_targets :Array # any
 
+var _meme_mode :bool
+
 func _ready():
 	is_master = _is_network_master()
 	
@@ -262,6 +264,8 @@ func _on_setting_updated(d :SettingData):
 	
 	_tile_indicator.visible = enable_squad_tile_indicator
 	_tile_indicator.translation = _current_tile_v3
+	
+	_meme_mode = d.meme_mode
 	
 	if _is_moving:
 		_move_to_indicator.visible = enable_squad_tile_indicator and show_move_to_indicator
@@ -414,10 +418,13 @@ func _on_member_set_damage_to_target(member :SquadMember, target :SquadMember, t
 	if not member.has_hit_chance():
 		return
 		
-	# bonus damage if attack from flank
 	var dmg :int = attack_damage
 	var sq = target.squad
-	if _is_on_flank_of(sq):
+	
+	if _is_on_behind_of(sq): # weaker by -5%
+		sq.set_modifiers([[ modifier_damage_receive, 0.05, 5, 0]])
+		
+	elif _is_on_flank_of(sq): # double damage
 		dmg = attack_damage * 2
 		
 	sq.take_damage(_get_attack_damage(0, dmg), target_member_idx, get_path())
@@ -427,7 +434,7 @@ func _on_member_set_damage_to_target(member :SquadMember, target :SquadMember, t
 		attach_melee_targets.pop_front()
 		
 	if member.attack_has_splash():
-		_apply_splash_damage(sq.current_tile, dmg * 0.5)
+		_apply_splash_damage(sq.current_tile, attack_damage * 0.5)
 		
 func _apply_splash_damage(tile_id :Vector2, damage :int):
 	if not unit_position.has(tile_id):
@@ -873,6 +880,14 @@ func _is_on_flank_of(target) -> bool:
 	var dot = forward.dot(dir)
 	return !(dot > 0.5)
 	
+func _is_on_behind_of(target) -> bool:
+	if current_tile == target.current_tile:
+		return false
+
+	var dir = target.current_tile.direction_to(current_tile)
+	var forward = Vector2(-target.transform.basis.z.x, -target.transform.basis.z.z).normalized()
+	return forward.dot(dir) < -0.5
+	
 func take_damage(amount :int, member_idx :int, from :NodePath):
 	if is_dead:
 		return
@@ -961,6 +976,9 @@ remotesync func _taking_damages(datas :Array):
 		
 	if visible and not _unit_audio.playing and amount_total > 0:
 		_unit_audio.stream = hurt_sounds.pick_random()
+		if _meme_mode:
+			_unit_audio.stream = hurt_sounds[randi() % 4]
+			
 		_unit_audio.play()
 		
 	emit_signal("on_squad_taking_damage", self, amount_total)
@@ -986,6 +1004,10 @@ remotesync func _on_members_dead(datas :Array):
 		
 	if visible and not _unit_audio.playing:
 		_unit_audio.stream = death_sounds.pick_random()
+		
+		if _meme_mode:
+			_unit_audio.stream = death_sounds[randi() % 5]
+			
 		_unit_audio.play()
 		
 	if member_alive <= 0 and not is_dead:

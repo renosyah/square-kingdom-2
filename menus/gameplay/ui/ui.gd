@@ -45,6 +45,8 @@ onready var selection_button_cav = $CanvasLayer/Control/VBoxContainer/HBoxContai
 onready var selection_button_inf = $CanvasLayer/Control/VBoxContainer/HBoxContainer2/MarginContainer2/HBoxContainer/squad_command2/VBoxContainer/selection_button_inf
 onready var selection_button_rng =  $CanvasLayer/Control/VBoxContainer/HBoxContainer2/MarginContainer2/HBoxContainer/squad_command2/VBoxContainer/selection_button_rng
 
+onready var player_squads_panel = $CanvasLayer/Control/VBoxContainer/HBoxContainer2
+
 var on_cinematic_mode :bool
 var current_movement_mode :int = 0 # 0:normal, 1:attack move
 var player_squads :Array # refrences
@@ -302,12 +304,6 @@ func hide_ui():
 	log_event.visible = false
 	squad_spawner_ui.visible = false
 	minimap_container.visible = false
-
-func _on_minimap_on_minimap_ready():
-	for tile in minimap.get_tiles_instances():
-		tile.set_visibility(false)
-
-
 
 
 
