@@ -28,6 +28,13 @@ func _move_to(tile_id :Vector2, use_safe :bool):
 	if _paths.empty():
 		return
 		
+	# prevent abused forced stacked with enemy
+	if tile_id in _melee_tile_ranges:
+		if _is_blocked(tile_id):
+			chase_enemy = null
+			stop(false)
+			return
+		
 	if _is_blocked(_paths.front().tile_id):
 		chase_enemy = null
 		stop(false)
@@ -46,9 +53,6 @@ func _on_current_tile_updated(from_id :Vector2, to_id :Vector2):
 		stop(false)
 	
 func _is_blocked(_front :Vector2) -> bool:
-	if _paths.size() < 2:
-		return false
-		
 	if unit_position.has(_front):
 		var results = _get_enemy_in_position(unit_position[_front], true)
 		

@@ -64,7 +64,7 @@ func set_nav_weight(layer_id :int, id :Vector2, v :float = 1.0):
 			return
 			
 		nav_data.weight = v
-			
+		
 # param blocked_ids is usefull for 
 # seting temporary blocked tile
 # like ally unit in the way

@@ -302,7 +302,7 @@ func create_tile_visibility_manager(team :int, map_size: int):
 func disable_fow():
 	_enable_fow = false
 	
-	for squad in squads:
+	for squad in squads + guards:
 		squad.set_spotted(true)
 	
 	for t in tile_map.get_tiles_instances():

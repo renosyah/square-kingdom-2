@@ -18,6 +18,7 @@ onready var confirm_popup = $CanvasLayer/Control/confirm_popup
 onready var map_name = $CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/map_name
 onready var loading_screen = $CanvasLayer/loading_screen
 onready var option_biom = $CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer/biom/option_biom
+onready var rebind_nav = $CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer/rebind_nav
 
 onready var minimap_size = minimap.rect_size
 

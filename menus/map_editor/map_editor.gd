@@ -38,6 +38,7 @@ func _ready():
 	
 	var map_size :int = Global.current_tile_map_manifest_data.map_size
 	ui.random.connect("pressed", self, "_on_random_button_press")
+	ui.rebind_nav.connect("pressed", self, "_on_rebind_nav_press")
 	ui.nav_toggle.connect("pressed", self, "_on_nav_toggle_button_press")
 	
 	ui.movable_camera_ui.target = movable_camera
@@ -136,6 +137,27 @@ func randomize_map_data(untouch :Array = []):
 						
 					blocked.append(x.id)
 				
+	# rebind_nav(map_data.navigations[0], blocked, waters)
+	
+func refresh_map_nav_data(map_data :TileMapFileData):
+	var blocked = []
+	var waters = []
+	
+	var travesable = [
+		TileIndex.tile_names[TileIndex.ground],
+		TileIndex.tile_names[TileIndex.mud],
+		TileIndex.tile_names[TileIndex.sand],
+		TileIndex.tile_names[TileIndex.water]
+	]
+	
+	for i in map_data.tiles:
+		var x :TileMapData = i
+		if not x.scene_idx in travesable:
+			blocked.append(x.id)
+			
+		if x.scene_idx == TileIndex.tile_names[TileIndex.water]:
+			waters.append(x.id)
+			
 	for i in map_data.navigations[0]:
 		i.enable = not (i.id in blocked)
 		i.weight = 1.0 if not (i.id in waters) else 2.0
@@ -175,13 +197,19 @@ func display_untouch_tile():
 func _on_batch_spawner_on_spawn(n :NavigationData):
 	var h = preload("res://assets/tile_highlight/tile_highlight.tscn").instance()
 	highlights.add_child(h)
-	h.set_text("%s\n%s (%s)" % [n.id, n.navigation_id, n.weight])
+	h.data = n
 	h.enable(n.enable)
 	h.translation = n.pos * 1.02
 	nav_tiles[n.id] = h
 	
 func _on_random_button_press():
 	randomize_map_data(untouch_tiles)
+	editable_tile_map.load_data_map(Global.current_tile_map_file_data, true)
+	ui.minimap.load_data_map(Global.current_tile_map_file_data)
+	ui.loading_screen.visible = true
+	
+func _on_rebind_nav_press():
+	refresh_map_nav_data(Global.current_tile_map_file_data)
 	editable_tile_map.load_data_map(Global.current_tile_map_file_data, true)
 	ui.minimap.load_data_map(Global.current_tile_map_file_data)
 	ui.loading_screen.visible = true
@@ -218,6 +246,7 @@ func _on_editable_tile_map_on_tile_updated(id, data, node):
 	ui.minimap.update_spawned_tile(data)
 	nav.enable_nav_tile(0, id, enable_nav)
 	nav.set_nav_weight(0, id, 1.0 if not is_water else 2.0)
+	
 	nav_tiles[id].enable(enable_nav)
 	
 func _on_ui_on_nav_card_dropped(posv2, enable):
@@ -226,9 +255,12 @@ func _on_ui_on_nav_card_dropped(posv2, enable):
 	if tile.id in untouch_tiles:
 		return
 		
+	var is_water = tile.scene_idx == TileIndex.tile_names[TileIndex.water]
 	nav.enable_nav_tile(0, tile.id, enable)
+	nav.set_nav_weight(0, tile.id, 1.0 if not is_water else 2.0)
+	
 	nav_tiles[tile.id].enable(enable)
-
+	
 func _on_biom_button_press(idx):
 	editable_tile_map.biom = idx
 	editable_tile_map.load_data_map(Global.current_tile_map_file_data, true)

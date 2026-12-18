@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=2]
+[gd_scene load_steps=34 format=2]
 
 [ext_resource path="res://menus/map_editor/ui/ui.gd" type="Script" id=1]
 [ext_resource path="res://assets/user_interface/icons/exit.png" type="Texture" id=2]
@@ -32,6 +32,7 @@
 [ext_resource path="res://assets/user_interface/icons/biom_normal.png" type="Texture" id=30]
 [ext_resource path="res://assets/user_interface/icons/biom_desert.png" type="Texture" id=31]
 [ext_resource path="res://assets/user_interface/icons/biom_snow.png" type="Texture" id=32]
+[ext_resource path="res://assets/user_interface/icons/movement_mode.png" type="Texture" id=33]
 
 [node name="ui" type="Control"]
 anchor_right = 1.0
@@ -105,19 +106,19 @@ rect_min_size = Vector2( 24, 0 )
 
 [node name="MarginContainer4" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer"]
 margin_left = 188.0
-margin_right = 780.0
+margin_right = 856.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 0, 60 )
 size_flags_vertical = 4
 
 [node name="ColorRect2" type="ColorRect" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4"]
-margin_right = 592.0
+margin_right = 668.0
 margin_bottom = 60.0
 size_flags_horizontal = 3
 color = Color( 0.137255, 0.137255, 0.137255, 1 )
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4"]
-margin_right = 592.0
+margin_right = 668.0
 margin_bottom = 60.0
 
 [node name="MarginContainer4" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
@@ -135,15 +136,31 @@ flat = true
 icon_align = 1
 expand_icon = true
 
-[node name="MarginContainer7" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
+[node name="MarginContainer9" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
 margin_left = 108.0
 margin_right = 116.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 8, 0 )
 
-[node name="nav_toggle" type="Button" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
+[node name="rebind_nav" type="Button" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
 margin_left = 120.0
 margin_right = 180.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 60, 0 )
+icon = ExtResource( 33 )
+flat = true
+icon_align = 1
+expand_icon = true
+
+[node name="MarginContainer7" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
+margin_left = 184.0
+margin_right = 192.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 8, 0 )
+
+[node name="nav_toggle" type="Button" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
+margin_left = 196.0
+margin_right = 256.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 60, 0 )
 icon = ExtResource( 4 )
@@ -152,14 +169,14 @@ icon_align = 1
 expand_icon = true
 
 [node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
-margin_left = 184.0
-margin_right = 192.0
+margin_left = 260.0
+margin_right = 268.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 8, 0 )
 
 [node name="biom" type="Button" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
-margin_left = 196.0
-margin_right = 256.0
+margin_left = 272.0
+margin_right = 332.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 60, 0 )
 flat = true
@@ -240,14 +257,14 @@ margin_right = 160.0
 margin_bottom = 196.0
 
 [node name="MarginContainer6" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
-margin_left = 260.0
-margin_right = 300.0
+margin_left = 336.0
+margin_right = 376.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 40, 0 )
 
 [node name="load" type="Button" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
-margin_left = 304.0
-margin_right = 364.0
+margin_left = 380.0
+margin_right = 440.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 60, 0 )
 icon = ExtResource( 8 )
@@ -256,14 +273,14 @@ icon_align = 1
 expand_icon = true
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
-margin_left = 368.0
-margin_right = 376.0
+margin_left = 444.0
+margin_right = 452.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 8, 0 )
 
 [node name="save" type="Button" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
-margin_left = 380.0
-margin_right = 440.0
+margin_left = 456.0
+margin_right = 516.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 60, 0 )
 icon = ExtResource( 9 )
@@ -272,14 +289,14 @@ icon_align = 1
 expand_icon = true
 
 [node name="MarginContainer8" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
-margin_left = 444.0
-margin_right = 484.0
+margin_left = 520.0
+margin_right = 560.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 40, 0 )
 
 [node name="delete" type="Button" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
-margin_left = 488.0
-margin_right = 548.0
+margin_left = 564.0
+margin_right = 624.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 60, 0 )
 icon = ExtResource( 11 )
@@ -288,19 +305,20 @@ icon_align = 1
 expand_icon = true
 
 [node name="MarginContainer5" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer4/HBoxContainer"]
-margin_left = 552.0
-margin_right = 592.0
+margin_left = 628.0
+margin_right = 668.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 40, 0 )
 
 [node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer"]
-margin_left = 784.0
-margin_right = 836.0
+margin_left = 860.0
+margin_right = 900.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 24, 0 )
 size_flags_horizontal = 3
 
 [node name="info" type="Button" parent="CanvasLayer/Control/VBoxContainer/MarginContainer/HBoxContainer"]
+visible = false
 margin_left = 840.0
 margin_right = 900.0
 margin_bottom = 60.0
