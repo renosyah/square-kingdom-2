@@ -41,6 +41,7 @@ const death_sounds = [
 	preload("res://assets/sounds/death/dead_4.wav"),
 	preload("res://assets/sounds/death/dead_5.wav"),
 ]
+const on_water = preload("res://assets/sounds/walks/on_water.wav")
 
 const MIN_MELEE_SPEED = 0.21
 const MIN_RANGE_SPEED = 0.22
@@ -147,6 +148,9 @@ var _blood_particle :CPUParticles
 var _visible_state :bool
 var attacked_by :NodePath
 
+var _boat :Spatial
+var _on_water :bool
+
 onready var _has_shield :bool = member_shield != null
 onready var _has_range_weapon :bool = member_range_weapon != null
 var _member_spawned :bool = false
@@ -234,7 +238,11 @@ func _ready():
 	add_child(_tile_indicator)
 	_tile_indicator.set_as_toplevel(true)
 	_tile_indicator.visible = false
-		
+	
+	_boat = preload("res://scenes/equipment/boat/boat.tscn").instance()
+	add_child(_boat)
+	_boat.visible = false
+	
 	if Global.current_root:
 		_move_to_indicator = preload("res://assets/squad_path_indicator/squad_path_indicator_destination.tscn").instance()
 		_move_to_indicator.material = member_material
@@ -270,11 +278,14 @@ func _on_setting_updated(d :SettingData):
 	if _is_moving:
 		_move_to_indicator.visible = enable_squad_tile_indicator and show_move_to_indicator
 	
+func has_enemy() -> bool:
+	return _has_enemy
+	
 func in_melee_engagement() -> bool:
-	return _melee_engagement and _has_enemy
+	return _melee_engagement and has_enemy()
 	
 func in_range_engagement() -> bool:
-	return _range_engagement and _has_enemy
+	return _range_engagement and has_enemy()
 	
 # set chase_enemy = UNIT
 # chase_target()
@@ -619,27 +630,28 @@ func _send_rpc_reliable_pending():
 		rpc("_set_modifiers", _pending_modifier_send)
 		_pending_modifier_send.clear()
 		
-func _on_walking(_delta :float):
+func _on_walking(delta :float):
 	pass
 	
 func _ajust_formation(pos :Vector3, delta :float):
 	var members = get_members()
 	var temp_form_offset = [ Vector3.ZERO ] if members.size() == 1 else _formation_offsets
 	var basis :Basis = global_transform.basis
+	var _formation_density = 0.25 if _on_water else formation_density
 	
 	for i in temp_form_offset.size():
-		var offset :Vector3 = temp_form_offset[i] * formation_density
+		var offset :Vector3 = temp_form_offset[i] * _formation_density
 		_formation_positions[i] = (pos + basis.xform(offset))
 		
 	for idx in members.size():
 		var m = members[idx]
 		if m.iddle or m.range_mode:
-			if visible:
-				m.translation = m.translation.linear_interpolate(_formation_positions[idx], 5 * delta)
-				
-			else:
+			if not visible or _on_water:
 				m.translation = _formation_positions[idx]
-
+				continue
+				
+			m.translation = m.translation.linear_interpolate(_formation_positions[idx], 5 * delta)
+			
 func _attack_enemy_proccess(pos :Vector3, delta :float):
 	# because this script run on both master & puppet
 	# must check via is_instance_valid enemy
@@ -1174,6 +1186,9 @@ func set_dead(use_rpc :bool = true):
 	is_dead = true # safeguard, make faster
 	
 func on_dead():
+	if visible and _on_water:
+		_boat.dead()
+		
 	emit_signal("on_squad_dead", self)
 
 remotesync func _set_dead():
@@ -1202,6 +1217,16 @@ func start_ability_cooldown(v :float, use_rpc :bool = true):
 remote func _start_ability_cooldown(v :float):
 	_ability_cooldown.wait_time = v
 	_ability_cooldown.start()
+	
+func is_on_water():
+	return _on_water
+	
+func set_on_water(v :bool):
+	_on_water = v
+	_boat.visible = v
+	
+	_walk_timer.stop()
+	_step_audio.stop()
 	
 # type :int, value :float, expired :float, icon_idx
 # type buff debuff : 
@@ -1335,7 +1360,8 @@ func _get_damage_receive(unmod :int) -> int:
 	return int(max(unmod * (1.0 + damage_receive_mul), 1))
 	
 func _get_speed() -> float:
-	return clamp(speed * (1.0 + speed_mul), MIN_MOVE_SPEED, MAX_MOVE_SPEED)
+	var _speed = 0.23 if _on_water else speed
+	return clamp(_speed * (1.0 + speed_mul), MIN_MOVE_SPEED, MAX_MOVE_SPEED)
 	
 func _get_melee_attack_speed() -> float:
 	var _v = 1.0 + melee_attack_speed_mul

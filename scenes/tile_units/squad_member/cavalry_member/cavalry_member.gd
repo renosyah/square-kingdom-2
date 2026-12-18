@@ -111,8 +111,9 @@ func moving(delta :float):
 		return
 		
 	rotation.y = lerp_angle(rotation.y, squad.rotation.y, 5 * delta)
+	var _not_on_water = not squad.is_on_water()
 	
-	var anim = "walk" if squad.is_moving() else "iddle"
+	var anim = "walk" if squad.is_moving() and _not_on_water else "iddle"
 	if _current_anim_walk != anim:
 		_current_anim_walk = anim
 		animation_state.travel(_current_anim_walk)

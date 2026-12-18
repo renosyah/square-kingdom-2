@@ -72,7 +72,27 @@ func master_moving(delta :float) -> void:
 		
 	_follow_path_proccess(delta, global_position)
 	
-func _on_walking(delta :float):
+func _on_walking(_delta :float):
+	if _on_water:
+		_row_on_water()
+		
+	else:
+		_walking_on_land()
+		
+func _row_on_water():
+	if not visible or not _is_moving or _has_enemy:
+		return
+		
+	if not _walk_timer.is_stopped():
+		return
+		
+	_walk_timer.wait_time = 3.0
+	_walk_timer.start()
+	
+	_step_audio.stream = on_water
+	_step_audio.play()
+	
+func _walking_on_land():
 	if not visible or not _is_moving or _has_enemy:
 		return
 		
@@ -82,7 +102,7 @@ func _on_walking(delta :float):
 	_walk_timer.wait_time = 0.43
 	_walk_timer.start()
 	
-	_step_audio.stream = walk_sounds.pick_random()
+	_step_audio.stream = walk_sounds.pick_random() 
 	_step_audio.play()
 	
 func _on_enemy_in_melee_range(delta :float, pos :Vector3, enemy_pos :Vector3):

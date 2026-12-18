@@ -9,13 +9,15 @@ var pos :Vector3
 var neighbor_mode :int # 0:TileMapUtils.get_directions(), 1:TileMapUtils.ARROW_DIRECTIONS
 var navigation_id :int
 var enable: bool
+var weight :float
 
 func from_dictionary(_data : Dictionary):
-	navigation_id = _data["a"]
-	id = _data["b"]
-	enable = _data["c"]
-	pos = _data["d"]
-	neighbor_mode = _data["e"]
+	navigation_id = _data.get("a", 0)
+	id = _data.get("b", Vector2.ZERO)
+	enable =_data.get("c", true)
+	pos = _data.get("d", Vector3.ZERO)
+	neighbor_mode = _data.get("e", 1)
+	weight = _data.get("f", 1.0)
 	
 func to_dictionary() -> Dictionary :
 	var data :Dictionary = {}
@@ -24,4 +26,5 @@ func to_dictionary() -> Dictionary :
 	data["c"] = enable
 	data["d"] = pos
 	data["e"] = neighbor_mode
+	data["f"] = weight
 	return data

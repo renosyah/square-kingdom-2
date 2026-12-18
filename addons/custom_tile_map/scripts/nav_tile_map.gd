@@ -35,7 +35,6 @@ func enable_nav_tile(layer_id :int, id :Vector2, enable :bool):
 	var navigation_id :int = _get_navigation_id(layer_id, id)
 	if navigation_id != -1:
 		_enable_nav_tile(_navigations[layer_id], navigation_id, enable)
-		_navigation_datas[layer_id]
 		
 		# update to _navigation_datas refrences
 		var nav_data :NavigationData
@@ -48,6 +47,23 @@ func enable_nav_tile(layer_id :int, id :Vector2, enable :bool):
 			return
 			
 		nav_data.enable = enable
+		
+func set_nav_weight(layer_id :int, id :Vector2, v :float = 1.0):
+	var navigation_id :int = _get_navigation_id(layer_id, id)
+	if navigation_id != -1:
+		_set_point_weight_scale(_navigations[layer_id], navigation_id, v)
+		
+		# update to _navigation_datas refrences
+		var nav_data :NavigationData
+		for i in _navigation_datas[layer_id]:
+			if i.id == id:
+				nav_data = i
+				break
+		
+		if not nav_data:
+			return
+			
+		nav_data.weight = v
 			
 # param blocked_ids is usefull for 
 # seting temporary blocked tile
@@ -91,6 +107,7 @@ func _load_data_nav(layer_id :int, navigation_map :Array):
 	_add_point(_navigation, navigation_map)
 	_connect_point(_navigation, navigation_map, layer_id)
 	_set_obstacle(_navigation, navigation_map)
+	_set_point_weights(_navigation, navigation_map)
 	
 # if return were -1 = not found
 func _get_navigation_id(layer_id :int, id :Vector2) -> int:
@@ -151,6 +168,7 @@ func _get_path_safe(astar: AStar2D, start_id: int, target_id: int) -> PoolVector
 				best_path = path
 				
 	return best_path
+	
 func _add_point(nav :AStar2D, data :Array):
 	for i in data:
 		var x :NavigationData = i
@@ -231,6 +249,15 @@ func _set_obstacle(nav :AStar2D, data :Array):
 	for i in data:
 		var x :NavigationData = i
 		_enable_nav_tile(nav, x.navigation_id, x.enable)
+		
+func _set_point_weights(nav :AStar2D, data :Array):
+	for i in data:
+		var x :NavigationData = i
+		_set_point_weight_scale(nav, x.navigation_id, x.weight)
+	
+func _set_point_weight_scale(nav :AStar2D, navigation_id :int, point :float = 2.0):
+	if nav.has_point(navigation_id):
+		nav.set_point_weight_scale(navigation_id, point)
 	
 func _enable_nav_tile(nav :AStar2D, navigation_id :int, enable :bool = true):
 	if nav.has_point(navigation_id):

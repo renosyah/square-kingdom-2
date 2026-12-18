@@ -1,0 +1,30 @@
+extends Spatial
+
+const siege_breaks = [
+	preload("res://assets/sounds/sfx/siege_break_1.wav"),
+	preload("res://assets/sounds/sfx/siege_break_2.wav"),
+	preload("res://assets/sounds/sfx/siege_break_3.wav"),
+	preload("res://assets/sounds/sfx/siege_break_4.wav"),
+	preload("res://assets/sounds/sfx/siege_break_5.wav")
+]
+
+var _siege_engine_audio :AudioStreamPlayer3D
+var _wood_particle :CPUParticles
+
+func _ready():
+	_siege_engine_audio = AudioStreamPlayer3D.new()
+	_siege_engine_audio.bus = Global.bus_sfx
+	_siege_engine_audio.unit_db = 5
+	add_child(_siege_engine_audio)
+	
+	_wood_particle = preload("res://assets/wood_particle/wood_particle.tscn").instance()
+	_wood_particle.set_as_toplevel(true)
+	add_child(_wood_particle)
+	
+func dead():
+	_wood_particle.translation = global_position
+	_wood_particle.translation.y += 0.15
+	_wood_particle.emitting = true
+	
+	_siege_engine_audio.stream = siege_breaks.pick_random()
+	_siege_engine_audio.play()

@@ -7,7 +7,7 @@ signal selected(player, squads)
 
 var bots :Array
 
-onready var holder = $VBoxContainer/ScrollContainer/holder
+onready var holder = $VBoxContainer/ScrollContainer/MarginContainer/holder
 
 func _ready():
 	for _i in 8:

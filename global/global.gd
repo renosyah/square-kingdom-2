@@ -466,24 +466,24 @@ func prepare_squad(i :int, squad_idx :int, player :PlayerData, tile_id :Vector2,
 	return data
 
 func create_bot_player() -> Array:
-	
+	var titles = {6:"Sir",7:"Lord",8:"Duke",9:"King"}
+	var title = titles.keys().pick_random()
 	var p = PlayerData.new()
 	p.player_network_id = 1
 	p.player_id = "bot_%s" % Utils.create_unique_id()
-	p.player_name = "%s (bot)" % RandomNameGenerator.generate_name()
+	p.player_name = "%s %s" % [titles[title], RandomNameGenerator.generate_name()]
 	p.team = bot_players.size() + players.size() + 1
 	p.color_idx = randi() % (EntityIndex.player_colors.size() - 1) # exlude last
 	p.potrait_idx = randi() % EntityIndex.squad_potraits.size()
 	p.spawn_position = bot_players.size() + players.size()
 	
 	var _bot_player_armies = []
-	var count = int(rand_range(7, 9))
 	var i = 0
 	
 	var types = ['mix', 'inf']
 	var type = types.pick_random()
 	
-	while i < count:
+	while i < title:
 		var idx = randi() % current_squads.size()
 		var s :SquadData = current_squads[idx]
 		

@@ -48,9 +48,26 @@ func moving(delta :float):
 		return
 	
 	if iddle and squad.visible:
+		var _not_on_water = not squad.is_on_water()
 		var _in_engagement = squad.in_melee_engagement() or squad.in_range_engagement()
 		var _is_moving = squad.is_moving() and (not _in_engagement)
-		var anim = "walk" if _is_moving else "iddle"
+		var anim = "walk" if _is_moving and _not_on_water else "iddle"
 		if _current_anim_walk != anim:
 			_current_anim_walk = anim
 			animation_state.travel(_current_anim_walk)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

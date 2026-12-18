@@ -125,6 +125,26 @@ func _move_to(tile_id :Vector2, use_safe :bool):
 	emit_signal("on_cav_charge_buildup", self, _charges)
 	
 func _on_walking(delta :float):
+	if _on_water:
+		_row_on_water()
+		
+	else:
+		_walking_on_land()
+		
+func _row_on_water():
+	if not visible or not _is_moving or _has_enemy:
+		return
+		
+	if not _walk_timer.is_stopped():
+		return
+		
+	_walk_timer.wait_time = 3.0
+	_walk_timer.start()
+	
+	_step_audio.stream = on_water
+	_step_audio.play()
+	
+func _walking_on_land():
 	if visible and _is_moving and _walk_timer.is_stopped():
 		_walk_timer.wait_time = 0.2
 		_walk_timer.start()
@@ -234,19 +254,21 @@ func _ajust_formation(pos :Vector3, delta :float):
 	var members = get_members()
 	var temp_form_offset = [ Vector3.ZERO ] if members.size() == 1 else _formation_offsets
 	var basis :Basis = global_transform.basis
+	var _formation_density = 0.25 if _on_water else formation_density
 	
 	for i in temp_form_offset.size():
-		var offset :Vector3 = temp_form_offset[i] * formation_density
+		var offset :Vector3 = temp_form_offset[i] * _formation_density
 		_formation_positions[i] = (pos + basis.xform(offset))
 		
 	for idx in members.size():
 		var m = members[idx]
-		if visible:
-			m.translation = m.translation.linear_interpolate(_formation_positions[idx], 5 * delta)
-			
-		else:
+		if not visible or _on_water:
 			m.translation = _formation_positions[idx]
-		
+			continue
+			
+		m.translation = m.translation.linear_interpolate(_formation_positions[idx], 5 * delta)
+	
+	
 func _on_enemy_in_melee_range(delta :float, pos :Vector3, enemy_pos :Vector3):
 	._on_enemy_in_melee_range(delta, pos, enemy_pos)
 	

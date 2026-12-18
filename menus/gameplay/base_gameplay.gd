@@ -856,6 +856,7 @@ var spotted_enemy_units :Dictionary = {}
 
 # {player_id:[ BaseSquad ]}
 var companies :Dictionary = {} 
+var guards :Array = []
 
 func spawn_squads(s :Array):
 	var list_bytes :Array = []
@@ -985,16 +986,19 @@ func _on_squad_spawned(squad :BaseSquad, data :SquadData):
 	
 	# send update on visibility latter
 	var my_team = (data.team == current_player.team)
-	squad.set_spotted(my_team)
+	squad.set_spotted(my_team or not _enable_fow)
 	
 	var visibility_changes :Dictionary = update_team_tile_visibility(squad)
 	update_current_player_fog_of_war(visibility_changes, squad)
 	
+	squad.set_on_water(tile_map.get_tile(squad.current_tile).scene_idx == TileIndex.tile_names[TileIndex.water])
+	
 	if squad is GuardTowerSquad:
+		guards.append(squad)
 		var p :PlayerData = player_ids[squad.player_id]
 		if spawn_point_forts[p.spawn_position][2] != 2:
 			squad.nav_layer = 1 # diffrent path
-			
+		
 		return
 		
 	ui.scoreboard.register_squad(player_ids[squad.player_id], data)
@@ -1202,6 +1206,8 @@ func _on_current_tile_updated(squad :BaseSquad, from_id :Vector2, to_id :Vector2
 	var visibility_changes :Dictionary = update_team_tile_visibility(squad)
 	update_current_player_fog_of_war(visibility_changes, squad)
 	
+	squad.set_on_water(tile_map.get_tile(squad.current_tile).scene_idx == TileIndex.tile_names[TileIndex.water])
+	
 # for local current player only
 # update map fog of war of what current player and his team can see
 func update_current_player_fog_of_war(visibility_changes :Dictionary, squad :BaseSquad):
@@ -1319,6 +1325,9 @@ func _on_squad_dead(squad :BaseSquad, data :SquadData):
 	if squad_datas.has(squad):
 		squad_datas.erase(squad)
 		
+	if guards.has(squad):
+		guards.erase(squad)
+		
 	if companies.has(squad.player_id):
 		if companies[squad.player_id].has(squad):
 			companies[squad.player_id].erase(squad)
@@ -1398,13 +1407,17 @@ func stash_corpses(pivot :Spatial, current_tile :Vector2):
 	var old_global_rot = pivot.global_transform.basis
 
 	var tile :BaseTile = tile_map.get_tile_instance(current_tile)
+	var data :TileMapData = tile_map.get_tile(current_tile)
 	var corpse = pivot.duplicate()
 	tile.add_child(corpse)
 	
 	corpse.global_transform = old_global_transform
 	corpse.global_transform.basis = old_global_rot
 	corpse.translation.y = 0.25
-
+	
+	if data.scene_idx == TileIndex.tile_names[TileIndex.water]:
+		corpse.translation.y = -0.15
+		
 	if corpses.size() > 25:
 		var f = corpses.front()
 		corpses.pop_front()

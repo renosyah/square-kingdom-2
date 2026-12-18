@@ -1,5 +1,7 @@
 extends Node
 
+const navigable_tiles = [0,1,2,3,4]
+
 onready var ui = $ui
 onready var movable_camera = $movable_camera
 onready var editable_tile_map = $editable_tile_map
@@ -80,6 +82,7 @@ func _process(delta):
 func randomize_map_data(untouch :Array = []):
 	var map_data :TileMapFileData = Global.current_tile_map_file_data
 	var blocked = []
+	var waters = []
 	
 	generation_seed = rand_range(-100, 100)
 	
@@ -99,7 +102,7 @@ func randomize_map_data(untouch :Array = []):
 			
 		x.scene_idx = _get_tile_type(x.id)
 		if x.scene_idx == TileIndex.tile_names[TileIndex.water]:
-			blocked.append(x.id)
+			waters.append(x.id)
 			
 		else:
 			x.rotation_idx = Utils.get_random(rng, rotates)
@@ -135,6 +138,7 @@ func randomize_map_data(untouch :Array = []):
 				
 	for i in map_data.navigations[0]:
 		i.enable = not (i.id in blocked)
+		i.weight = 1.0 if not (i.id in waters) else 2.0
 		
 func _get_tile_type(tile :Vector2) -> int:
 	var value = map_noise.get_noise_2d(tile.x, tile.y)
@@ -171,7 +175,7 @@ func display_untouch_tile():
 func _on_batch_spawner_on_spawn(n :NavigationData):
 	var h = preload("res://assets/tile_highlight/tile_highlight.tscn").instance()
 	highlights.add_child(h)
-	h.set_text("%s\n%s" % [n.id, n.navigation_id])
+	h.set_text("%s\n%s (%s)" % [n.id, n.navigation_id, n.weight])
 	h.enable(n.enable)
 	h.translation = n.pos * 1.02
 	nav_tiles[n.id] = h
@@ -200,7 +204,7 @@ func _on_ui_on_tile_card_dropped(posv2 :Vector2, tile_data :TileMapData):
 	var posv3 = Utils.screen_to_world(get_viewport().get_camera(), posv2, false, 4)
 	
 	var tile :TileMapData = editable_tile_map.get_closes_tile(posv3)
-	if tile.id in untouch_tiles and not tile_data.scene_idx in [0,1,2,3]:
+	if tile.id in untouch_tiles and not tile_data.scene_idx in navigable_tiles:
 		return
 	
 	tile_data.id = tile.id
@@ -209,9 +213,11 @@ func _on_ui_on_tile_card_dropped(posv2 :Vector2, tile_data :TileMapData):
 	editable_tile_map.update_spawned_tile(tile_data)
 	
 func _on_editable_tile_map_on_tile_updated(id, data, node):
-	var enable_nav = data.scene_idx in [0,1,2,3]
+	var enable_nav = data.scene_idx in navigable_tiles
+	var is_water = data.scene_idx == TileIndex.tile_names[TileIndex.water]
 	ui.minimap.update_spawned_tile(data)
 	nav.enable_nav_tile(0, id, enable_nav)
+	nav.set_nav_weight(0, id, 1.0 if not is_water else 2.0)
 	nav_tiles[id].enable(enable_nav)
 	
 func _on_ui_on_nav_card_dropped(posv2, enable):

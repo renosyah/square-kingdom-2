@@ -315,23 +315,39 @@ func moving(delta :float):
 	if is_dead or not squad.visible:
 		return
 		
-	var _is_moving = squad.is_moving() and (not is_instance_valid(squad.enemy)) and not on_horse
+	var _not_mounted = not on_horse
+	var _on_water = squad.is_on_water()
+	var _not_on_water = not _on_water
+	var _in_engagement = squad.has_enemy()
+	var _is_moving = squad.is_moving() and (not _in_engagement) and _not_mounted
+	
 	if iddle:
 		if range_mode:
-			var anim = _range_weapon.walk_animation if _is_moving else _range_weapon.ready_animation
+			var anim = _range_weapon.walk_animation if (_is_moving and _not_on_water) else _range_weapon.ready_animation
 			if _current_anim_body != anim:
 				_current_anim_body = anim
 				body_animation_state.travel(_current_anim_body)
 			
 		if melee_mode:
 			var attack_move = squad.attack_move
-			var anim = _melee_weapon.walk_animation if (_is_moving and not attack_move) else _melee_weapon.ready_animation
+			var _moving_inland = (_is_moving and not attack_move)
+			var anim = _melee_weapon.walk_animation if (_moving_inland and _not_on_water) else _melee_weapon.ready_animation
 			if _current_anim_body != anim:
 				_current_anim_body = anim
 				body_animation_state.travel(_current_anim_body)
 		
-	if not on_horse:
-		var anim = "walk" if _is_moving or (enemy_assign and melee_mode) else "iddle"
+	if _not_mounted:
+		var anim = "iddle"
+		var _on_melee_combat = enemy_assign and melee_mode
+		var _on_range_combat = enemy_assign and range_mode
+		
+		if _is_moving and _on_water:
+			anim = "iddle"
+		elif _is_moving or _on_melee_combat:
+			anim = "walk"
+		elif _on_range_combat:
+			anim = "iddle"
+			
 		if _current_anim_walk != anim:
 			_current_anim_walk = anim
 			leg_animation_state.travel(_current_anim_walk)
