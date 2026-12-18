@@ -509,10 +509,10 @@ const squad_abilities = [
 		# affect : spawn
 		"name": "Enlisted",
 		"icon": preload("res://assets/user_interface/ability/enlisted_ability.png"),
-		"detail": "The Caravan carries plenty of spare weapons. Recruit locals to form a new fighting squad. Spawns one peasant squad from the current squad pool with 15% chance of proper squad.",
+		"detail": "The Caravan carries plenty of spare weapons. Recruit locals to form a new fighting squad. Spawns one peasant squad with basic melee weapon.",
 		"type": "siege",
 		"weapon_idx": 0,
-		"cooldown" : 90.0,
+		"cooldown" : 80.0,
 		"required_enemy": false,
 	},
 	{
@@ -523,7 +523,7 @@ const squad_abilities = [
 		"detail": "Nearby allied ranged units receive very special ammunition. +25% ranged damage. First Attacks inflict bleed damage. Enemy Bleed for 10 seconds. After activated, Caravan suspends its normal support for 25 seconds while resupplying.",
 		"type": "siege",
 		"weapon_idx": 0,
-		"cooldown" : 85.0,
+		"cooldown" : 75.0,
 		"required_enemy": false,
 	},
 ]

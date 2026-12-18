@@ -104,6 +104,7 @@ const memes = [
 	preload("res://assets/sounds/memes/wewokdetok.wav"),
 	preload("res://assets/sounds/memes/saya_masih_sangup_1.wav"),
 	preload("res://assets/sounds/memes/saya_masih_sangup_2.wav"),
+	preload("res://assets/sounds/memes/kokopan.wav"),
 	preload("res://assets/sounds/memes/gila_kamu_2.wav"),
 	preload("res://assets/sounds/memes/gila_kamu_4.wav"),
 	preload("res://assets/sounds/memes/gila_kamu_5.wav")
@@ -115,6 +116,7 @@ const memes2 = [
 	preload("res://assets/sounds/memes/ayam_teriak.wav"),
 	preload("res://assets/sounds/memes/bruh.wav"),
 	preload("res://assets/sounds/memes/cat_laught.wav"),
+	preload("res://assets/sounds/memes/anjing.wav")
 ]
 const saya_akan_kembali = preload("res://assets/sounds/memes/saya_akan_kembali.wav")
 
@@ -848,9 +850,6 @@ var squad_datas :Dictionary = {}
 var player_squads :Array = []
 var selected_squads :Array = []
 
-# list of player got screw of their commander ded
-var player_debuf :Array = []
-
 # list of spotted enemy unit for the team
 # team : [ units ]
 var spotted_enemy_units :Dictionary = {}
@@ -900,11 +899,6 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 	squad.spotting_range = data.view_range()
 	squad.attack_range = data.attack_range()
 	
-	# apply debuf, 50% slower attack speed
-	if player_debuf.has(data.player_id):
-		squad.melee_attack_speed += squad.melee_attack_speed
-		squad.range_attack_speed += squad.range_attack_speed
-		
 	var member_hp = data.member_hp()
 	
 	# squad member
@@ -1339,12 +1333,22 @@ func _on_squad_dead(squad :BaseSquad, data :SquadData):
 	var is_hero :bool = data.is_hero
 
 	# apply debuf, 50% slower attack speed
-	if is_commander and not player_debuf.has(squad.player_id):
-		player_debuf.append(squad.player_id)
-		for s in squads:
-			if s.player_id == squad.player_id:
-				s.melee_attack_speed += s.melee_attack_speed
-				s.range_attack_speed += s.range_attack_speed
+	# if this current player peer, just add modifier from it
+	if is_commander:
+		var current_player_network_id :int = NetworkLobbyManager.get_id()
+		for i in squads:
+			var s :BaseSquad = i
+			if s.network_id != current_player_network_id:
+				continue
+				
+			if s.player_id != squad.player_id:
+				continue
+				
+			# self applied pinalty
+			s.set_modifiers([
+				[s.modifier_melee_speed, -0.50, 25, 4],
+				[s.modifier_range_speed, -0.50, 25,0],
+			])
 	
 	# confirm the lost was yours
 	if squad.player_id == current_player.player_id:
@@ -1409,7 +1413,17 @@ func stash_corpses(pivot :Spatial, current_tile :Vector2):
 	corpses.append(corpse)
 	
 func has_squad_space(player_id :String) -> bool:
-	return companies[player_id].size() < Global.max_army_size
+	var _spawned_squad_size = companies[player_id].size()
+	var _max_army_size = Global.max_army_size
+	
+	# for local player
+	if player_id == current_player.player_id: 
+		var _army_size = Global.current_army.size()
+		if _army_size >= _max_army_size:
+			return _spawned_squad_size < _army_size
+		
+	# for anyone
+	return _spawned_squad_size < _max_army_size
 	
 # broadcast command by any peer
 func force_command(_type_command :int, _squads :Array):
@@ -1630,24 +1644,31 @@ func _on_target_affected_by_bees(squad :BaseSquad):
 		[squad.modifier_damage_receive, 0.25, 10, 2],
 	])
 
-func call_random_enlisted(caravan :BaseSquad):
-	if not has_squad_space(caravan.player_id):
+func call_random_enlisted(squad :BaseSquad):
+	
+	# not meet requirement, refund 10 sec
+	if not has_squad_space(squad.player_id):
+		squad.start_ability_cooldown(10)
 		return
 		
-	# enlist peasant or 15% chance randoms
+	# enlist peasant arm with random weapon
+	var weapons = {0:"Farmer",1:"Worker",2:"Spearman",5:"Swordman"}
 	var pawn :SquadData = Global.current_squads[0].duplicate() 
-	if randf() < 0.15:
-		pawn = Global.current_squads.pick_random().duplicate()
-		
+	pawn.member_melee_weapon_idx = weapons.keys().pick_random()
 	pawn.squad_id = -1 # not included
-	pawn.network_id = caravan.get_network_master()
-	pawn.player_id = caravan.player_id
-	pawn.team = caravan.team
-	pawn.squad_name = "Enlisted %s" % pawn.squad_name
-	pawn.node_name = Utils.create_unique_id()
-	pawn.current_tile = caravan.current_tile
-	pawn.move_tile = caravan.current_tile
-	pawn.color_idx = caravan.color_idx
+	pawn.network_id = squad.get_network_master()
+	pawn.player_id = squad.player_id
+	pawn.team = squad.team
+	pawn.squad_name = "Enlisted %s" % weapons[pawn.member_melee_weapon_idx]
+	pawn.node_name = "elisted_%s" % Utils.create_unique_id()
+	pawn.current_tile = squad.current_tile
+	pawn.move_tile = squad.current_tile
+	pawn.color_idx = squad.color_idx
+	pawn.extra = {
+		"melee_speed_bonus_percentage": -0.25,
+		"hp_bonus_percentage": -0.45
+	}
+	
 	spawn_squad(pawn)
 	
 func add_modifier_overtime_bleed_damage(to_squad :BaseSquad):
