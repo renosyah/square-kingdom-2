@@ -22,7 +22,6 @@ onready var biom_button = $CanvasLayer/Control/Control/VBoxContainer/HBoxContain
 onready var list_bot = $CanvasLayer/list_bot
 onready var list_bot_menu = $CanvasLayer/list_bot/list_bot
 
-
 onready var current_player :PlayerData = Global.current_player
 onready var is_server = NetworkLobbyManager.is_server()
 var idx_bg = [1, 2, 3, 4]
@@ -31,10 +30,6 @@ var idx_bg_desert = [5, 6]
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	NetworkLobbyManager.connect("lobby_player_update", self, "_on_lobby_player_update")
-	NetworkLobbyManager.connect("on_host_disconnected", self, "_on_leave")
-	NetworkLobbyManager.connect("on_leave", self, "_on_leave")
-	NetworkLobbyManager.connect("on_kicked_by_host", self, "_on_leave")
-	NetworkLobbyManager.connect("on_host_ready", self ,"_on_host_ready")
 	
 	get_tree().set_quit_on_go_back(false)
 	get_tree().set_auto_accept_quit(false)
@@ -280,15 +275,8 @@ func on_back_pressed():
 		Global.player_map_data_received.clear()
 		NetworkLobbyManager.leave()
 	
-func _on_leave():
-	Global.change_scene("res://menus/main_menu/main_menu.tscn", true)
-	
 func _on_back_pressed():
 	on_back_pressed()
-	
-func _on_host_ready():
-	var idx = idx_bg_desert.pick_random() if Global.biom == 1 else idx_bg.pick_random()
-	Global.change_scene("res://menus/gameplay/client/client.tscn", true, idx)
 	
 func _on_battle_pressed():
 	battle.disabled = true

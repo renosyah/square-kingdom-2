@@ -93,5 +93,6 @@ func _join(info):
 	NetworkLobbyManager.init_lobby()
 	
 func _on_client_player_connected():
+	Global.connect_signals_lobby()
 	Global.change_scene("res://menus/lobby/lobby.tscn", true)
 	

@@ -16,6 +16,7 @@ signal on_host_disconnected
 signal connection_closed
 signal on_kicked_by_host
 signal on_leave
+signal on_end_session
 
 # handy signal to handle
 # action in pre game
@@ -125,6 +126,22 @@ func leave():
 # get current player network id
 func get_id() -> int:
 	return _network_player.player_network_unique_id
+	
+# call if the game were finished
+# bit this is not to kicked out all peer
+# just reuse current connection to play another match
+func end_session():
+	if not is_server():
+		return
+		
+	rpc("_end_session")
+	
+remotesync func _end_session():
+	# set all to not ready
+	for i in _lobby_players:
+		i["player_status"] = NetworkPlayer.PLAYER_STATUS_READY
+		
+	emit_signal("on_end_session")
 	
 ################################################################
 func _ready():

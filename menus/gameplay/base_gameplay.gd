@@ -11,6 +11,7 @@ func _ready():
 	
 	Global.connect("on_setting_updated", self, "_on_setting_updated")
 	
+	NetworkLobbyManager.connect("on_end_session", self, "_on_end_session")
 	NetworkLobbyManager.connect("all_player_ready", self, "_on_all_player_ready")
 	NetworkLobbyManager.connect("on_host_disconnected", self, "_on_leave")
 	NetworkLobbyManager.connect("on_leave", self, "_on_leave")
@@ -657,7 +658,11 @@ func on_end(team :int):
 	
 	if team != 0:
 		yield(get_tree().create_timer(5),"timeout")
-	
+		
+	if is_server:
+		NetworkLobbyManager.end_session()
+		
+func _on_end_session():
 	Global.current_root = null
 	Global.change_scene("res://menus/battle_result/battle_result.tscn", true, 7 if Global.is_win else 8)
 	
@@ -1147,13 +1152,7 @@ func _on_squad_set_modifier(squad :BaseSquad, i :Array):
 			ui_sound.play()
 	
 func _on_squad_modifier_clear(squad :BaseSquad):
-	var is_player = squad.player_id == current_player.player_id
-	var icn = AbilityHandle.buff_debuff_icons[AbilityHandle.icon_horn] if is_player else AbilityHandle.buff_debuff_icons[AbilityHandle.icon_zap]
-	var ind = modifier_indicator.instance()
-	ind.icon = icn
-	ind.is_buff = is_player
-	ind.squad = squad
-	add_child(ind)
+	pass
 	
 func _on_squad_member_resurect(squad :BaseSquad, member):
 	pass
@@ -1420,8 +1419,11 @@ func stash_corpses(pivot :Spatial, current_tile :Vector2):
 		
 	if corpses.size() > 25:
 		var f = corpses.front()
+		if is_instance_valid(f):
+			f.queue_free()
+		
 		corpses.pop_front()
-		f.queue_free()
+		
 		
 	corpses.append(corpse)
 	
@@ -1487,9 +1489,20 @@ remotesync func _force_command(_type_command :int, _squads :Array):
 				if total_dead > 0:
 					squad.resurecting(1) # set false, no need to use RPC
 					
-			7: # fully heal all squad member 
+			7: # fully heal all squad member + remove all effect
 				squad.healing(true, true)
 				
+				var _mods = [
+					squad.modifier_melee_speed,
+					squad.modifier_range_speed,
+					squad.modifier_move_speed,
+					squad.modifier_damage_receive,
+					squad.modifier_melee_damage,
+					squad.modifier_range_damage,
+				]
+				squad.set_modifiers([], _mods)
+				squad.set_modifiers([ [ squad.modifier_move_speed, 0.10, 2, 5]])
+		
 # special spawning & cursing bullcrapt
 # [type_sigil :int, at_tile :Vector2, duration :float]
 func spawn_sigils(datas :Array):
@@ -1659,6 +1672,50 @@ func _on_target_affected_by_bees(squad :BaseSquad):
 		[squad.modifier_move_speed,  -0.25, 10, 0],
 		[squad.modifier_damage_receive, 0.25, 10, 2],
 	])
+
+func remove_tree(tiles :Array):
+	var _trees_scene_idx = TileIndex.tile_names[TileIndex.trees]
+	var datas :Array = []
+	
+	for tile_id in tiles:
+		var tile = tile_map.get_tile(tile_id)
+		if not tile:
+			continue
+		
+		if not tile.scene_idx in _trees_scene_idx:
+			continue
+			
+		datas.append(tile.to_dictionary())
+		
+	if not datas.empty():
+		rpc("_clear_obstacles", 0, datas)
+	
+func remove_rock(tiles :Array):
+	var _stones_scene_idx = TileIndex.tile_names[TileIndex.rocks]
+	var datas :Array = []
+	
+	for tile_id in tiles:
+		var tile = tile_map.get_tile(tile_id)
+		if not tile:
+			continue
+		
+		if not tile.scene_idx in _stones_scene_idx:
+			continue
+			
+		datas.append(tile.to_dictionary())
+		
+	if not datas.empty():
+		rpc("_clear_obstacles", 0, datas)
+	
+remotesync func _clear_obstacles(nav_idx :int, datas :Array):
+	for i in datas:
+		var tile = TileMapData.new()
+		tile.from_dictionary(i)
+		tile.scene_idx = TileIndex.tile_names[TileIndex.mud]
+		
+		tile_position_manager.add_position(tile.id)
+		nav.enable_nav_tile(nav_idx, tile.id, true)
+		tile_map.update_spawned_tile(tile)
 
 func call_random_enlisted(squad :BaseSquad):
 	

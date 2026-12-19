@@ -92,6 +92,7 @@ func _on_play_battle_pressed():
 	play.visible = true
 	
 func _on_host_player_connected():
+	Global.connect_signals_lobby()
 	Global.change_scene("res://menus/lobby/lobby.tscn", true)
 	
 func _on_host_pressed():

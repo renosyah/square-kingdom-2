@@ -46,7 +46,8 @@ func _ready():
 	taunt.text = "%s" % ai_taunts.pick_random()
 
 	for i in squads:
-		var data :SquadData = Global.current_squads[i]
+		var data :SquadData = Global.current_squads[i].duplicate()
+		data.color_idx = player.color_idx
 		var card = preload("res://assets/user_interface/squad_card/squad_card.tscn").instance()
 		card.data = data
 		card.mouse_filter = Control.MOUSE_FILTER_IGNORE

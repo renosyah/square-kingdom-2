@@ -11,9 +11,11 @@ const siege_breaks = [
 var _siege_engine_audio :AudioStreamPlayer3D
 var _wood_particle :CPUParticles
 
-onready var boat = $boat
-onready var raft = $raft
-onready var sields = $boat/Spatial3
+onready var boat = $Spatial/boat
+onready var raft =  $Spatial/raft
+onready var sields = $Spatial/boat/Spatial3
+
+onready var animation_player = $AnimationPlayer
 
 func _ready():
 	_siege_engine_audio = AudioStreamPlayer3D.new()
@@ -24,6 +26,16 @@ func _ready():
 	_wood_particle = preload("res://assets/wood_particle/wood_particle.tscn").instance()
 	_wood_particle.set_as_toplevel(true)
 	add_child(_wood_particle)
+	
+func pop_boat(v :bool):
+	if v:
+		visible = v
+		animation_player.play("boat_pop")
+		
+	else:
+		animation_player.play_backwards("boat_pop")
+		yield(animation_player, "animation_finished")
+		visible = v
 	
 func show_boat_type(type :int):
 	boat.visible = false
@@ -40,6 +52,8 @@ func show_boat_type(type :int):
 			sields.visible = true
 	
 func dead():
+	show_boat_type(-1)
+	
 	_wood_particle.translation = global_position
 	_wood_particle.translation.y += 0.15
 	_wood_particle.emitting = true

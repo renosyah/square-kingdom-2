@@ -502,8 +502,39 @@ func create_bot_player() -> Array:
 	sort_army(_bot_player_armies)
 	return [p, _bot_player_armies]
 
+##########################################  lobby & gameplay client  ############################################
+# client could be anywhere eiter in lobby or still look at last match score
+# put the code here so he can always join next battle
 
+func connect_signals_lobby() -> void:
+	_connect_signal("on_host_ready", "_on_host_ready")
+	_connect_signal("on_host_disconnected", "_on_leave")
+	_connect_signal("on_leave", "_on_leave")
+	_connect_signal("on_kicked_by_host", "_on_leave")
 
+func disconnect_signals_lobby() -> void:
+	_disconnect_signal("on_host_ready", "_on_host_ready")
+	_disconnect_signal("on_host_disconnected", "_on_leave")
+	_disconnect_signal("on_leave", "_on_leave")
+	_disconnect_signal("on_kicked_by_host", "_on_leave")
+
+func _connect_signal(sig, _sig):
+	if not NetworkLobbyManager.is_connected(sig, self, _sig):
+		NetworkLobbyManager.connect(sig, self, _sig)
+		
+func _disconnect_signal(sig, _sig):
+	if NetworkLobbyManager.is_connected(sig, self, _sig):
+		NetworkLobbyManager.disconnect(sig, self, _sig)
+		
+func _on_host_ready():
+	var idx_bg = [1, 2, 3, 4]
+	var idx_bg_desert = [5, 6]
+	var idx = idx_bg_desert.pick_random() if biom == 1 else idx_bg.pick_random()
+	change_scene("res://menus/gameplay/client/client.tscn", true, idx)
+	
+func _on_leave():
+	disconnect_signals_lobby()
+	change_scene("res://menus/main_menu/main_menu.tscn", true)
 
 
 

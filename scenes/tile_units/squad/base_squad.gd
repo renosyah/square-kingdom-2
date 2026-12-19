@@ -42,6 +42,8 @@ const death_sounds = [
 	preload("res://assets/sounds/death/dead_5.wav"),
 ]
 const on_water = preload("res://assets/sounds/walks/on_water.wav")
+const enter_water = preload("res://assets/sounds/sfx/enter_water.wav")
+const exit_water = preload("res://assets/sounds/sfx/exit_water.wav")
 
 const MIN_MELEE_SPEED = 0.21
 const MIN_RANGE_SPEED = 0.22
@@ -1227,11 +1229,17 @@ func is_on_water():
 	return _on_water
 	
 func set_on_water(v :bool):
+	if _on_water == v:
+		return
+		
 	_on_water = v
-	_boat.visible = v
+	_boat.pop_boat(v)
 	
 	_walk_timer.stop()
 	_step_audio.stop()
+	
+	_unit_audio.stream = enter_water if v else exit_water
+	_unit_audio.play()
 	
 # type :int, value :float, expired :float, icon_idx
 # type buff debuff : 

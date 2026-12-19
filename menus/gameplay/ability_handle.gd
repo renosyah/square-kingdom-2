@@ -170,7 +170,7 @@ const squad_abilities = [
 		# affect : area (instant)
 		"name": "Cleave!",
 		"icon": preload("res://assets/user_interface/ability/cleave_ability.png"),
-		"detail": "Swing with overwhelming force, +50% melee damage, -50% melee attack speed & All squads in the target tile suffer -25% damage resistance for 15 seconds",
+		"detail": "Swing with overwhelming force, clear a path by destroying tree, gain +50% melee damage, but -50% melee attack speed & All squads in the target tile suffer -25% damage resistance for 15 seconds",
 		"type": "melee",
 		"weapon_idx": 9,
 		"cooldown" : 35.0,
@@ -202,7 +202,7 @@ const squad_abilities = [
 		# special for commander only 18
 		# affect : melee ally (instant)
 		"name": "Regroup!",
-		"icon": preload("res://assets/user_interface/ability/regroup_ability.png"),
+		"icon": preload("res://assets/user_interface/ability/commander_horn_ability.jpg"),
 		"detail": "(Commander Default Ability)\n\nAutomatically equipped if no other ability is selected. Restore discipline and order, removing all active buffs and debuffs from nearby allies.",
 		"type": "commander",
 		"weapon_idx": 0, # <- ignore
@@ -227,11 +227,11 @@ const squad_abilities = [
 		# affect : area (instant)
 		"name": "Pound!",
 		"icon": preload("res://assets/user_interface/ability/pound.png"),
-		"detail": "Smash the ground with tremendous force, shaking both earth and enemy. All squads in the target area suffer -20% melee attack speed, -20% damage resistance, and -30% movement speed for 15 seconds.",
+		"detail": "Smash the ground with tremendous force, shaking both earth and enemy. clear a path by destroying rock. to All squads in the target area suffer -20% melee attack speed, -20% damage resistance, and -30% movement speed for 15 seconds.",
 		"type": "melee",
 		"weapon_idx": 14, 
 		"cooldown" : 45.0,
-		"required_enemy": true,
+		"required_enemy": false,
 	},
 	{
 		# melee warhammer weapon 21
@@ -727,6 +727,9 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 			var squads :Array = _get_squad_in_range(unit_positions, [squad.tile_front()])
 			for s in squads:
 				s.set_modifiers([[s.modifier_damage_receive, 0.25, dur, icon_defence_down]])
+				
+			var tiles = TileMapUtils.get_adjacent_tiles(TileMapUtils.ARROW_DIRECTIONS, squad.current_tile, 1)
+			gameplay.call_deferred("remove_tree", tiles)
 			
 		16, 17, 18, 21: # get nearby squads
 			var ranges :Array = TileMapUtils.get_adjacent_tiles(TileMapUtils.ARROW_DIRECTIONS, squad.current_tile, 1) + [squad.current_tile]
@@ -763,6 +766,7 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 								s.modifier_range_damage,
 							]
 							s.set_modifiers([], _mods)
+							s.set_modifiers([ [s.modifier_move_speed, 0.10, 2, icon_horn]])
 					21:
 						if same_team:
 							if ability_caster:
@@ -799,6 +803,9 @@ static func use_squad_ability(gameplay, player:PlayerData, squad :BaseSquad, pos
 						[s.modifier_melee_speed, -0.20, (15 + extra_debuff_duration), icon_bonebreak]
 					])
 					
+			var tiles = TileMapUtils.get_adjacent_tiles(TileMapUtils.ARROW_DIRECTIONS, squad.current_tile, 1)
+			gameplay.call_deferred("remove_rock", tiles)
+			
 		22: # reset enemy cooldown
 			var enemy = squad.enemy
 			if is_instance_valid(enemy):
