@@ -159,8 +159,10 @@ func refresh_map_nav_data(map_data :TileMapFileData):
 			waters.append(x.id)
 			
 	for i in map_data.navigations[0]:
-		i.enable = not (i.id in blocked)
-		i.weight = 1.0 if not (i.id in waters) else 2.0
+		var _nav :NavigationData = i
+		_nav.enable = not (i.id in blocked)
+		_nav.weight = 1.0 if not (i.id in waters) else 2.0
+		_nav.pos.y = -0.20 if i.id in waters else 0
 		
 func _get_tile_type(tile :Vector2) -> int:
 	var value = map_noise.get_noise_2d(tile.x, tile.y)

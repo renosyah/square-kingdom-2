@@ -798,15 +798,15 @@ func _on_heal_timer():
 		
 	healing(false) # set false, no need to use RPC
 	
-func healing(use_rpc :bool = true):
+func healing(use_rpc :bool = true, full_heal:bool = false):
 	if _is_master or not use_rpc:
-		_healing()
+		_healing(full_heal)
 		return
 		
 	# call stop, tell master to stop from other peer
-	rpc_id(get_network_master(), "_healing")
+	rpc_id(get_network_master(), "_healing", full_heal)
 	
-remote func _healing():
+remote func _healing(full_heal:bool = false):
 	if is_dead:
 		return
 	
@@ -820,7 +820,12 @@ remote func _healing():
 		if m.hp >= member_max_hp:
 			continue
 			
-		_members[idx].hp = int(min(_members[idx].hp + heal_amount, member_max_hp))
+		if full_heal:
+			_members[idx].hp = member_max_hp
+			
+		else:
+			_members[idx].hp = int(min(_members[idx].hp + heal_amount, member_max_hp))
+			
 		datas.append([ _members[idx].hp, idx])
 		
 	if not datas.empty():

@@ -1,17 +1,78 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://scenes/equipment/boat/boat.obj" type="ArrayMesh" id=1]
 [ext_resource path="res://scenes/tiles/materials/wood_material.tres" type="Material" id=2]
 [ext_resource path="res://scenes/equipment/boat/boat.gd" type="Script" id=3]
 [ext_resource path="res://scenes/tiles/materials/wood_material_darker.tres" type="Material" id=4]
+[ext_resource path="res://scenes/equipment/boat/raft.obj" type="ArrayMesh" id=5]
+[ext_resource path="res://scenes/equipment/material/iron.tres" type="Material" id=6]
+[ext_resource path="res://scenes/equipment/shield/shield_round.obj" type="ArrayMesh" id=7]
+[ext_resource path="res://scenes/equipment/material/leather.tres" type="Material" id=8]
 
 [node name="boat" type="Spatial"]
 script = ExtResource( 3 )
 
-[node name="MeshInstance" type="MeshInstance" parent="."]
+[node name="boat" type="MeshInstance" parent="."]
 transform = Transform( -1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0 )
 cast_shadow = 0
 mesh = ExtResource( 1 )
+software_skinning_transform_normals = false
+material/0 = ExtResource( 4 )
+material/1 = ExtResource( 2 )
+
+[node name="Spatial3" type="Spatial" parent="boat"]
+
+[node name="Spatial" type="Spatial" parent="boat/Spatial3"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.486495, 0, -4.25308e-08 )
+
+[node name="MeshInstance" type="MeshInstance" parent="boat/Spatial3/Spatial"]
+transform = Transform( -6.65754e-08, 0.262045, -1.47693, -1.14544e-08, 1.47693, 0.262045, 1.5, 2.29087e-08, -6.35505e-08, 0, 0.110638, -0.157626 )
+cast_shadow = 0
+mesh = ExtResource( 7 )
+skeleton = NodePath("../../..")
+software_skinning_transform_normals = false
+material/0 = ExtResource( 8 )
+material/1 = ExtResource( 6 )
+material/2 = ExtResource( 6 )
+
+[node name="MeshInstance2" type="MeshInstance" parent="boat/Spatial3/Spatial"]
+transform = Transform( -6.65754e-08, 0.262045, -1.47693, -1.14544e-08, 1.47693, 0.262045, 1.5, 2.29087e-08, -6.35505e-08, 0, 0.110638, 0.232671 )
+cast_shadow = 0
+mesh = ExtResource( 7 )
+skeleton = NodePath("../../..")
+software_skinning_transform_normals = false
+material/0 = ExtResource( 8 )
+material/1 = ExtResource( 6 )
+material/2 = ExtResource( 6 )
+
+[node name="Spatial2" type="Spatial" parent="boat/Spatial3"]
+transform = Transform( -1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.482049, 0, 0.0814904 )
+
+[node name="MeshInstance" type="MeshInstance" parent="boat/Spatial3/Spatial2"]
+transform = Transform( -6.65754e-08, 0.262045, -1.47693, -1.14544e-08, 1.47693, 0.262045, 1.5, 2.29087e-08, -6.35505e-08, 0, 0.110638, -0.157626 )
+cast_shadow = 0
+mesh = ExtResource( 7 )
+skeleton = NodePath("../../..")
+software_skinning_transform_normals = false
+material/0 = ExtResource( 8 )
+material/1 = ExtResource( 6 )
+material/2 = ExtResource( 6 )
+
+[node name="MeshInstance2" type="MeshInstance" parent="boat/Spatial3/Spatial2"]
+transform = Transform( -6.65754e-08, 0.262045, -1.47693, -1.14544e-08, 1.47693, 0.262045, 1.5, 2.29087e-08, -6.35505e-08, 0, 0.110638, 0.232671 )
+cast_shadow = 0
+mesh = ExtResource( 7 )
+skeleton = NodePath("../../..")
+software_skinning_transform_normals = false
+material/0 = ExtResource( 8 )
+material/1 = ExtResource( 6 )
+material/2 = ExtResource( 6 )
+
+[node name="raft" type="MeshInstance" parent="."]
+transform = Transform( -1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0 )
+visible = false
+cast_shadow = 0
+mesh = ExtResource( 5 )
 software_skinning_transform_normals = false
 material/0 = ExtResource( 4 )
 material/1 = ExtResource( 2 )

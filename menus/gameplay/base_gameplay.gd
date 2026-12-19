@@ -1206,7 +1206,7 @@ func _on_current_tile_updated(squad :BaseSquad, from_id :Vector2, to_id :Vector2
 	var visibility_changes :Dictionary = update_team_tile_visibility(squad)
 	update_current_player_fog_of_war(visibility_changes, squad)
 	
-	squad.set_on_water(tile_map.get_tile(squad.current_tile).scene_idx == TileIndex.tile_names[TileIndex.water])
+	squad.set_on_water(tile_map.get_tile(to_id).scene_idx == TileIndex.tile_names[TileIndex.water])
 	
 # for local current player only
 # update map fog of war of what current player and his team can see
@@ -1486,7 +1486,10 @@ remotesync func _force_command(_type_command :int, _squads :Array):
 				var total_dead :int = squad.total_member - squad.member_alive
 				if total_dead > 0:
 					squad.resurecting(1) # set false, no need to use RPC
-			
+					
+			7: # fully heal all squad member 
+				squad.healing(true, true)
+				
 # special spawning & cursing bullcrapt
 # [type_sigil :int, at_tile :Vector2, duration :float]
 func spawn_sigils(datas :Array):

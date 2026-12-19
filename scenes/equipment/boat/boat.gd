@@ -11,6 +11,10 @@ const siege_breaks = [
 var _siege_engine_audio :AudioStreamPlayer3D
 var _wood_particle :CPUParticles
 
+onready var boat = $boat
+onready var raft = $raft
+onready var sields = $boat/Spatial3
+
 func _ready():
 	_siege_engine_audio = AudioStreamPlayer3D.new()
 	_siege_engine_audio.bus = Global.bus_sfx
@@ -20,6 +24,20 @@ func _ready():
 	_wood_particle = preload("res://assets/wood_particle/wood_particle.tscn").instance()
 	_wood_particle.set_as_toplevel(true)
 	add_child(_wood_particle)
+	
+func show_boat_type(type :int):
+	boat.visible = false
+	raft.visible = false
+	sields.visible = false
+	
+	match type:
+		0:
+			boat.visible = true
+		1:
+			raft.visible = true
+		2:
+			boat.visible = true
+			sields.visible = true
 	
 func dead():
 	_wood_particle.translation = global_position

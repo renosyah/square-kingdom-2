@@ -180,15 +180,25 @@ func special_ability_activated():
 		_caravan_ability_range(support_targets)
 		
 func _caravan_ability_supply(support_targets):
+	
+	# heal all to the full
+	Global.current_root.call_deferred("force_command", 7, support_targets)
+	
+	# remove all modifier
 	for i in support_targets:
 		var squad = get_node_or_null(i)
 		if not is_instance_valid(squad):
 			continue
 			
-		squad.set_modifiers([
-			[ modifier_damage_receive, -0.50, 25, 9], # damage receive
-			[ modifier_move_speed, -0.25, 25, 0], # movement speed
-		])
+		var _mods = [
+			squad.modifier_melee_speed,
+			squad.modifier_range_speed,
+			squad.modifier_move_speed,
+			squad.modifier_damage_receive,
+			squad.modifier_melee_damage,
+			squad.modifier_range_damage,
+		]
+		squad.set_modifiers([], _mods)
 		
 func _caravan_ability_melee():
 	if not Global.current_root:

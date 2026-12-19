@@ -496,9 +496,9 @@ const squad_abilities = [
 	{
 		# caravan ability 44
 		# affect : area allied
-		"name": "To Arms!",
-		"icon": preload("res://assets/user_interface/ability/to_arms_ability.png"),
-		"detail": "The Caravan and nearby allied squads brace for combat, increasing their defence by +50% for 25 second while this active, caravan will not provide any supply.",
+		"name": "Medicine",
+		"icon": preload("res://assets/user_interface/ability/medicine_ability.png"),
+		"detail": "The Caravan bring medicine to improve both physical and spiritual health. Removes all active modifiers and fully heal nearby allied squads.",
 		"type": "siege",
 		"weapon_idx": 0,
 		"cooldown" : 60.0,

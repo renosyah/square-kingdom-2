@@ -1,0 +1,21 @@
+[remap]
+
+importer="wavefront_obj"
+type="Mesh"
+path="res://.import/raft.obj-14778c57e9ce81f3a9ec8e70f1f6bb4a.mesh"
+
+[deps]
+
+files=[ "res://.import/raft.obj-14778c57e9ce81f3a9ec8e70f1f6bb4a.mesh" ]
+
+source_file="res://scenes/equipment/boat/raft.obj"
+dest_files=[ "res://.import/raft.obj-14778c57e9ce81f3a9ec8e70f1f6bb4a.mesh", "res://.import/raft.obj-14778c57e9ce81f3a9ec8e70f1f6bb4a.mesh" ]
+
+[params]
+
+scale_mesh=Vector3( 1, 1, 1 )
+offset_mesh=Vector3( 0, 0, 0 )
+optimize_mesh_flags=4286
+generate_tangents=true
+vertex_cache_optimization=true
+octahedral_compression=true

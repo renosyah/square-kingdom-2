@@ -170,7 +170,12 @@ func _perform_range_attack():
 		_siege_engine.target_position = enemy.global_position
 		_siege_engine.is_target_visible = enemy.visible
 		_siege_engine.attack()
-
+		
+func set_on_water(v :bool):
+	.set_on_water(v)
+	
+	_boat.show_boat_type(1)
+	
 func update_spotting():
 	.update_spotting()
 	

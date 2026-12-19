@@ -151,6 +151,11 @@ func _walking_on_land():
 		_step_audio.stream = walk_sounds.pick_random()
 		_step_audio.play()
 		
+func set_on_water(v :bool):
+	.set_on_water(v)
+	
+	_boat.show_boat_type(1)
+	
 remote func _stop():
 	._stop()
 	
