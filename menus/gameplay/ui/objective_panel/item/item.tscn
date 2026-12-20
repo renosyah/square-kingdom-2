@@ -1,0 +1,135 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://assets/user_interface/transision_screen/bg.png" type="Texture" id=1]
+[ext_resource path="res://assets/user_interface/fonts/montserrat_eb_22.tres" type="DynamicFont" id=2]
+[ext_resource path="res://assets/user_interface/icons/shield_2.png" type="Texture" id=3]
+[ext_resource path="res://assets/user_interface/potrait/1.png" type="Texture" id=4]
+[ext_resource path="res://assets/user_interface/fonts/montserrat_eb_16.tres" type="DynamicFont" id=5]
+[ext_resource path="res://menus/gameplay/ui/objective_panel/item/item.gd" type="Script" id=6]
+
+[node name="item" type="HBoxContainer"]
+margin_right = 798.0
+margin_bottom = 60.0
+mouse_filter = 2
+size_flags_horizontal = 3
+script = ExtResource( 6 )
+
+[node name="team" type="MarginContainer" parent="."]
+margin_right = 60.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 60, 60 )
+mouse_filter = 2
+size_flags_vertical = 4
+
+[node name="bg" type="TextureRect" parent="team"]
+self_modulate = Color( 1, 0, 0, 1 )
+margin_right = 60.0
+margin_bottom = 60.0
+mouse_filter = 2
+size_flags_vertical = 5
+texture = ExtResource( 3 )
+expand = true
+stretch_mode = 6
+
+[node name="team" type="Label" parent="team"]
+margin_top = 16.0
+margin_right = 60.0
+margin_bottom = 44.0
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_fonts/font = ExtResource( 2 )
+text = "1"
+align = 1
+valign = 1
+
+[node name="ColorRect" type="ColorRect" parent="."]
+margin_left = 64.0
+margin_right = 124.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 60, 60 )
+mouse_filter = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+color = Color( 0.309804, 0.309804, 0.309804, 1 )
+
+[node name="potrait" type="TextureRect" parent="ColorRect"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+rect_min_size = Vector2( 40, 40 )
+mouse_filter = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource( 4 )
+expand = true
+stretch_mode = 7
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+margin_left = 128.0
+margin_right = 136.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 8, 0 )
+mouse_filter = 2
+
+[node name="player_name" type="Label" parent="."]
+visible = false
+margin_left = 140.0
+margin_top = 19.0
+margin_right = 194.0
+margin_bottom = 40.0
+custom_fonts/font = ExtResource( 5 )
+text = "Player"
+valign = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+margin_left = 140.0
+margin_top = 14.0
+margin_right = 638.0
+margin_bottom = 46.0
+rect_min_size = Vector2( 0, 32 )
+size_flags_horizontal = 7
+size_flags_vertical = 4
+custom_constants/margin_right = 12
+custom_constants/margin_left = 12
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer"]
+margin_left = 12.0
+margin_right = 486.0
+margin_bottom = 32.0
+color = Color( 0.21, 0.21, 0.21, 0.85 )
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer"]
+margin_left = 12.0
+margin_right = 486.0
+margin_bottom = 32.0
+custom_constants/margin_right = 8
+custom_constants/margin_top = 8
+custom_constants/margin_left = 8
+custom_constants/margin_bottom = 8
+
+[node name="ProgressBar" type="TextureProgress" parent="MarginContainer/MarginContainer"]
+margin_left = 8.0
+margin_top = 8.0
+margin_right = 466.0
+margin_bottom = 24.0
+value = 25.0
+texture_under = ExtResource( 1 )
+texture_progress = ExtResource( 1 )
+tint_under = Color( 0.65098, 0.65098, 0.65098, 1 )
+tint_progress = Color( 0.0196078, 0.572549, 0, 1 )
+nine_patch_stretch = true
+
+[node name="text_progress" type="Label" parent="."]
+margin_left = 642.0
+margin_top = 16.0
+margin_right = 782.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 140, 0 )
+custom_fonts/font = ExtResource( 2 )
+text = "13232/24242"
+align = 1
+valign = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="."]
+margin_left = 786.0
+margin_right = 798.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 12, 0 )

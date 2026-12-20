@@ -396,6 +396,38 @@ var spawn_point_forts :Dictionary = {
 	4:[true, 2, 0, 0, 0], # center of map
 }
 
+# battle objective for each player
+# inflict as much loses to anemy
+# accumulate point of enemy unit value
+# player_id : [progress, total]
+var objectives :Dictionary = {} # all side, but only server can evaluate
+var value_target_mult :float = 1.5 # 50% more to be needed
+
+# for local
+func objective_get_total(armies :Array) -> int:
+	return int(get_army_value(armies) * 1.5)
+	
+func submit_total():
+	if not NetworkLobbyManager.is_server():
+		rpc("_submit_total", [current_player.player_id, objective_get_total(current_army)])
+		return
+		
+	# for server and his bots
+	var datas :Array = [
+		[current_player.player_id, objective_get_total(current_army)]
+	]
+	for id in bot_player_armies.keys():
+		datas.append([id, objective_get_total(bot_player_armies[id])])
+	
+	
+	rpc("_submit_total", datas)
+	
+remotesync func _submit_total(datas :Array):
+	for i in datas:
+		var player_id:String = i[0]
+		var total :int = i[1]
+		objectives[player_id] = [0, total]
+
 func get_total_cards_extra_bonuses(cards :Array) -> ArmyCardData:
 	var c = ArmyCardData.new()
 	for i in cards:
@@ -547,6 +579,9 @@ func _on_host_ready():
 	var idx_bg = [1, 2, 3, 4]
 	var idx_bg_desert = [5, 6]
 	var idx = idx_bg_desert.pick_random() if biom == 1 else idx_bg.pick_random()
+	
+	# all peers submit their own army value total
+	submit_total()
 	change_scene("res://menus/gameplay/client/client.tscn", true, idx)
 	
 func _on_leave():

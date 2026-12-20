@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=2]
+[gd_scene load_steps=33 format=2]
 
 [ext_resource path="res://menus/gameplay/ui/ui.gd" type="Script" id=1]
 [ext_resource path="res://assets/camera/movable_camera_ui.tscn" type="PackedScene" id=2]
@@ -31,6 +31,7 @@
 [ext_resource path="res://assets/user_interface/squad_spawner/squad_spawner_ui.tscn" type="PackedScene" id=29]
 [ext_resource path="res://addons/SafeArea/SafeArea.gd" type="Script" id=30]
 [ext_resource path="res://menus/gameplay/ui/ability_button/ability_button.tscn" type="PackedScene" id=31]
+[ext_resource path="res://menus/gameplay/ui/objective_panel/objective_panel.tscn" type="PackedScene" id=32]
 
 [node name="ui" type="Control"]
 anchor_right = 1.0
@@ -257,6 +258,21 @@ rect_min_size = Vector2( 80, 60 )
 icon = ExtResource( 17 )
 icon_align = 1
 expand_icon = true
+
+[node name="Control" type="Control" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/point"]
+visible = false
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+rect_min_size = Vector2( 10, 10 )
+mouse_filter = 2
+
+[node name="objective_panel" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/point/Control" instance=ExtResource( 32 )]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -516.0
+margin_right = 0.0
+margin_bottom = 86.0
 
 [node name="score" type="Button" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer"]
 margin_left = 104.0
@@ -631,6 +647,7 @@ show_battle_time = true
 
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer/cam_rot_reset" to="." method="_on_cam_rot_reset_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/cinematic" to="." method="_on_cinematic_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/point" to="." method="_on_point_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/score" to="." method="_on_score_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/HBoxContainer2/squad_command/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/movement_mode" to="." method="_on_movement_mode_pressed"]

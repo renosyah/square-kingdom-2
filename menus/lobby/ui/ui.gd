@@ -281,6 +281,7 @@ func _on_back_pressed():
 func _on_battle_pressed():
 	battle.disabled = true
 	var idx = idx_bg_desert.pick_random() if Global.biom == 1 else idx_bg.pick_random()
+	Global.submit_total()
 	Global.change_scene("res://menus/gameplay/host/host.tscn", true, idx)
 	Global.use_progress(true)
 	

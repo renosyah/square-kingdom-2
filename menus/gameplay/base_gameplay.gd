@@ -19,7 +19,7 @@ func _ready():
 	get_tree().set_quit_on_go_back(false)
 	get_tree().set_auto_accept_quit(false)
 	
-	setup_bandit_mob()
+	setup_players()
 	setup_ambient_audio()
 	setup_unit_position_manager()
 	prepare_tile_map_data()
@@ -68,6 +68,9 @@ func _on_all_player_ready():
 func _on_global_tick():
 	if not is_end:
 		Global.battle_time += 1
+		
+	if is_server:
+		check_player_objective()
 	
 ########################################## proccess  ############################################
 
@@ -375,7 +378,7 @@ func _on_tile_map_ready():
 		var spawn_point_fort :Array = spawn_point_forts[p.spawn_position]
 		var offset_edge = spawn_point_fort[1]
 		var points = TileIndex.get_spawn_points(map_size, offset_edge + 1) # 4 spawn point edges, 1 center last
-		player_ids[p.player_id] = p
+		
 		player_spawn_points[p.player_id] = points[p.spawn_position]
 		
 		setup_players_spawn_point(p, spawn_point_fort)
@@ -433,7 +436,8 @@ var blocked_tiles :Dictionary = {0:[]} # {team:[Vector2]}
 var tower_buildings :Dictionary = {}
 var camp_buildings: Array
 
-func setup_bandit_mob():
+func setup_players():
+	
 	# this is for bot bandit
 	bot_bandit = PlayerData.new()
 	bot_bandit.player_network_id = 1
@@ -442,6 +446,13 @@ func setup_bandit_mob():
 	bot_bandit.color_idx = 10
 	bot_bandit.spawn_position = 4 # default set last one
 	
+	var all_players = players + bot_players + [bot_bandit]
+	
+	for index in all_players.size():
+		var p :PlayerData = all_players[index]
+		player_ids[p.player_id] = p
+		
+
 func setup_players_spawn_point(p :PlayerData, spawn_point_fort :Array):
 	if not spawn_point_fort[0]:
 		return
@@ -625,6 +636,21 @@ func _destroy_tower(tile :Vector2):
 ########################################## gameplay win condition  ############################################
 var is_end :bool = false
 
+func check_player_objective():
+	if is_end:
+		return
+		
+	var objs = Global.objectives
+	for id in objs.keys():
+		var _player :PlayerData = player_ids[id]
+		var _progress :int = objs[id][0]
+		var _total :int = objs[id][1]
+		
+		if _progress >= _total:
+			is_end = true
+			rpc("_on_end", _player.team)
+			return
+
 func _check_wining_team():
 	if not is_server or is_end:
 		return
@@ -663,6 +689,8 @@ func on_end(team :int):
 		NetworkLobbyManager.end_session()
 		
 func _on_end_session():
+	Global.objectives.clear()
+	
 	Global.current_root = null
 	Global.change_scene("res://menus/battle_result/battle_result.tscn", true, 7 if Global.is_win else 8)
 	
@@ -744,6 +772,10 @@ func setup_ui():
 	ui.squad_spawner.connect("on_squads_ready", self, "_on_squad_spawner_squads_ready")
 	ui.route_button.connect("pressed", self, "_on_ui_route_button_pressed")
 	ui.ability_button.connect("pressed", self, "_on_use_ability")
+	
+	ui.objective_panel.player_ids = player_ids
+	ui.objective_panel.objectives = Global.objectives
+	ui.objective_panel.update_ui()
 	
 	var selection_buttons = [
 		ui.selection_button_all,
@@ -1089,6 +1121,7 @@ func _on_squad_member_dead(squad :BaseSquad, member :SquadMember, data :SquadDat
 		
 	if player_ids.has(squad.player_id) and (not is_guard_tower):
 		ui.scoreboard.add_dead(player_ids[squad.player_id], data, 1, squad.value)
+		ui.objective_panel.update_progress(squad.player_id, -squad.value)
 	
 	var from :BaseSquad = get_node_or_null(member.attacked_by)
 	if not is_instance_valid(from):
@@ -1106,9 +1139,11 @@ func _on_squad_member_dead(squad :BaseSquad, member :SquadMember, data :SquadDat
 	var from_squad :SquadData = squad_datas[from]
 	if from.team == squad.team:
 		ui.scoreboard.add_friendly_fire(from_player, from_squad, 1, squad.value)
+		ui.objective_panel.update_progress(from_player.player_id, -squad.value)
 		
 	else:
 		ui.scoreboard.add_kill(from_player, from_squad, 1, squad.value)
+		ui.objective_panel.update_progress(from_player.player_id, squad.value)
 		
 	# all squad get debuf if member is banerman die
 	# handled and debuff invoked to all squad by server
