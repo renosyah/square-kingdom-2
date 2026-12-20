@@ -23,9 +23,7 @@ func _ready():
 	player_name.text = player.player_name
 	potrait.texture = EntityIndex.squad_potraits[player.potrait_idx]
 	
-	update_ui()
-	
-func update_ui():
+func update_ui(by_value :bool = false):
 	for i in sub_item_holder.get_children():
 		sub_item_holder.remove_child(i)
 		i.queue_free()
@@ -33,14 +31,16 @@ func update_ui():
 	for s in data.squads.keys():
 		var item = sub_item_scene.instance()
 		item.data = data.squads[s]
+		item.by_value = by_value
 		sub_item_holder.add_child(item)
 		
 	sort_score()
 	
-	total_kill.text = "%s" % data.score_data.kill
-	total_dead.text = "%s" % data.score_data.dead
-	total_ff.text = "%s" % data.score_data.friendly_fire
-	total_all.text = "%s" % data.score_data.get_total()
+	# for player score item, do not required update value
+	total_kill.text = "%s" % (data.score_data.kill)
+	total_dead.text = "%s" % (data.score_data.dead)
+	total_ff.text = "%s" % (data.score_data.friendly_fire)
+	total_all.text = "%s" % (data.score_data.get_total())
 	
 func sort_score():
 	var children = sub_item_holder.get_children()
@@ -49,5 +49,7 @@ func sort_score():
 		sub_item_holder.move_child(children[i], i)
 		
 func _compare_by_total(a, b) -> bool:
+	if a.by_value and b.by_value:
+		return a.data.get_total_value() > b.data.get_total_value()
 	return a.data.get_total() > b.data.get_total()
 		

@@ -43,7 +43,7 @@ func _ready():
 	player_name.text = player.player_name
 	player_icon.texture = EntityIndex.squad_potraits[player.potrait_idx]
 	color.color = EntityIndex.player_colors[player.color_idx]
-	taunt.text = "%s" % ai_taunts.pick_random()
+	taunt.text = "%s\n%s" % [ai_taunts.pick_random(), ("Total Value : %s" % Global.get_army_value(squads))]
 
 	for i in squads:
 		var data :SquadData = Global.current_squads[i].duplicate()

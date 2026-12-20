@@ -10,7 +10,7 @@ export var armies :Array
 export var save_on_back :bool
 export var show_squad_panel :bool = true
 
-onready var army_label = $Control/VBoxContainer/HBoxContainer/VBoxContainer/army_container/VBoxContainer/HBoxContainer2/Label2
+onready var title_army = $Control/VBoxContainer/HBoxContainer/VBoxContainer/army_container/VBoxContainer/HBoxContainer2/title_army
 
 onready var squad_holder =  $Control/VBoxContainer/HBoxContainer/squad_container/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/MarginContainer/squad_holder
 onready var army_squad_holder = $Control/VBoxContainer/HBoxContainer/VBoxContainer/army_container/VBoxContainer/HBoxContainer/army_squad_holder_holder
@@ -122,7 +122,8 @@ func display_current_army():
 		
 		idx += 1
 	
-	army_label.text = "  Army (%s/%s)" % [temp_current_army.size(), Global.max_army_size]
+	var value = Global.get_army_value(temp_current_army)
+	title_army.text = "  Army Value %s (%s/%s)" % [value, temp_current_army.size(), Global.max_army_size]
 	
 func _is_point_inside_area(container :MarginContainer, point: Vector2) -> bool:
 	var x: bool = point.x >= container.rect_global_position.x and point.x <= container.rect_global_position.x + (container.rect_size.x * container.get_global_transform_with_canvas().get_scale().x)
@@ -296,3 +297,7 @@ func _on_popup_display_army_card_close():
 
 func _on_popup_display_army_card_cards_updated():
 	pass # Replace with function body.
+
+func _on_clear_army_pressed():
+	temp_current_army.clear()
+	display_current_army()

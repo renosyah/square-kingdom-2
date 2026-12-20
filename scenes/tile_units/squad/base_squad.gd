@@ -98,6 +98,7 @@ export var spotted_targets :Array # refrence to others!
 export var member_melee_weapon_idx :int
 export var member_range_weapon_idx :int
 export var color_idx :int
+export var value :int
 
 export var attack_range :int = 1
 var unit_position :Dictionary = {} # {Vector2 : [BaseTileUnit]}

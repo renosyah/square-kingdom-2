@@ -349,7 +349,7 @@ mouse_filter = 2
 margin_right = 696.0
 margin_bottom = 46.0
 
-[node name="Label2" type="Label" parent="Control/VBoxContainer/HBoxContainer/VBoxContainer/army_container/VBoxContainer/HBoxContainer2"]
+[node name="title_army" type="Label" parent="Control/VBoxContainer/HBoxContainer/VBoxContainer/army_container/VBoxContainer/HBoxContainer2"]
 margin_right = 173.0
 margin_bottom = 46.0
 rect_min_size = Vector2( 0, 46 )
@@ -359,20 +359,43 @@ valign = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/HBoxContainer/VBoxContainer/army_container/VBoxContainer/HBoxContainer2"]
 margin_left = 177.0
-margin_right = 652.0
+margin_right = 584.0
 margin_bottom = 46.0
 size_flags_horizontal = 3
 
 [node name="rng_army" type="Button" parent="Control/VBoxContainer/HBoxContainer/VBoxContainer/army_container/VBoxContainer/HBoxContainer2"]
-margin_left = 656.0
+margin_left = 588.0
 margin_top = 3.0
-margin_right = 696.0
+margin_right = 628.0
 margin_bottom = 43.0
 rect_min_size = Vector2( 40, 40 )
 size_flags_horizontal = 4
 size_flags_vertical = 4
 icon = ExtResource( 8 )
 expand_icon = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="Control/VBoxContainer/HBoxContainer/VBoxContainer/army_container/VBoxContainer/HBoxContainer2"]
+margin_left = 632.0
+margin_right = 640.0
+margin_bottom = 46.0
+rect_min_size = Vector2( 8, 0 )
+
+[node name="clear_army" type="Button" parent="Control/VBoxContainer/HBoxContainer/VBoxContainer/army_container/VBoxContainer/HBoxContainer2"]
+margin_left = 644.0
+margin_top = 3.0
+margin_right = 684.0
+margin_bottom = 43.0
+rect_min_size = Vector2( 40, 40 )
+size_flags_horizontal = 4
+size_flags_vertical = 4
+icon = ExtResource( 10 )
+expand_icon = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="Control/VBoxContainer/HBoxContainer/VBoxContainer/army_container/VBoxContainer/HBoxContainer2"]
+margin_left = 688.0
+margin_right = 696.0
+margin_bottom = 46.0
+rect_min_size = Vector2( 8, 0 )
 
 [node name="MarginContainer3" type="MarginContainer" parent="Control/VBoxContainer/HBoxContainer/VBoxContainer/army_container/VBoxContainer"]
 margin_top = 50.0
@@ -542,5 +565,6 @@ visible = false
 [connection signal="pressed" from="Control/VBoxContainer/MarginContainer/HBoxContainer/cards" to="." method="_on_cards_pressed"]
 [connection signal="pressed" from="Control/VBoxContainer/MarginContainer/HBoxContainer/save" to="." method="_on_save_pressed"]
 [connection signal="pressed" from="Control/VBoxContainer/HBoxContainer/VBoxContainer/army_container/VBoxContainer/HBoxContainer2/rng_army" to="." method="_on_rng_army_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/HBoxContainer/VBoxContainer/army_container/VBoxContainer/HBoxContainer2/clear_army" to="." method="_on_clear_army_pressed"]
 [connection signal="cards_updated" from="popup_display_army_card" to="." method="_on_popup_display_army_card_cards_updated"]
 [connection signal="close" from="popup_display_army_card" to="." method="_on_popup_display_army_card_close"]

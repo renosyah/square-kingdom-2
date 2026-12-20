@@ -44,24 +44,24 @@ const melee_weapons = [
 ]
 # weapon attack speed
 const melee_weapon_stats = {
-	0:{'attack_speed':0.45,'charge_bonus':0,'spawn_time':3},
-	1:{'attack_speed':1.92,'charge_bonus':2,'spawn_time':2},
-	2:{'attack_speed':0.81,'charge_bonus':9,'spawn_time':4},
-	3:{'attack_speed':0.92,'charge_bonus':7,'spawn_time':4},
-	4:{'attack_speed':0.75,'charge_bonus':12,'spawn_time':6},
-	5:{'attack_speed':0.57,'charge_bonus':0,'spawn_time':5},
-	6:{'attack_speed':0.68,'charge_bonus':0,'spawn_time':5},
-	7:{'attack_speed':0.47,'charge_bonus':0,'spawn_time':7},
-	8:{'attack_speed':0.59,'charge_bonus':0,'spawn_time':7},
-	9:{'attack_speed':1.68,'charge_bonus':8,'spawn_time':8},
-	10:{'attack_speed':1.58,'charge_bonus':7,'spawn_time':9},
-	11:{'attack_speed':0.78,'charge_bonus':0,'spawn_time':6},
-	12:{'attack_speed':0.65,'charge_bonus':0,'spawn_time':6},
-	13:{'attack_speed':0.64,'charge_bonus':0,'spawn_time':5},
-	14:{'attack_speed':1.38,'charge_bonus':0,'spawn_time':8},
-	15:{'attack_speed':0.88,'charge_bonus':6,'spawn_time':4},
-	16:{'attack_speed':0.666,'charge_bonus':6,'spawn_time':6},
-	17:{'attack_speed':0.68,'charge_bonus':8,'spawn_time':1},
+	0:{'attack_speed':0.45,'charge_bonus':0,'spawn_time':3,'value':10},
+	1:{'attack_speed':1.92,'charge_bonus':2,'spawn_time':2,'value':8},
+	2:{'attack_speed':0.81,'charge_bonus':9,'spawn_time':4,'value':12},
+	3:{'attack_speed':0.92,'charge_bonus':7,'spawn_time':4,'value':12},
+	4:{'attack_speed':0.75,'charge_bonus':12,'spawn_time':6,'value':22},
+	5:{'attack_speed':0.57,'charge_bonus':0,'spawn_time':5,'value':16},
+	6:{'attack_speed':0.68,'charge_bonus':0,'spawn_time':5,'value':16},
+	7:{'attack_speed':0.47,'charge_bonus':0,'spawn_time':7,'value':14},
+	8:{'attack_speed':0.59,'charge_bonus':0,'spawn_time':7,'value':14},
+	9:{'attack_speed':1.68,'charge_bonus':8,'spawn_time':8,'value':26},
+	10:{'attack_speed':1.58,'charge_bonus':7,'spawn_time':9,'value':25},
+	11:{'attack_speed':0.78,'charge_bonus':0,'spawn_time':6,'value':16},
+	12:{'attack_speed':0.65,'charge_bonus':0,'spawn_time':6,'value':16},
+	13:{'attack_speed':0.64,'charge_bonus':0,'spawn_time':5,'value':18},
+	14:{'attack_speed':1.38,'charge_bonus':0,'spawn_time':8,'value':26},
+	15:{'attack_speed':0.88,'charge_bonus':6,'spawn_time':4,'value':30},
+	16:{'attack_speed':0.666,'charge_bonus':6,'spawn_time':6,'value':30},
+	17:{'attack_speed':0.68,'charge_bonus':8,'spawn_time':1,'value':99},
 }
 
 const range_weapons = [
@@ -77,16 +77,16 @@ const range_weapons = [
 	preload("res://scenes/equipment/weapons/crossbow/repeater_crossbow.tscn"), #9
 ]
 const range_weapon_stats = {
-	0:{'range':1,'attack_speed':0.1,'spawn_time':1}, # 1 default
-	1:{'range':3,'attack_speed':1.8,'spawn_time':2},
-	2:{'range':2,'attack_speed':1.55,'spawn_time':3},
-	3:{'range':4,'attack_speed':1.8,'spawn_time':4},
-	4:{'range':6,'attack_speed':3.46,'spawn_time':6},
-	5:{'range':4,'attack_speed':4.85,'spawn_time':5},
-	6:{'range':6,'attack_speed':1.45,'spawn_time':2},
-	7:{'range':3,'attack_speed':7.85,'spawn_time':9},
-	8:{'range':3,'attack_speed':9.85,'spawn_time':8},
-	9:{'range':4,'attack_speed':1.25,'spawn_time':5},
+	0:{'range':1,'attack_speed':0.1,'spawn_time':1,'value':0}, # 1 default
+	1:{'range':3,'attack_speed':1.8,'spawn_time':2,'value':12},
+	2:{'range':2,'attack_speed':1.55,'spawn_time':3,'value':16},
+	3:{'range':4,'attack_speed':1.8,'spawn_time':4,'value':14},
+	4:{'range':6,'attack_speed':3.46,'spawn_time':6,'value':22},
+	5:{'range':4,'attack_speed':4.85,'spawn_time':5,'value':21},
+	6:{'range':6,'attack_speed':1.45,'spawn_time':2,'value':30},
+	7:{'range':3,'attack_speed':7.85,'spawn_time':9,'value':24},
+	8:{'range':3,'attack_speed':9.85,'spawn_time':8,'value':26},
+	9:{'range':4,'attack_speed':1.25,'spawn_time':5,'value':99},
 }
 
 const head_armors = [
@@ -107,21 +107,21 @@ const head_armors = [
 	preload("res://scenes/equipment/headgear/helm/helm_5.tscn"),#14
 ]
 const head_armors_stats = {
-	0:{'hp':0,'speed':0,'spawn_time':1,'view':3,'damage_negation_chance':0.0},
-	1:{'hp':5,'speed':0,'spawn_time':1,'view':2,'damage_negation_chance':0.0},
-	2:{'hp':12,'speed':-0.012,'spawn_time':2,'view':1,'damage_negation_chance':0.02},
-	3:{'hp':22,'speed':-0.023,'spawn_time':3,'view':0,'damage_negation_chance':0.04},
-	4:{'hp':23,'speed':-0.035,'spawn_time':3,'view':0,'damage_negation_chance':0.04},
-	5:{'hp':28,'speed':-0.062,'spawn_time':4,'view':-2,'damage_negation_chance':0.07},
-	6:{'hp':11,'speed':-0.008,'spawn_time':2,'view':1,'damage_negation_chance':0.02},
-	7:{'hp':24,'speed':-0.015,'spawn_time':2,'view':-2,'damage_negation_chance':0.06},
-	8:{'hp':5,'speed':0,'spawn_time':1,'view':2,'damage_negation_chance':0.0},
-	9:{'hp':5,'speed':0,'spawn_time':1,'view':2,'damage_negation_chance':0.0},
-	10:{'hp':28,'speed':-0.062,'spawn_time':4,'view':-2,'damage_negation_chance':0.08},
-	11:{'hp':35,'speed':-0.068,'spawn_time':5,'view':-2,'damage_negation_chance':0.08},
-	12:{'hp':12,'speed':-0.008,'spawn_time':2,'view':1,'damage_negation_chance':0.07},
-	13:{'hp':27,'speed':-0.067,'spawn_time':4,'view':0,'damage_negation_chance':0.04},
-	14:{'hp':28,'speed':-0.065,'spawn_time':4,'view':-2,'damage_negation_chance':0.07},
+	0:{'hp':0,'speed':0,'spawn_time':1,'view':3,'damage_negation_chance':0.0,'value':0}, #0
+	1:{'hp':5,'speed':0,'spawn_time':1,'view':2,'damage_negation_chance':0.0,'value':8}, #1
+	2:{'hp':12,'speed':-0.012,'spawn_time':2,'view':1,'damage_negation_chance':0.02,'value':12}, #2
+	3:{'hp':22,'speed':-0.023,'spawn_time':3,'view':0,'damage_negation_chance':0.04,'value':14}, #3
+	4:{'hp':23,'speed':-0.035,'spawn_time':3,'view':0,'damage_negation_chance':0.04,'value':16}, #4
+	5:{'hp':28,'speed':-0.062,'spawn_time':4,'view':-2,'damage_negation_chance':0.07,'value':18}, #5
+	6:{'hp':11,'speed':-0.008,'spawn_time':2,'view':1,'damage_negation_chance':0.02,'value':9}, #6
+	7:{'hp':24,'speed':-0.015,'spawn_time':2,'view':-2,'damage_negation_chance':0.06,'value':16}, #7
+	8:{'hp':5,'speed':0,'spawn_time':1,'view':2,'damage_negation_chance':0.0,'value':9}, #8
+	9:{'hp':5,'speed':0,'spawn_time':1,'view':2,'damage_negation_chance':0.0,'value':9}, #9
+	10:{'hp':28,'speed':-0.062,'spawn_time':4,'view':-2,'damage_negation_chance':0.08,'value':22}, #10
+	11:{'hp':35,'speed':-0.068,'spawn_time':5,'view':-2,'damage_negation_chance':0.08,'value':26}, #11
+	12:{'hp':12,'speed':-0.008,'spawn_time':2,'view':1,'damage_negation_chance':0.07,'value':23}, #12
+	13:{'hp':27,'speed':-0.067,'spawn_time':4,'view':0,'damage_negation_chance':0.04,'value':24}, #13
+	14:{'hp':28,'speed':-0.065,'spawn_time':4,'view':-2,'damage_negation_chance':0.07,'value':22}, #14
 }
 
 const heavy_armor_idxs = [2, 5]
@@ -135,12 +135,12 @@ const armors = [
 	preload("res://scenes/equipment/armor/plate_armor/plate_armor_cross.tscn"), #5
 ]
 const armors_stats = {
-	0:{'hp':0,'speed':0,'mass':0,'spawn_time':1},
-	1:{'hp':45,'speed':-0.08,'mass':0.4,'spawn_time':4},
-	2:{'hp':165,'speed':-0.13,'mass':2.6,'spawn_time':8},
-	3:{'hp':85,'speed':-0.09,'mass':1.6,'spawn_time':6},
-	4:{'hp':50,'speed':-0.06,'mass':1.5,'spawn_time':5},
-	5:{'hp':165,'speed':-0.13,'mass':2.6,'spawn_time':8},
+	0:{'hp':0,'speed':0,'mass':0,'spawn_time':1,'value':0},
+	1:{'hp':45,'speed':-0.08,'mass':0.4,'spawn_time':4,'value':14},
+	2:{'hp':165,'speed':-0.13,'mass':2.6,'spawn_time':8,'value':26},
+	3:{'hp':85,'speed':-0.09,'mass':1.6,'spawn_time':6,'value':18},
+	4:{'hp':50,'speed':-0.06,'mass':1.5,'spawn_time':5,'value':14},
+	5:{'hp':165,'speed':-0.13,'mass':2.6,'spawn_time':8,'value':28},
 }
 
 const shields = [
@@ -152,12 +152,12 @@ const shields = [
 	preload("res://scenes/equipment/shield/shield_kite_cross.tscn"),#5
 ]
 const shield_stats = {
-	0:{'hp':0,'speed':0,'spawn_time':1,'damage_negation_chance':0.0},
-	1:{'hp':35,'speed':-0.07,'spawn_time':4,'damage_negation_chance':0.08},
-	2:{'hp':15,'speed':-0.06,'spawn_time':3,'damage_negation_chance':0.09},
-	3:{'hp':35,'speed':-0.07,'spawn_time':4,'damage_negation_chance':0.08},
-	4:{'hp':13,'speed':-0.05,'spawn_time':3,'damage_negation_chance':0.04},
-	5:{'hp':13,'speed':-0.05,'spawn_time':3,'damage_negation_chance':0.04},
+	0:{'hp':0,'speed':0,'spawn_time':1,'damage_negation_chance':0.0,'value':0},
+	1:{'hp':35,'speed':-0.07,'spawn_time':4,'damage_negation_chance':0.08,'value':12},
+	2:{'hp':15,'speed':-0.06,'spawn_time':3,'damage_negation_chance':0.09,'value':12},
+	3:{'hp':35,'speed':-0.07,'spawn_time':4,'damage_negation_chance':0.08,'value':12},
+	4:{'hp':13,'speed':-0.05,'spawn_time':3,'damage_negation_chance':0.04,'value':12},
+	5:{'hp':13,'speed':-0.05,'spawn_time':3,'damage_negation_chance':0.04,'value':12},
 }
 
 

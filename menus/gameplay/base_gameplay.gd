@@ -966,6 +966,8 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 	squad.member_range_weapon_idx = data.member_range_weapon_idx
 	squad.color_idx = data.color_idx
 	
+	squad.value = data.get_value()
+	
 	squad.enable_spotting = true
 	squad.spotted_targets = spotted_enemy_units[squad.team]
 	
@@ -1086,7 +1088,7 @@ func _on_squad_member_dead(squad :BaseSquad, member :SquadMember, data :SquadDat
 		ui.log_event.add_log_member_lost(squad, member)
 		
 	if player_ids.has(squad.player_id) and (not is_guard_tower):
-		ui.scoreboard.add_dead(player_ids[squad.player_id], data, 1)
+		ui.scoreboard.add_dead(player_ids[squad.player_id], data, 1, squad.value)
 	
 	var from :BaseSquad = get_node_or_null(member.attacked_by)
 	if not is_instance_valid(from):
@@ -1103,10 +1105,10 @@ func _on_squad_member_dead(squad :BaseSquad, member :SquadMember, data :SquadDat
 	var from_player :PlayerData = player_ids[from.player_id]
 	var from_squad :SquadData = squad_datas[from]
 	if from.team == squad.team:
-		ui.scoreboard.add_friendly_fire(from_player, from_squad, 1)
+		ui.scoreboard.add_friendly_fire(from_player, from_squad, 1, squad.value)
 		
 	else:
-		ui.scoreboard.add_kill(from_player, from_squad, 1)
+		ui.scoreboard.add_kill(from_player, from_squad, 1, squad.value)
 		
 	# all squad get debuf if member is banerman die
 	# handled and debuff invoked to all squad by server

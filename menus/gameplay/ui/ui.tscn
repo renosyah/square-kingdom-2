@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=2]
+[gd_scene load_steps=32 format=2]
 
 [ext_resource path="res://menus/gameplay/ui/ui.gd" type="Script" id=1]
 [ext_resource path="res://assets/camera/movable_camera_ui.tscn" type="PackedScene" id=2]
@@ -16,6 +16,7 @@
 [ext_resource path="res://assets/user_interface/fonts/montserrat_eb_16.tres" type="DynamicFont" id=14]
 [ext_resource path="res://assets/user_interface/icons/exit.png" type="Texture" id=15]
 [ext_resource path="res://assets/user_interface/icons/hand_stop.png" type="Texture" id=16]
+[ext_resource path="res://assets/user_interface/icons/squad/hero.png" type="Texture" id=17]
 [ext_resource path="res://assets/user_interface/icons/group_all.png" type="Texture" id=18]
 [ext_resource path="res://assets/user_interface/icons/group_cavalry.png" type="Texture" id=19]
 [ext_resource path="res://assets/user_interface/icons/group_infantry.png" type="Texture" id=20]
@@ -188,39 +189,39 @@ extend = true
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer"]
 margin_left = 346.0
-margin_right = 659.0
+margin_right = 555.0
 margin_bottom = 80.0
 mouse_filter = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 
 [node name="log_event" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/MarginContainer" instance=ExtResource( 26 )]
-margin_right = 313.0
+margin_right = 209.0
 margin_bottom = 80.0
 rect_min_size = Vector2( 0, 80 )
 size_flags_vertical = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer"]
-margin_left = 663.0
+margin_left = 559.0
 margin_right = 1024.0
 margin_bottom = 254.0
 mouse_filter = 2
 
 [node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer"]
-margin_right = 361.0
+margin_right = 465.0
 margin_bottom = 8.0
 rect_min_size = Vector2( 0, 8 )
 mouse_filter = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer"]
 margin_top = 12.0
-margin_right = 361.0
+margin_right = 465.0
 margin_bottom = 82.0
 rect_min_size = Vector2( 0, 60 )
 mouse_filter = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer"]
-margin_right = 361.0
+margin_right = 465.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 60, 60 )
 mouse_filter = 2
@@ -244,13 +245,22 @@ expand_icon = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
 margin_left = 152.0
-margin_right = 336.0
+margin_right = 440.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 0, 70 )
 custom_constants/separation = 24
 
-[node name="score" type="Button" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer"]
+[node name="point" type="Button" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer"]
 margin_right = 80.0
+margin_bottom = 70.0
+rect_min_size = Vector2( 80, 60 )
+icon = ExtResource( 17 )
+icon_align = 1
+expand_icon = true
+
+[node name="score" type="Button" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer"]
+margin_left = 104.0
+margin_right = 184.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 80, 60 )
 icon = ExtResource( 4 )
@@ -258,8 +268,8 @@ icon_align = 1
 expand_icon = true
 
 [node name="back" type="Button" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer"]
-margin_left = 104.0
-margin_right = 184.0
+margin_left = 208.0
+margin_right = 288.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 80, 60 )
 icon = ExtResource( 23 )
@@ -267,21 +277,21 @@ icon_align = 1
 expand_icon = true
 
 [node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
-margin_left = 360.0
-margin_right = 361.0
+margin_left = 464.0
+margin_right = 465.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 1, 0 )
 mouse_filter = 2
 
 [node name="MarginContainer4" type="MarginContainer" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer"]
 margin_top = 86.0
-margin_right = 361.0
+margin_right = 465.0
 margin_bottom = 94.0
 rect_min_size = Vector2( 0, 8 )
 
 [node name="Control" type="Control" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer"]
 margin_top = 98.0
-margin_right = 361.0
+margin_right = 465.0
 margin_bottom = 98.0
 mouse_filter = 2
 

@@ -427,6 +427,13 @@ func prepare_army(army :Array, spawn_pos :Vector2, player :PlayerData, sum_card 
 		
 	return datas
 	
+func get_army_value(datas :Array) -> int:
+	var v = 0
+	for i in datas:
+		var s :SquadData = current_squads[i]
+		v += s.get_value() * s.total_member
+	return v
+	
 func sort_army(datas :Array):
 	datas.sort_custom(self, "_sort_by_order")
 	
@@ -466,7 +473,17 @@ func prepare_squad(i :int, squad_idx :int, player :PlayerData, tile_id :Vector2,
 	return data
 
 func create_bot_player() -> Array:
-	var titles = {6:"Sir",7:"Lord",8:"Duke",9:"King"}
+	var titles = {
+		1: "Knight",
+		2: "Knight",
+		3: "Lord",
+		4: "Baron",
+		5: "Count",
+		6: "Marquess",
+		7: "Duke",
+		8: "Prince",
+		9: "King"
+	}
 	var title = titles.keys().pick_random()
 	var p = PlayerData.new()
 	p.player_network_id = 1
@@ -498,7 +515,7 @@ func create_bot_player() -> Array:
 			
 		_bot_player_armies.append(idx)
 		i += 1
-
+	
 	sort_army(_bot_player_armies)
 	return [p, _bot_player_armies]
 

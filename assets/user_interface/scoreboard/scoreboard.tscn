@@ -1,10 +1,14 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://assets/user_interface/fonts/montserrat_eb_28.tres" type="DynamicFont" id=1]
 [ext_resource path="res://assets/user_interface/icons/back.png" type="Texture" id=2]
 [ext_resource path="res://assets/user_interface/fonts/montserrat_eb_22.tres" type="DynamicFont" id=3]
 [ext_resource path="res://addons/SafeArea/SafeArea.gd" type="Script" id=4]
+[ext_resource path="res://assets/user_interface/icons/dead.png" type="Texture" id=5]
 [ext_resource path="res://assets/user_interface/scoreboard/scoreboard.gd" type="Script" id=6]
+[ext_resource path="res://assets/user_interface/icons/squad/icon_sack.png" type="Texture" id=7]
+[ext_resource path="res://assets/user_interface/snack_bar/snack_bar.gd" type="Script" id=8]
+[ext_resource path="res://assets/user_interface/snack_bar/snack_bar.tscn" type="PackedScene" id=9]
 
 [node name="scoreboard" type="MarginContainer"]
 anchor_right = 1.0
@@ -67,17 +71,57 @@ rect_min_size = Vector2( 24, 0 )
 
 [node name="MarginContainer" type="MarginContainer" parent="Control/Control/VBoxContainer/MarginContainer/HBoxContainer"]
 margin_left = 152.0
-margin_right = 906.0
+margin_right = 633.0
 margin_bottom = 60.0
 rect_min_size = Vector2( 24, 0 )
 size_flags_horizontal = 3
 
 [node name="Label" type="Label" parent="Control/Control/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer"]
 margin_top = 12.0
-margin_right = 754.0
+margin_right = 481.0
 margin_bottom = 48.0
 custom_fonts/font = ExtResource( 1 )
 text = "Scoreboard"
+
+[node name="MarginContainer4" type="MarginContainer" parent="Control/Control/VBoxContainer/MarginContainer/HBoxContainer"]
+margin_left = 637.0
+margin_right = 645.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 8, 0 )
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/Control/VBoxContainer/MarginContainer/HBoxContainer"]
+margin_left = 649.0
+margin_right = 894.0
+margin_bottom = 60.0
+custom_constants/separation = 5
+alignment = 1
+
+[node name="by_count" type="Button" parent="Control/Control/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer"]
+margin_top = 2.0
+margin_right = 120.0
+margin_bottom = 57.0
+rect_min_size = Vector2( 120, 55 )
+size_flags_vertical = 4
+icon = ExtResource( 5 )
+icon_align = 1
+expand_icon = true
+
+[node name="by_value" type="Button" parent="Control/Control/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer"]
+margin_left = 125.0
+margin_top = 2.0
+margin_right = 245.0
+margin_bottom = 57.0
+rect_min_size = Vector2( 120, 55 )
+size_flags_vertical = 4
+icon = ExtResource( 7 )
+icon_align = 1
+expand_icon = true
+
+[node name="MarginContainer5" type="MarginContainer" parent="Control/Control/VBoxContainer/MarginContainer/HBoxContainer"]
+margin_left = 898.0
+margin_right = 906.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 8, 0 )
 
 [node name="battle_time" type="Label" parent="Control/Control/VBoxContainer/MarginContainer/HBoxContainer"]
 margin_left = 910.0
@@ -193,7 +237,7 @@ scroll_horizontal_enabled = false
 margin_right = 976.0
 size_flags_horizontal = 3
 
-[node name="MarginContainer5" type="MarginContainer" parent="Control/Control/VBoxContainer"]
+[node name="MarginContainer6" type="MarginContainer" parent="Control/Control/VBoxContainer"]
 margin_top = 548.0
 margin_right = 1024.0
 margin_bottom = 556.0
@@ -211,4 +255,16 @@ margin_bottom = 40.0
 size_flags_horizontal = 3
 color = Color( 0.207843, 0.207843, 0.207843, 1 )
 
+[node name="snack_bar" type="Control" parent="Control" instance=ExtResource( 9 )]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -299.0
+margin_right = 300.0
+margin_bottom = 109.0
+rect_min_size = Vector2( 100, 80 )
+mouse_filter = 2
+script = ExtResource( 8 )
+
 [connection signal="pressed" from="Control/Control/VBoxContainer/MarginContainer/HBoxContainer/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Control/Control/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/by_count" to="." method="_on_by_count_pressed"]
+[connection signal="pressed" from="Control/Control/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/by_value" to="." method="_on_by_value_pressed"]
