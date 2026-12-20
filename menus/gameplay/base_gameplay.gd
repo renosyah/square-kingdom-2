@@ -1121,7 +1121,6 @@ func _on_squad_member_dead(squad :BaseSquad, member :SquadMember, data :SquadDat
 		
 	if player_ids.has(squad.player_id) and (not is_guard_tower):
 		ui.scoreboard.add_dead(player_ids[squad.player_id], data, 1, squad.value)
-		ui.objective_panel.update_progress(squad.player_id, -squad.value)
 	
 	var from :BaseSquad = get_node_or_null(member.attacked_by)
 	if not is_instance_valid(from):
@@ -1139,7 +1138,6 @@ func _on_squad_member_dead(squad :BaseSquad, member :SquadMember, data :SquadDat
 	var from_squad :SquadData = squad_datas[from]
 	if from.team == squad.team:
 		ui.scoreboard.add_friendly_fire(from_player, from_squad, 1, squad.value)
-		ui.objective_panel.update_progress(from_player.player_id, -squad.value)
 		
 	else:
 		ui.scoreboard.add_kill(from_player, from_squad, 1, squad.value)

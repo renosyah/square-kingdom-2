@@ -401,7 +401,7 @@ var spawn_point_forts :Dictionary = {
 # accumulate point of enemy unit value
 # player_id : [progress, total]
 var objectives :Dictionary = {} # all side, but only server can evaluate
-var value_target_mult :float = 1.5 # 50% more to be needed
+var value_target_mult :float = 2.5 # 150% more to be needed
 
 # for local
 func objective_get_total(armies :Array) -> int:

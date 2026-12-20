@@ -30,8 +30,22 @@ func moving(delta :float):
 	if not squad:
 		return
 		
-	if squad.visible:
-		rotation.y = lerp_angle(rotation.y, squad.rotation.y, 5 * delta)
+	if not squad.visible:
+		return
+		
+	rotation.y = lerp_angle(rotation.y, squad.rotation.y, 5 * delta)
+	
+	if iddle:
+		var _in_engagement = squad.has_enemy()
+		var anim = "walk" if squad.is_moving() and not _in_engagement else "iddle"
+		
+		if squad.is_on_water():
+			anim = "iddle"
+			
+		_on_moving_anim(anim)
+		
+func _on_moving_anim(anim :String):
+	pass
 	
 func dead():
 	pass

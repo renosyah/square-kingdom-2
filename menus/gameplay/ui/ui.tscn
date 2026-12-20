@@ -260,7 +260,6 @@ icon_align = 1
 expand_icon = true
 
 [node name="Control" type="Control" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/point"]
-visible = false
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -270,9 +269,11 @@ mouse_filter = 2
 [node name="objective_panel" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/point/Control" instance=ExtResource( 32 )]
 anchor_left = 1.0
 anchor_right = 1.0
-margin_left = -516.0
+anchor_bottom = 1.0
+margin_left = -356.0
 margin_right = 0.0
-margin_bottom = 86.0
+margin_bottom = 0.0
+grow_horizontal = 0
 
 [node name="score" type="Button" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer"]
 margin_left = 104.0
