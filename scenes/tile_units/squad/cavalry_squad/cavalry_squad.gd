@@ -384,14 +384,24 @@ func _on_squad_member_taking_damage(m :SquadMember, damage :int):
 	
 	_on_horse_moral_check(m.hp, m.max_hp)
 	
+# logic only host side
+# if hp is below 25% regadless of current squad member number
+# horse have chance to runaway to random direction
 func _on_horse_moral_check(v :int, t:int):
 	if not _is_master:
 		return
 		
-	if _is_moving:
+	if _is_moving or is_dead:
 		return
 		
-	var _panic_chance = _get_horse_panic_chance(v, t)
+	var _ms = get_members()
+	var _hp = 0
+	var _total = member_max_hp * _ms.size()
+	
+	for i in _ms:
+		_hp += i.hp
+		
+	var _panic_chance = _get_horse_panic_chance(_hp, _total)
 	if randf() >= _panic_chance:
 		return
 		
