@@ -89,13 +89,14 @@ rect_scale = Vector2( 1e-05, 1e-05 )
 rect_pivot_offset = Vector2( 512, 300 )
 
 [node name="defeat" type="TextureRect" parent="MarginContainer"]
-visible = false
 margin_right = 1024.0
 margin_bottom = 600.0
 texture = ExtResource( 2 )
 expand = true
+stretch_mode = 6
 
 [node name="victory" type="MarginContainer" parent="MarginContainer"]
+visible = false
 margin_right = 1024.0
 margin_bottom = 600.0
 
@@ -106,16 +107,16 @@ rect_min_size = Vector2( 100, 0 )
 alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/victory/VBoxContainer"]
-margin_top = 148.0
+margin_top = 138.0
 margin_right = 1024.0
-margin_bottom = 248.0
-rect_min_size = Vector2( 0, 100 )
+margin_bottom = 258.0
+rect_min_size = Vector2( 0, 120 )
 
 [node name="player_icon" type="TextureRect" parent="MarginContainer/victory/VBoxContainer"]
 margin_left = 412.0
-margin_top = 252.0
+margin_top = 262.0
 margin_right = 612.0
-margin_bottom = 452.0
+margin_bottom = 462.0
 rect_min_size = Vector2( 200, 200 )
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -128,6 +129,7 @@ margin_right = 1024.0
 margin_bottom = 600.0
 texture = ExtResource( 1 )
 expand = true
+stretch_mode = 6
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/victory"]
 margin_right = 1024.0

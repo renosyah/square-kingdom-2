@@ -829,8 +829,6 @@ func _on_setting_updated(d :SettingData):
 	ui.orbital_camera_ui.rotate_speed = d.camera_rotation_speed
 	ui.movable_camera_ui.zoom_speed= d.camera_zoom_speed
 	
-	rpc("_on_end", 1)
-	
 func _on_ui_reset_camera():
 	movable_camera.rotation_degrees.y = 45
 	
