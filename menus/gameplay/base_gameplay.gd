@@ -111,7 +111,8 @@ const memes = [
 	preload("res://assets/sounds/memes/kokopan.wav"),
 	preload("res://assets/sounds/memes/gila_kamu_2.wav"),
 	preload("res://assets/sounds/memes/gila_kamu_4.wav"),
-	preload("res://assets/sounds/memes/gila_kamu_5.wav")
+	preload("res://assets/sounds/memes/gila_kamu_5.wav"),
+	preload("res://assets/sounds/memes/ngga_pake_dolar.wav")
 ]
 const memes2 = [
 	preload("res://assets/sounds/memes/akh.wav"),
@@ -120,7 +121,11 @@ const memes2 = [
 	preload("res://assets/sounds/memes/ayam_teriak.wav"),
 	preload("res://assets/sounds/memes/bruh.wav"),
 	preload("res://assets/sounds/memes/cat_laught.wav"),
-	preload("res://assets/sounds/memes/anjing.wav")
+	preload("res://assets/sounds/memes/anjing.wav"),
+	preload("res://assets/sounds/memes/matanya_burem.wav"), 
+	preload("res://assets/sounds/memes/ndasmu.wav"), 
+	preload("res://assets/sounds/memes/nyenyenye.wav"), 
+	preload("res://assets/sounds/memes/tidak_punya_uang.wav")
 ]
 const saya_akan_kembali = preload("res://assets/sounds/memes/saya_akan_kembali.wav")
 
