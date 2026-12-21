@@ -992,15 +992,22 @@ remotesync func _taking_damages(datas :Array):
 		var m :SquadMember = _members[member_idx]
 		m.hp = hp_remain
 		
+		_on_squad_member_taking_damage(m, amount)
 		amount_total += amount
 		
+	_on_squad_taking_damage(amount_total)
+	
+func _on_squad_member_taking_damage(m :SquadMember, damage :int):
+	pass
+	
+func _on_squad_taking_damage(amount_total :int):
 	if visible and not _unit_audio.playing and amount_total > 0:
 		_unit_audio.stream = hurt_sounds.pick_random()
 		if _meme_mode:
 			_unit_audio.stream = hurt_sounds[randi() % 4]
 			
 		_unit_audio.play()
-		
+	
 	emit_signal("on_squad_taking_damage", self, amount_total)
 	
 remotesync func _on_members_dead(datas :Array):

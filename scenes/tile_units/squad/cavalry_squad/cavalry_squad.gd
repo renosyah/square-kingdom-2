@@ -379,3 +379,62 @@ func _move_to_next_path(delta :float, pos :Vector3, to :Vector3):
 	translation += pos.direction_to(to) * _speed * delta
 	translation.y = to.y
 	
+func _on_squad_member_taking_damage(m :SquadMember, damage :int):
+	._on_squad_member_taking_damage(m, damage)
+	
+	_on_horse_moral_check(m.hp, m.max_hp)
+	
+func _on_horse_moral_check(v :int, t:int):
+	if not _is_master:
+		return
+		
+	if _is_moving:
+		return
+		
+	var _panic_chance = _get_horse_panic_chance(v, t)
+	if randf() >= _panic_chance:
+		return
+		
+	if randf() < 0.13:
+		retreat(false)
+		return
+		
+	var tiles = _melee_tile_ranges + _attack_tile_ranges
+	attack_move = false # running mode
+	move_to(tiles.pick_random())
+	
+func _get_horse_panic_chance(current_hp: int, max_hp: int) -> float:
+	if current_hp <= 0 or max_hp <= 0.0:
+		return 0.0
+		
+	var hp_percentage = current_hp / max_hp
+	if hp_percentage >= 0.25:
+		return 0.0
+
+	return (0.25 - hp_percentage) * 0.8
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
