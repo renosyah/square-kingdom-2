@@ -19,52 +19,6 @@ func _init_formations():
 	]
 	_formation_positions = _formation_offsets.duplicate()
 	
-func _move_to(tile_id :Vector2, use_safe :bool):
-	._move_to(tile_id, use_safe)
-	
-	if attack_move:
-		return
-		
-	if _paths.empty():
-		return
-		
-	# prevent abused forced stacked with enemy
-	if tile_id in _melee_tile_ranges:
-		if _is_blocked(tile_id):
-			chase_enemy = null
-			stop(false)
-			return
-		
-	if _is_blocked(_paths.front().tile_id):
-		chase_enemy = null
-		stop(false)
-		
-func _on_current_tile_updated(from_id :Vector2, to_id :Vector2):
-	._on_current_tile_updated(from_id, to_id)
-	
-	if attack_move:
-		return
-		
-	if _paths.size() < 2:
-		return
-		
-	if _is_blocked(next_tile()):
-		chase_enemy = null
-		stop(false)
-	
-func _is_blocked(_front :Vector2) -> bool:
-	if unit_position.has(_front):
-		var results = _get_enemy_in_position(unit_position[_front], true)
-		
-		# ignore target chase
-		if results[0] == chase_enemy:
-			return false
-			
-		if results[1]:
-			return true
-		
-	return false
-
 func master_moving(delta :float) -> void:
 	.master_moving(delta)
 	

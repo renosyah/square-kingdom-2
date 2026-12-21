@@ -162,6 +162,47 @@ remote func _stop():
 	_charges = 0
 	emit_signal("on_cav_charge_buildup", self, _charges)
 	
+func _is_blocked(_front :Vector2) -> bool:
+	#._is_blocked(_front)
+	
+	if unit_position.has(_front):
+		var results = _get_enemy_spear_position(unit_position[_front], true)
+		
+		if results[0] == chase_enemy:
+			return false
+			
+		# check if they were spear
+		# horses cannot charge spear
+		# pinalty on encounter
+		if results[1]:
+			set_modifiers([
+				[modifier_move_speed, -0.40, 5, 4],
+				[modifier_damage_receive, 0.15, 5, 0]
+			])
+			return true
+			
+	return false
+	
+func _get_enemy_spear_position(datas :Array, validate_tile :bool) -> Array:
+	for unit in datas:
+		if not is_instance_valid(unit):
+			continue
+			
+		if unit.is_dead or unit.team == team:
+			continue
+			
+		if validate_tile:
+			if unit.nav_layer != nav_layer:
+				continue
+				
+		# validate have spear
+		if unit.squad_attribute[1] != 1:
+			continue
+			
+		return [unit, true]
+	
+	return [null, false]
+	
 func _on_current_tile_updated(from_id :Vector2, to_id :Vector2):
 	._on_current_tile_updated(from_id, to_id)
 	
@@ -379,52 +420,7 @@ func _move_to_next_path(delta :float, pos :Vector3, to :Vector3):
 	translation += pos.direction_to(to) * _speed * delta
 	translation.y = to.y
 	
-func _on_squad_member_taking_damage(m :SquadMember, damage :int):
-	._on_squad_member_taking_damage(m, damage)
-	
-	_on_horse_moral_check(m.hp, m.max_hp)
-	
-# logic only host side
-# if hp is below 25% regadless of current squad member number
-# horse have chance to runaway to random direction
-func _on_horse_moral_check(v :int, t:int):
-	if not _is_master:
-		return
-		
-	if _is_moving or is_dead:
-		return
-		
-	var _ms = get_members()
-	var _hp = 0
-	var _total = member_max_hp * _ms.size()
-	
-	for i in _ms:
-		_hp += i.hp
-		
-	var _panic_chance = _get_horse_panic_chance(_hp, _total)
-	if randf() >= _panic_chance:
-		return
-		
-	if randf() < 0.13:
-		retreat(false)
-		return
-		
-	var tiles = _melee_tile_ranges + _attack_tile_ranges
-	attack_move = false # running mode
-	move_to(tiles.pick_random())
-	
-func _get_horse_panic_chance(current_hp: int, max_hp: int) -> float:
-	if current_hp <= 0 or max_hp <= 0.0:
-		return 0.0
-		
-	var hp_percentage = current_hp / max_hp
-	if hp_percentage >= 0.25:
-		return 0.0
-
-	return (0.25 - hp_percentage) * 0.8
-
-
-
+ 
 
 
 

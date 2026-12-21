@@ -401,7 +401,7 @@ var spawn_point_forts :Dictionary = {
 # accumulate point of enemy unit value
 # player_id : [progress, total]
 var objectives :Dictionary = {} # all side, but only server can evaluate
-var value_target_mult :float = 2.5 # 150% more to be needed
+var value_target_mult :float = 3.5 # 250% more to be needed
 
 # for local
 func objective_get_total(armies :Array) -> int:
@@ -503,24 +503,23 @@ func prepare_squad(i :int, squad_idx :int, player :PlayerData, tile_id :Vector2,
 			data.squad_ability_idx = 18
 		
 	return data
-
-func create_bot_player() -> Array:
-	var titles = {
-		1: "Knight",
-		2: "Knight",
-		3: "Lord",
-		4: "Baron",
-		5: "Count",
-		6: "Marquess",
-		7: "Duke",
-		8: "Prince",
-		9: "King"
-	}
-	var title = titles.keys().pick_random()
+	
+const bot_titles = {
+	2: "Knight",
+	3: "Lord",
+	4: "Baron",
+	5: "Count",
+	6: "Marquess",
+	7: "Duke",
+	8: "Prince",
+	9: "King"
+}
+	
+func create_bot_player(title :int) -> Array:
 	var p = PlayerData.new()
 	p.player_network_id = 1
 	p.player_id = "bot_%s" % Utils.create_unique_id()
-	p.player_name = "%s %s" % [titles[title], RandomNameGenerator.generate_name()]
+	p.player_name = "%s %s" % [bot_titles[title], RandomNameGenerator.generate_name()]
 	p.team = bot_players.size() + players.size() + 1
 	p.color_idx = randi() % (EntityIndex.player_colors.size() - 1) # exlude last
 	p.potrait_idx = randi() % EntityIndex.squad_potraits.size()

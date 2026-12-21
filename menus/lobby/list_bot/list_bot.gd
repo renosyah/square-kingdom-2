@@ -10,14 +10,16 @@ var bots :Array
 onready var holder = $VBoxContainer/ScrollContainer/MarginContainer/holder
 
 func _ready():
-	for _i in 8:
-		_add_bot()
+	var idx = 0
+	for title in Global.bot_titles.keys():
+		_add_bot(idx, title)
+		idx += 1
 		
 	_display()
 	
-func _add_bot():
-	var results = Global.create_bot_player()
-	bots.append(results)
+func _add_bot(idx :int, title :int):
+	var results = Global.create_bot_player(title)
+	bots.insert(idx, results)
 	
 func _display():
 	for i in holder.get_children():
@@ -34,10 +36,11 @@ func _display():
 		idx += 1
 
 func _item_pressed(i, bot):
+	var army_size = bot[1].size()
 	emit_signal("selected", bot[0], bot[1])
 	
 	bots.remove(i)
-	_add_bot()
+	_add_bot(i, army_size)
 	_display()
 
 func _on_close_pressed():

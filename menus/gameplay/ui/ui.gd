@@ -49,6 +49,7 @@ onready var player_squads_panel = $CanvasLayer/Control/VBoxContainer/HBoxContain
 onready var player_objective_panel = $CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/point/Control
 onready var objective_panel = $CanvasLayer/Control/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/point/Control/objective_panel
 
+onready var end_screen = $CanvasLayer/Control/end_screen
 
 var on_cinematic_mode :bool
 var current_movement_mode :int = 0 # 0:normal, 1:attack move
@@ -58,6 +59,7 @@ var selected_squads :Array # refrences
 var squad_with_ability :BaseSquad = null
 
 func _ready():
+	end_screen.visible = false
 	player_objective_panel.visible = false
 	player_squads_panel.visible = true
 	orbital_camera_ui.visible = false
@@ -309,6 +311,11 @@ func hide_ui():
 	log_event.visible = false
 	squad_spawner_ui.visible = false
 	minimap_container.visible = false
+
+func show_end_screen(win :bool, player :PlayerData):
+	end_screen.visible = true
+	end_screen.show_screen(win, player)
+	
 
 func _on_point_pressed():
 	player_objective_panel.visible = not player_objective_panel.visible

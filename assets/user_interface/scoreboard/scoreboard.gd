@@ -173,6 +173,9 @@ func sort_score():
 	for i in range(children.size()):
 		list_score_holder.move_child(children[i], i)
 		
+func get_top() -> String:
+	return list_score_holder.get_children().front().name
+	
 func _compare_by_total(a, b) -> bool:
 	return a.data.get_total_score() > b.data.get_total_score()
 

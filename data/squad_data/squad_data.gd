@@ -274,6 +274,9 @@ func get_value() -> int:
 	_v += EntityIndex.armors_stats[member_armor_idx]["value"]
 	_v += EntityIndex.shield_stats[member_shield_idx]["value"]
 	
+	if squad_ability_idx != 0:
+		_v += 15
+		
 	# for mounted
 	if is_mounted:
 		_v += 15
@@ -285,6 +288,9 @@ func get_value() -> int:
 	# for logi
 	if scene_idx == 6:
 		_v += 40
+		
+	if is_hero or is_commander:
+		_v += 45
 		
 	return _v
 	

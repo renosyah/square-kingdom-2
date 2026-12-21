@@ -686,6 +686,7 @@ remotesync func _on_end(team :int):
 func on_end(team :int):
 	Global.is_win = (current_player.team == team)
 	ui.hide_ui()
+	ui.show_end_screen(Global.is_win, player_ids[ui.scoreboard.get_top()])
 	
 	if team != 0:
 		yield(get_tree().create_timer(5),"timeout")
@@ -827,6 +828,8 @@ func _on_setting_updated(d :SettingData):
 	
 	ui.orbital_camera_ui.rotate_speed = d.camera_rotation_speed
 	ui.movable_camera_ui.zoom_speed= d.camera_zoom_speed
+	
+	rpc("_on_end", 1)
 	
 func _on_ui_reset_camera():
 	movable_camera.rotation_degrees.y = 45
