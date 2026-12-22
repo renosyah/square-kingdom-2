@@ -4,14 +4,12 @@ const player_item_scene = preload("res://menus/lobby/player_item/player_item.tsc
 
 onready var player_holder = $CanvasLayer/Control/Control/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer/players/HBoxContainer/VBoxContainer
 onready var battle = $CanvasLayer/Control/Control/VBoxContainer/MarginContainer4/HBoxContainer/MarginContainer5/battle
-onready var minimap = $CanvasLayer/Control/Control/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/MarginContainer/minimap
 onready var map_name = $CanvasLayer/Control/Control/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/map_name
 onready var map_size = $CanvasLayer/Control/Control/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/map_size
 onready var sync_map = $sync_map
 onready var label_loading_host = $CanvasLayer/Control/Control/VBoxContainer/MarginContainer4/HBoxContainer/MarginContainer4/Label_loading_host
 onready var button_add_bot = $CanvasLayer/Control/Control/VBoxContainer/HBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/MarginContainer/button_add_bot
 onready var confirm_popup = $CanvasLayer/confirm_popup
-onready var movable_camera_minimap = $CanvasLayer/Control/Control/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/MarginContainer/minimap/movable_camera_minimap
 onready var army_editor = $CanvasLayer/army_editor
 onready var army_editor_layout = $CanvasLayer/army_editor/army_editor_layout
 
@@ -21,6 +19,8 @@ onready var biom_button = $CanvasLayer/Control/Control/VBoxContainer/HBoxContain
 
 onready var list_bot = $CanvasLayer/list_bot
 onready var list_bot_menu = $CanvasLayer/list_bot/list_bot
+
+onready var player_position = $CanvasLayer/Control/Control/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer/player_position
 
 onready var current_player :PlayerData = Global.current_player
 onready var is_server = NetworkLobbyManager.is_server()
@@ -34,7 +34,6 @@ func _ready():
 	get_tree().set_quit_on_go_back(false)
 	get_tree().set_auto_accept_quit(false)
 	
-	minimap.tile_scenes = TileIndex.tiles2d
 	confirm_popup.visible = false
 	army_editor.visible = false
 	
@@ -70,6 +69,7 @@ func _ready():
 	
 		if Global.current_tile_map_file_data == null:
 			sync_map.request_map_data()
+			Global.use_progress(true)
 			return
 			
 		load_map()
@@ -79,11 +79,7 @@ func load_map():
 	var size = manif.map_size * 2 + 1
 	map_name.text = "%s" % manif.map_name
 	map_size.text = "(%s x %s)" % [size, size]
-	minimap.load_data_map(Global.current_tile_map_file_data)
-	
-	movable_camera_minimap.camera_limit_bound = Vector3(manif.map_size, 0, manif.map_size)
-	
-func _on_minimap_on_minimap_ready():
+
 	_on_lobby_player_update(NetworkLobbyManager.get_players())
 	Global.hide_transition()
 	
@@ -100,6 +96,9 @@ func _notification(what):
 func _on_sync_map_on_client_request_map(client_id):
 	battle.disabled = true
 	update_bot_player()
+	
+func _on_sync_map_on_map_receive_progress(progress, total):
+	Global.update_progress(progress,total)
 	
 func _on_sync_map_on_map_received(client_id :int):
 	if is_server:
@@ -182,6 +181,9 @@ func _on_lobby_player_update(players :Array):
 		player_holder.add_child(item)
 		
 	battle.disabled = (teams.size() == 1)
+	
+	player_position.players = Global.players + Global.bot_players
+	player_position.show_positions()
 	
 func update_bot_player():
 	var data = []
@@ -334,6 +336,9 @@ func _on_list_bot_selected(player, squads):
 	if total_team >= 4:
 		_on_list_bot_close()
 		return
+
+
+
 
 
 

@@ -1,6 +1,7 @@
 extends Node
 
 signal on_client_request_map(client_id)
+signal on_map_receive_progress(progress, total)
 signal on_map_received(client_id)
 
 var manifest :TileMapFileManifest
@@ -54,6 +55,8 @@ remote func _receive_map_chunk(chunk_index:int, total_chunks: int, chunk:PoolByt
 		if _received_map_chunks[i] == null:
 			completed = false
 			break
+			
+	emit_signal("on_map_receive_progress", chunk_index, total_chunks)
 	
 	if completed:
 		var final_bytes := PoolByteArray()
