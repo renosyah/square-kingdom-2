@@ -86,7 +86,6 @@ color = Color( 0.14902, 0.14902, 0.14902, 0.403922 )
 margin_right = 1024.0
 margin_bottom = 600.0
 rect_scale = Vector2( 1e-05, 1e-05 )
-rect_pivot_offset = Vector2( 512, 300 )
 
 [node name="defeat" type="TextureRect" parent="MarginContainer"]
 margin_right = 1024.0

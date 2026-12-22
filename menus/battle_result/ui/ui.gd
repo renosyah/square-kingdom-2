@@ -117,6 +117,7 @@ func _on_scoreboard_pressed():
 	scoreboard.visible = true
 
 func _on_to_lobby_pressed():
+	Global.play_main_music()
 	Global.change_scene("res://menus/lobby/lobby.tscn", true)
 	
 func _on_scoreboard_close():

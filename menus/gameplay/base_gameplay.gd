@@ -688,6 +688,8 @@ func on_end(team :int):
 	ui.hide_ui()
 	ui.show_end_screen(Global.is_win, player_ids[ui.scoreboard.get_top()])
 	
+	Global.play_end_game_music()
+		
 	if team != 0:
 		yield(get_tree().create_timer(5),"timeout")
 		

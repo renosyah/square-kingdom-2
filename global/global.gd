@@ -170,6 +170,8 @@ func save_ss(img_path:String, vp :Viewport):
 	
 ##########################################  music  ############################################
 const main_music = "res://music/medieval_theme.ogg"
+const victory_music = "res://music/victory.ogg"
+const defeated_music = "res://music/defeated.ogg"
 
 var music :AudioStreamPlayer
 const bus_music = "music"
@@ -189,6 +191,22 @@ func setup_music():
 	music.autoplay = true
 	add_child(music)
 	
+func play_main_music():
+	if ResourceLoader.exists(main_music):
+		music.stream = preload(main_music)
+		music.play()
+		
+func play_end_game_music():
+	if is_win:
+		if ResourceLoader.exists(victory_music):
+			music.stream = preload(victory_music)
+			music.play()
+		
+	else:
+		if ResourceLoader.exists(defeated_music):
+			music.stream = preload(defeated_music)
+			music.play()
+
 func set_bus_volume(bus_name :String, volume :float, mute :bool = false):
 	var bus_index = AudioServer.get_bus_index(bus_name)
 	AudioServer.set_bus_volume_db(bus_index, linear2db(volume)) 
