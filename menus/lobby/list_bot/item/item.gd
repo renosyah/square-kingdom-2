@@ -38,12 +38,14 @@ onready var player_icon = $MarginContainer/HBoxContainer/VBoxContainer/player_ic
 onready var player_name = $MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/player_name
 onready var squads_holder = $MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/MarginContainer/squads_holder
 onready var taunt = $MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/MarginContainer2/HBoxContainer/MarginContainer/taunt
+onready var button = $MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/MarginContainer2/HBoxContainer/Button
 
 func _ready():
 	player_name.text = player.player_name
 	player_icon.texture = EntityIndex.squad_potraits[player.potrait_idx]
 	color.color = EntityIndex.player_colors[player.color_idx]
-	taunt.text = "%s\n%s" % [ai_taunts.pick_random(), ("Total Value : %s" % Global.get_army_value(squads))]
+	taunt.text = "%s" % ai_taunts.pick_random()
+	button.text = "Value : %s" % Global.get_army_value(squads)
 
 	for i in squads:
 		var data :SquadData = Global.current_squads[i].duplicate()

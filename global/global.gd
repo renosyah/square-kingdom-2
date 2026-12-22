@@ -184,12 +184,9 @@ func setup_music():
 	music = AudioStreamPlayer.new()
 	music.bus = bus_music
 	music.volume_db = -8.0
-	
-	if ResourceLoader.exists(main_music):
-		music.stream = preload(main_music)
-		
-	music.autoplay = true
 	add_child(music)
+	
+	play_main_music()
 	
 func play_main_music():
 	if ResourceLoader.exists(main_music):
@@ -523,8 +520,8 @@ func prepare_squad(i :int, squad_idx :int, player :PlayerData, tile_id :Vector2,
 	return data
 	
 const bot_titles = {
-	2: "Knight",
-	3: "Lord",
+#	2: "Knight",
+#	3: "Lord",
 	4: "Baron",
 	5: "Count",
 	6: "Marquess",
