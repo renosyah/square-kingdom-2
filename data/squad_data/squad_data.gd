@@ -291,8 +291,11 @@ func get_value() -> int:
 	if scene_idx == 6:
 		_v += 40
 		
-	if is_hero or is_commander:
-		_v += 45
+	if is_hero:
+		_v += 100
+		
+	if is_commander:
+		_v += 40
 		
 	return _v + (15 * veterancy_level)
 	

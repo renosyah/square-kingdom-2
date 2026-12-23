@@ -47,15 +47,8 @@ func _ready():
 	_texture_rect.texture = EntityIndex.squad_potraits[data.potrait_idx]
 	_icon.texture = EntityIndex.squad_icon[data.icon_idx]
 	_label.text = "%s" % data.total_member
-	_icon_veterancy.texture = EntityIndex.veterancy_icons[data.veterancy_level]
+	_display_squad_veterancy(data.veterancy_level)
 	
-	if data.veterancy_level > 2:
-		_icon_veterancy.material = elite_shaders.duplicate()
-		_icon_veterancy.material.set_shader_param("base_color", EntityIndex.veterancy_colors[data.veterancy_level])
-	
-	else:
-		_icon_veterancy.self_modulate = EntityIndex.veterancy_colors[data.veterancy_level]
-		
 	set_process(squad != null)
 	_button.mouse_filter = MOUSE_FILTER_STOP if squad != null else MOUSE_FILTER_IGNORE
 	
@@ -66,6 +59,7 @@ func _ready():
 		squad.connect("on_squad_member_resurect", self, "_on_squad_member_updated")
 		squad.connect("on_squad_taking_damage", self, "_on_squad_taking_damage")
 		squad.connect("on_squad_taking_heal", self, "_on_squad_taking_heal")
+		squad.connect("on_squad_veterancy_update", self, "_on_squad_veterancy_update")
 		
 		if data.is_mounted:
 			squad.connect("on_cav_charge_buildup", self, "_on_cav_charge_buildup")
@@ -143,6 +137,19 @@ func _on_unit_clicked(_unit):
 func _on_squad_member_updated(_squad, _member):
 	_label.text = "%s" % squad.member_alive
 	update_hurt_color_stats()
+
+func _on_squad_veterancy_update(squad):
+	_display_squad_veterancy(squad.veterancy_level)
+	
+func _display_squad_veterancy(veterancy_level :int):
+	_icon_veterancy.texture = EntityIndex.veterancy_icons[veterancy_level]
+	
+	if data.veterancy_level > 2:
+		_icon_veterancy.material = elite_shaders.duplicate()
+		_icon_veterancy.material.set_shader_param("base_color", EntityIndex.veterancy_colors[veterancy_level])
+	
+	else:
+		_icon_veterancy.self_modulate = EntityIndex.veterancy_colors[veterancy_level]
 
 func _on_Button_pressed():
 	if squad:

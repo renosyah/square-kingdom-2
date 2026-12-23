@@ -133,6 +133,7 @@ const regroup = preload("res://assets/sounds/gameplay/regroup.wav")
 const attack_sfx = preload("res://assets/sounds/gameplay/attack.wav")
 const buff = preload("res://assets/sounds/gameplay/buff.wav")
 const debuff = preload("res://assets/sounds/gameplay/debuff.wav")
+const exp_up = preload("res://assets/sounds/sfx/lvl_up.wav")
 
 const attack = [
 	preload("res://assets/sounds/unit/attack/attack_1_1.wav"), preload("res://assets/sounds/unit/attack/attack_1_2.wav"), preload("res://assets/sounds/unit/attack/attack_1_3.wav"), preload("res://assets/sounds/unit/attack/attack_1_4.wav")
@@ -992,6 +993,7 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 	squad.connect("on_squad_dead", self, "_on_squad_dead", [data])
 	squad.connect("on_squad_set_modifier", self, "_on_squad_set_modifier")
 	squad.connect("on_squad_modifier_clear", self, "_on_squad_modifier_clear")
+	squad.connect("on_squad_veterancy_update", self, "_on_squad_veterancy_update")
 	
 	if squad is CavalrySquad:
 		squad.use_heavy_armor = data.member_armor_idx in EntityIndex.heavy_armor_idxs
@@ -1146,6 +1148,9 @@ func _on_squad_member_dead(squad :BaseSquad, member :SquadMember, data :SquadDat
 		
 	var from_player :PlayerData = player_ids[from.player_id]
 	var from_squad :SquadData = squad_datas[from]
+	
+	from.add_squad_experience(squad.value)
+	
 	if from.team == squad.team:
 		ui.scoreboard.add_friendly_fire(from_player, from_squad, 1, squad.value)
 		
@@ -1198,6 +1203,19 @@ func _on_squad_set_modifier(squad :BaseSquad, i :Array):
 	
 func _on_squad_modifier_clear(squad :BaseSquad):
 	pass
+	
+func _on_squad_veterancy_update(squad: BaseSquad):
+	if squad.player_id != current_player.player_id:
+		return
+		
+	if not ui_sound.playing:
+		ui_sound.stream = exp_up
+		ui_sound.play()
+		
+	# save veterancy to next session
+	var data :SquadData = squad_datas[squad]
+	if data.squad_id > 0 and data.squad_id < Global.max_army_size:
+		Global.current_army_veterancies[data.squad_id] = squad.veterancy_level
 	
 func _on_squad_member_resurect(squad :BaseSquad, member):
 	pass

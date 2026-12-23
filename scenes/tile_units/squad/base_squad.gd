@@ -10,6 +10,7 @@ signal on_squad_dead(unit)
 signal on_squad_set_modifier(squad, datas)
 signal on_squad_modifier_expired(squad, datas)
 signal on_squad_modifier_clear(squad)
+signal on_squad_veterancy_update(squad)
 
 const hurt_sounds = [
 	preload("res://assets/sounds/memes/jokowi_kaget.wav"),
@@ -79,6 +80,7 @@ var range_damage_mul :float = 0.0
 var _veterancy_melee_attack_bonus_mul :float = 0.0
 var _veterancy_range_damage_bonus_mul :float = 0.0
 var _veterancy_damage_receive_bonus_mul :float = 0.0
+var _experience :int
 
 export var member_headgear :PackedScene
 export var member_armor :PackedScene
@@ -267,12 +269,8 @@ func _ready():
 		Global.current_root.add_child(_move_to_indicator)
 		_move_to_indicator.set_as_toplevel(true)
 		_move_to_indicator.visible = false
-	
-	var _vet_value = veterancy_values[veterancy_level]
-	_veterancy_melee_attack_bonus_mul = _vet_value["melee_bonus"]
-	_veterancy_range_damage_bonus_mul = _vet_value["range_bonus"]
-	_veterancy_damage_receive_bonus_mul = _vet_value["damage_receive_bonus"]
-	
+		
+	_update_veterancy_values()
 	_init_formations()
 	
 	# add little bit of delay
@@ -1466,6 +1464,37 @@ func _get_range_attack_speed() -> float:
 		spd += rand_range(-0.03, 0.03)
 		
 	return clamp(spd / _v, MIN_RANGE_SPEED, MAX_RANGE_SPEED)
+	
+func add_squad_experience(v :int):
+	_experience += v
+	
+	if not _is_master:
+		return
+		
+	var total_require = value * total_member
+	if _experience > total_require and veterancy_level < 4:
+		rpc("_on_squad_veterancy_update", veterancy_level + 1)
+		_experience = 0
+		
+		# litle buff on level up
+		set_modifiers([
+			[modifier_melee_speed, 0.50, 10, 0],
+			[modifier_range_speed, 0.50, 10,0],
+			[modifier_move_speed, 0.20, 10, 0]
+		])
+	
+func _update_veterancy_values():
+	var _vet_value = veterancy_values[veterancy_level]
+	_veterancy_melee_attack_bonus_mul = _vet_value["melee_bonus"]
+	_veterancy_range_damage_bonus_mul = _vet_value["range_bonus"]
+	_veterancy_damage_receive_bonus_mul = _vet_value["damage_receive_bonus"]
+	
+remotesync func _on_squad_veterancy_update(v :int):
+	_experience = 0
+	veterancy_level = v
+	value += 15 * veterancy_level
+	_update_veterancy_values()
+	emit_signal("on_squad_veterancy_update", self)
 	
 func _rotate_to_look(delta :float, pos :Vector3, to :Vector3, dir_to :Vector3):
 	# look at enemy position
