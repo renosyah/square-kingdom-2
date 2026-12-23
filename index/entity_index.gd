@@ -427,6 +427,28 @@ const army_cards = [
 	preload("res://assets/user_interface/army_cards/debuff/thirst_card.png") #27
 ]
 
+const veterancy_labels = [
+	"Recruit",
+	"Trained",
+	"Veteran",
+	"Elite",
+	"Champion",
+]
+const veterancy_icons = [
+	null,
+	preload("res://assets/user_interface/icons/vets/vet_1.png"),
+	preload("res://assets/user_interface/icons/vets/vet_2.png"),
+	preload("res://assets/user_interface/icons/vets/vet_3.png"),
+	preload("res://assets/user_interface/icons/vets/vet_4.png")
+]
+const veterancy_colors = [
+	Color.black,
+	Color.green,
+	Color("#38BDF8"),
+	Color("#F59E0B"),
+	Color.purple
+]
+
 const player_colors = [
 	Color("#2B5D9D"),
 	Color("#982D2D"),

@@ -7,6 +7,8 @@ const dragable_card_scene = preload("res://assets/user_interface/dragable_card/d
 
 export var squads :Array
 export var armies :Array
+export var veterancies :Array
+
 export var save_on_back :bool
 export var show_squad_panel :bool = true
 
@@ -32,6 +34,8 @@ onready var confirm_popup = $confirm_popup
 onready var save_button = $Control/VBoxContainer/MarginContainer/HBoxContainer/save
 onready var popup_display_army_card = $popup_display_army_card
 
+onready var change_vets = $Control/VBoxContainer/HBoxContainer/squad_container/VBoxContainer/HBoxContainer/change_vets
+
 onready var areas = {
 	trash_area:trash_highlight,
 	army_container:army_highlight,
@@ -41,6 +45,10 @@ onready var areas = {
 var index_target :int # for re arrage army
 var target_holder
 var temp_current_army :Array = []
+var temp_current_veterancy :Array
+
+var current_veterancy_level :int = 0
+
 
 func _ready():
 	save_button.visible = not save_on_back
@@ -50,12 +58,14 @@ func _ready():
 
 func display():
 	temp_current_army = armies.duplicate()
+	temp_current_veterancy = veterancies.duplicate()
 	
 	display_current_squad()
 	display_current_army()
 	
 	var dup = SquadData.new()
 	dup.from_dictionary(squads[0].to_dictionary())
+	dup.color_idx = Global.player_data.color_idx
 	
 	dup.extra = {}
 	dup.append_extra(Global.get_total_cards_extra_bonuses(Global.current_army_cards).get_extra())
@@ -77,9 +87,12 @@ func display_current_squad():
 		
 	var idx = 0
 	for data in squads:
+		var dup = data.duplicate()
+		dup.color_idx = Global.player_data.color_idx
+		dup.veterancy_level = current_veterancy_level
+		
 		var card = preload("res://assets/user_interface/squad_card/squad_card.tscn").instance()
-		data.color_idx = Global.player_data.color_idx
-		card.data = data
+		card.data = dup
 		
 		var dragable = dragable_card_scene.instance()
 		var c = MarginContainer.new()
@@ -103,8 +116,12 @@ func display_current_army():
 		
 	var idx = 0
 	for i in temp_current_army:
+		var dup = squads[i].duplicate()
+		dup.color_idx = Global.player_data.color_idx
+		dup.veterancy_level = temp_current_veterancy[idx]
+		
 		var card = preload("res://assets/user_interface/squad_card/squad_card.tscn").instance()
-		card.data = squads[i]
+		card.data = dup
 		
 		var dragable = dragable_card_scene.instance()
 		var c = MarginContainer.new()
@@ -122,7 +139,7 @@ func display_current_army():
 		
 		idx += 1
 	
-	var value = Global.get_army_value(temp_current_army)
+	var value = Global.get_army_value(temp_current_army, temp_current_veterancy)
 	title_army.text = "  Army Value %s (%s/%s)" % [value, temp_current_army.size(), Global.max_army_size]
 	
 func _is_point_inside_area(container :MarginContainer, point: Vector2) -> bool:
@@ -139,6 +156,7 @@ func _on_card_on_grab(card, pos, container, data):
 	
 	var dup = SquadData.new()
 	dup.from_dictionary(data.to_dictionary())
+	dup.color_idx = Global.player_data.color_idx
 	
 	dup.extra = {}
 	dup.append_extra(Global.get_total_cards_extra_bonuses(Global.current_army_cards).get_extra())
@@ -179,7 +197,10 @@ func _on_card_on_release(card, pos, idx, type_drag):
 	if type_drag == 1 and areas[army_container].visible:
 		if temp_current_army.size() < Global.max_army_size:
 			temp_current_army.append(idx)
+			var last_idx = temp_current_army.size() - 1
+			temp_current_veterancy[last_idx] = current_veterancy_level
 			
+	# [UNUSED]
 	# asume drag from squad to trash
 	# and ajust the army too
 	if type_drag == 1 and areas[trash_area].visible:
@@ -193,6 +214,7 @@ func _on_card_on_release(card, pos, idx, type_drag):
 		
 			var dups = temp_current_army.duplicate()
 			temp_current_army.clear()
+			temp_current_veterancy = Global.default_veterancies.duplicate()
 			
 			for new_idx in dups:
 				if new_idx != idx:
@@ -203,13 +225,15 @@ func _on_card_on_release(card, pos, idx, type_drag):
 		if areas[army_container].visible and index_target != -1 and index_target != idx:
 			army_squad_holder.get_child(index_target).modulate.a = 1
 			Utils.move_array_item(temp_current_army, idx, index_target)
+			Utils.move_array_item(temp_current_veterancy, idx, index_target)
 			
 		# asume drag from army container to trash or back to squad
 		# which honestly work the same as removing it
 		if areas[trash_area].visible or (areas[squad_container].visible and show_squad_panel):
 			if temp_current_army.size() > 0:
 				temp_current_army.remove(idx)
-			
+				temp_current_veterancy.remove(idx)
+				temp_current_veterancy.append(idx)
 			
 	display_current_army()
 	save_button.disabled = temp_current_army.size() < 4
@@ -247,15 +271,6 @@ func _on_card_on_cancel(card):
 	for key in areas.keys():
 		areas[key].visible = false
 		
-func _on_delete_button_pressed():
-	confirm_popup.show_popup("Clear","Clear Army?")
-	confirm_popup.visible = true
-	var result = yield(confirm_popup,"confirmed")
-	confirm_popup.visible = false
-	if result:
-		temp_current_army.clear()
-		display_current_army()
-	
 func _on_save_pressed():
 	snack_bar.text = "Army saved!"
 	snack_bar.show()
@@ -280,7 +295,7 @@ func _on_back_pressed():
 			snack_bar.show()
 			return
 		
-		emit_signal("save", temp_current_army)
+		emit_signal("save", temp_current_army, temp_current_veterancy)
 		emit_signal("close")
 		return
 		
@@ -299,5 +314,29 @@ func _on_popup_display_army_card_cards_updated():
 	pass # Replace with function body.
 
 func _on_clear_army_pressed():
-	temp_current_army.clear()
+	confirm_popup.show_popup("Clear","Clear Army?")
+	confirm_popup.visible = true
+	var result = yield(confirm_popup,"confirmed")
+	confirm_popup.visible = false
+	if result:
+		temp_current_army.clear()
+		temp_current_veterancy = Global.default_veterancies.duplicate()
+		display_current_army()
+
+func _on_change_vets_pressed():
+	var veterancy_icons = EntityIndex.veterancy_icons
+	current_veterancy_level += 1
+	if current_veterancy_level > veterancy_icons.size() - 1:
+		current_veterancy_level = 0
+	
+	change_vets.icon = veterancy_icons[current_veterancy_level]
+	if current_veterancy_level == 0:
+		change_vets.icon = preload("res://assets/user_interface/icons/uncheck.png")
+	
+	display_current_squad()
 	display_current_army()
+	
+	snack_bar.text = EntityIndex.veterancy_labels[current_veterancy_level]
+	snack_bar.show()
+
+

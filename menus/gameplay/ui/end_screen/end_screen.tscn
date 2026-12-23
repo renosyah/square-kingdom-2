@@ -66,10 +66,10 @@ tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0, 1, 4 ),
+"times": PoolRealArray( 0, 1.9, 4 ),
 "transitions": PoolRealArray( 1, 1, 1 ),
 "update": 0,
-"values": [ Color( 0.14902, 0.14902, 0.14902, 0 ), Color( 0.14902, 0.14902, 0.14902, 0.403922 ), Color( 0.14902, 0.14902, 0.14902, 0.901961 ) ]
+"values": [ Color( 0.14902, 0.14902, 0.14902, 0 ), Color( 0.0509804, 0.0509804, 0.0509804, 0.403922 ), Color( 0, 0, 0, 0.901961 ) ]
 }
 
 [node name="end_screen" type="MarginContainer"]

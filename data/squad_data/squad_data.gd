@@ -294,7 +294,7 @@ func get_value() -> int:
 	if is_hero or is_commander:
 		_v += 45
 		
-	return _v + (_v * veterancy_level)
+	return _v + (15 * veterancy_level)
 	
 func from_dictionary(_data : Dictionary):
 	.from_dictionary(_data)

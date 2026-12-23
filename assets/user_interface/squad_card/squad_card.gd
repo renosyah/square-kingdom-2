@@ -7,6 +7,8 @@ const icon_status = [
 	preload("res://assets/user_interface/icons/movement_mode.png") # moving
 ]
 
+const elite_shaders = preload("res://assets/user_interface/squad_card/vets_elite_shader.tres")
+
 const color_red_trans = Color(0.537255,0,0,0.6)
 const color_orange_trans = Color(1,0.647059,0,0.4)
 
@@ -26,6 +28,7 @@ onready var _charge_amount = $MarginContainer/VBoxContainer2/charge_amount
 onready var _hurt_color_stats = $MarginContainer/hurt_color_stats
 onready var _button = $Button
 onready var _status = $MarginContainer/VBoxContainer2/ColorRect/HBoxContainer/status
+onready var _icon_veterancy = $MarginContainer/MarginContainer/icon_veterancy
 
 onready var _heal = $heal
 onready var _hurt = $hurt
@@ -44,7 +47,15 @@ func _ready():
 	_texture_rect.texture = EntityIndex.squad_potraits[data.potrait_idx]
 	_icon.texture = EntityIndex.squad_icon[data.icon_idx]
 	_label.text = "%s" % data.total_member
+	_icon_veterancy.texture = EntityIndex.veterancy_icons[data.veterancy_level]
 	
+	if data.veterancy_level > 2:
+		_icon_veterancy.material = elite_shaders.duplicate()
+		_icon_veterancy.material.set_shader_param("base_color", EntityIndex.veterancy_colors[data.veterancy_level])
+	
+	else:
+		_icon_veterancy.self_modulate = EntityIndex.veterancy_colors[data.veterancy_level]
+		
 	set_process(squad != null)
 	_button.mouse_filter = MOUSE_FILTER_STOP if squad != null else MOUSE_FILTER_IGNORE
 	

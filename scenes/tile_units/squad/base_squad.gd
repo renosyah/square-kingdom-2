@@ -54,10 +54,10 @@ const MAX_MOVE_SPEED = 3.0
 
 const veterancy_values = [
 	{"melee_bonus":0.0, "range_bonus": 0.0, "damage_receive_bonus":-0.0},
-	{"melee_bonus":0.05, "range_bonus": 0.04, "damage_receive_bonus":-0.0},
-	{"melee_bonus":0.08, "range_bonus": 0.06, "damage_receive_bonus":-0.04},
-	{"melee_bonus":0.12, "range_bonus": 0.07, "damage_receive_bonus":-0.06},
-	{"melee_bonus":0.14, "range_bonus": 0.09, "damage_receive_bonus":-0.08},
+	{"melee_bonus":0.15, "range_bonus": 0.14, "damage_receive_bonus":-0.0},
+	{"melee_bonus":0.18, "range_bonus": 0.16, "damage_receive_bonus":-0.14},
+	{"melee_bonus":0.22, "range_bonus": 0.17, "damage_receive_bonus":-0.16},
+	{"melee_bonus":0.24, "range_bonus": 0.19, "damage_receive_bonus":-0.18},
 ]
 
 export var member_scene :PackedScene

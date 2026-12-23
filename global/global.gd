@@ -311,6 +311,9 @@ const template_squads = [
 	preload("res://data/squad_data/engine_caravan_2.tres"),
 	preload("res://data/squad_data/engine_caravan_3.tres")
 ]
+
+const default_veterancies = [0,0,0,0,0,0,0,0,0]
+
 # why current_army is array of int
 # its a value of index of custom_squads
 # so if anything in custom_squads update
@@ -372,10 +375,11 @@ func load_army(filepath :String = default_army_filepath):
 	current_army = []
 	var data = SaveLoad.load_save(filepath, true)
 	if data != null:
-		current_army = data["a"]
+		current_army = data.get("a", current_army)
+		current_army_veterancies = data.get("b", current_army_veterancies)
 		
 func save_army(filepath :String = default_army_filepath):
-	var data :Dictionary = {"a":current_army}
+	var data :Dictionary = {"a":current_army,"b":current_army_veterancies}
 	SaveLoad.save(filepath, data, true)
 	
 ##########################################  lobby & gameplay  ############################################
@@ -420,20 +424,20 @@ var objectives :Dictionary = {} # all side, but only server can evaluate
 var value_target_mult :float = 3.5 # 250% more to be needed
 
 # for local
-func objective_get_total(armies :Array) -> int:
-	return int(get_army_value(armies) * 1.5)
+func objective_get_total(armies :Array, veterancies :Array) -> int:
+	return int(get_army_value(armies, veterancies) * 1.5)
 	
 func submit_total():
 	if not NetworkLobbyManager.is_server():
-		rpc("_submit_total", [current_player.player_id, objective_get_total(current_army)])
+		rpc("_submit_total", [current_player.player_id, objective_get_total(current_army, current_army_veterancies)])
 		return
 		
 	# for server and his bots
 	var datas :Array = [
-		[current_player.player_id, objective_get_total(current_army)]
+		[current_player.player_id, objective_get_total(current_army, current_army_veterancies)]
 	]
 	for id in bot_player_armies.keys():
-		datas.append([id, objective_get_total(bot_player_armies[id])])
+		datas.append([id, objective_get_total(bot_player_armies[id], default_veterancies)])
 	
 	
 	rpc("_submit_total", datas)
@@ -475,11 +479,16 @@ func prepare_army(army :Array, spawn_pos :Vector2, player :PlayerData, sum_card 
 		
 	return datas
 	
-func get_army_value(datas :Array) -> int:
+func get_army_value(armies :Array, veterancies :Array) -> int:
 	var v = 0
-	for i in datas:
+	var idx = 0
+	
+	for i in armies:
 		var s :SquadData = current_squads[i]
 		v += s.get_value() * s.total_member
+		v += (15 * veterancies[idx])
+		idx += 1
+		
 	return v
 	
 func sort_army(datas :Array):

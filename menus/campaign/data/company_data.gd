@@ -10,6 +10,7 @@ export var unit_scene_idx :int
 
 export var squads :Array # [ idx ]
 export var cards :Array # [ ArmyCardData ]
+export var veterancies :Array # [ idx ]
 
 func from_dictionary(_data:Dictionary):
 	.from_dictionary(_data)
@@ -26,6 +27,8 @@ func from_dictionary(_data:Dictionary):
 		var c = ArmyCardData.new()
 		c.from_dictionary(i)
 		cards.append(c)
+		
+	veterancies = _data['i']
 
 func to_dictionary() -> Dictionary :
 	var _data :Dictionary = .to_dictionary()
@@ -42,4 +45,5 @@ func to_dictionary() -> Dictionary :
 		var c :ArmyCardData = i
 		_data['h'].append(c.to_dictionary())
 		
+	_data['i'] = veterancies
 	return _data

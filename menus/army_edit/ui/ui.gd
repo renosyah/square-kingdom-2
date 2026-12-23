@@ -11,6 +11,7 @@ func _ready():
 	
 	army_editor_layout.armies = Global.current_army
 	army_editor_layout.squads = Global.current_squads
+	army_editor_layout.veterancies = Global.current_army_veterancies
 	army_editor_layout.display()
 	
 	Global.hide_transition()
@@ -28,9 +29,11 @@ func _notification(what):
 func _on_army_editor_layout_close():
 	Global.change_scene("res://menus/main_menu/main_menu.tscn", false)
 
-func _on_army_editor_layout_save(temp_current_army):
+func _on_army_editor_layout_save(temp_current_army, temp_current_veterancy):
 	Global.current_army = temp_current_army
+	Global.current_army_veterancies = temp_current_veterancy
 	Global.save_army()
 	
 	army_editor_layout.armies = Global.current_army
+	army_editor_layout.veterancies = Global.current_army_veterancies
 	army_editor_layout.display()
