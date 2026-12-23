@@ -50,7 +50,9 @@ func _on_all_player_ready():
 	for p in bot_players:
 		_squads.append_array(Global.prepare_army(
 			Global.bot_player_armies[p.player_id],
-			player_spawn_points[p.player_id], p
+			player_spawn_points[p.player_id], p,
+			null,
+			[0,0,0,0,0,0,0,0,0]
 		))
 		
 	bot_squad_spawner.add_spawn_queue(_squads)

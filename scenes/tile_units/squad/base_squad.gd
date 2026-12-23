@@ -52,6 +52,14 @@ const MAX_MELEE_SPEED = 3.0
 const MAX_RANGE_SPEED = 5.0
 const MAX_MOVE_SPEED = 3.0
 
+const veterancy_values = [
+	{"melee_bonus":0.0, "range_bonus": 0.0, "damage_receive_bonus":-0.0},
+	{"melee_bonus":0.05, "range_bonus": 0.04, "damage_receive_bonus":-0.0},
+	{"melee_bonus":0.08, "range_bonus": 0.06, "damage_receive_bonus":-0.04},
+	{"melee_bonus":0.12, "range_bonus": 0.07, "damage_receive_bonus":-0.06},
+	{"melee_bonus":0.14, "range_bonus": 0.09, "damage_receive_bonus":-0.08},
+]
+
 export var member_scene :PackedScene
 export var can_attack :bool
 export var turning_speed :float = 8
@@ -59,12 +67,18 @@ export var melee_attack_speed :float = 0.8
 export var range_attack_speed :float = 0.8
 export var formation_density :float = 0.35
 
+export var veterancy_level :int = 0
+
 var melee_attack_speed_mul :float = 0.0
 var range_attack_speed_mul :float = 0.0
 var damage_receive_mul :float = 0.0
 var speed_mul :float = 0.0
 var melee_damage_mul :float = 0.0
 var range_damage_mul :float = 0.0
+
+var _veterancy_melee_attack_bonus_mul :float = 0.0
+var _veterancy_range_damage_bonus_mul :float = 0.0
+var _veterancy_damage_receive_bonus_mul :float = 0.0
 
 export var member_headgear :PackedScene
 export var member_armor :PackedScene
@@ -253,6 +267,11 @@ func _ready():
 		Global.current_root.add_child(_move_to_indicator)
 		_move_to_indicator.set_as_toplevel(true)
 		_move_to_indicator.visible = false
+	
+	var _vet_value = veterancy_values[veterancy_level]
+	_veterancy_melee_attack_bonus_mul = _vet_value["melee_bonus"]
+	_veterancy_range_damage_bonus_mul = _vet_value["range_bonus"]
+	_veterancy_damage_receive_bonus_mul = _vet_value["damage_receive_bonus"]
 	
 	_init_formations()
 	
@@ -1415,16 +1434,19 @@ func _update_multiplier(type :int):
 func _get_attack_damage(type:int, unmod :int) -> int:
 	match type:
 		0:
-			return int(unmod * (1.0 + melee_damage_mul))
+			var _mult = melee_damage_mul + _veterancy_melee_attack_bonus_mul
+			return int(unmod * (1.0 + _mult))
 		1:
 			 # lest buff hero attack range
+			var _mult = range_damage_mul + _veterancy_range_damage_bonus_mul
 			var v = unmod * 4 if is_hero else unmod
-			return int(v * (1.0 + range_damage_mul))
+			return int(v * (1.0 + _mult))
 			
 	return unmod
 	
 func _get_damage_receive(unmod :int) -> int:
-	return int(max(unmod * (1.0 + damage_receive_mul), 1))
+	var _mult = damage_receive_mul + _veterancy_damage_receive_bonus_mul
+	return int(max(unmod * (1.0 + _mult), 1))
 	
 func _get_speed() -> float:
 	var _speed = 0.23 if _on_water else speed

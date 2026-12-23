@@ -74,6 +74,8 @@ export var biom :int # for modifier base by biom
 export var personal_equipment_idx :int
 export var perk_idx :int
 
+export var veterancy_level :int
+
 func append_extra(e :Dictionary):
 	if e.empty():
 		return
@@ -292,7 +294,7 @@ func get_value() -> int:
 	if is_hero or is_commander:
 		_v += 45
 		
-	return _v
+	return _v + (_v * veterancy_level)
 	
 func from_dictionary(_data : Dictionary):
 	.from_dictionary(_data)
@@ -333,6 +335,7 @@ func from_dictionary(_data : Dictionary):
 	personal_equipment_idx = _data.get("v10", 0)
 	perk_idx = _data.get("v11", 0)
 	banner_icon_idx = _data.get("v12", 0)
+	veterancy_level = _data.get("v13", 0)
 	
 func to_dictionary() -> Dictionary :
 	var _data :Dictionary = .to_dictionary()
@@ -373,6 +376,7 @@ func to_dictionary() -> Dictionary :
 	_data["v10"] = personal_equipment_idx
 	_data["v11"] = perk_idx
 	_data["v12"] = banner_icon_idx
+	_data["v13"] = veterancy_level
 	return _data
 	
 

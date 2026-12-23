@@ -319,6 +319,7 @@ var current_player :PlayerData # specific for game session
 var current_squads :Array = [] # [SquadData] copied
 var current_army :Array = [] # [int]
 var current_army_cards :Array = [] #[ArmyCardData]
+var current_army_veterancies :Array = [0,0,0,0,0,0,0,0,0] # index corespond to current_army, must always set
 
 # run once
 func set_default_squad_army():
@@ -451,7 +452,7 @@ func get_total_cards_extra_bonuses(cards :Array) -> ArmyCardData:
 		
 	return c
 
-func prepare_army(army :Array, spawn_pos :Vector2, player :PlayerData, sum_card :ArmyCardData = null) -> Array:
+func prepare_army(army :Array, spawn_pos :Vector2, player :PlayerData, sum_card :ArmyCardData = null, vets :Array = []) -> Array:
 	var datas = []
 	
 	var extra = {}
@@ -467,7 +468,7 @@ func prepare_army(army :Array, spawn_pos :Vector2, player :PlayerData, sum_card 
 			tile_idx = 0
 		
 		var tile_id = tiles[tile_idx]
-		var squad :SquadData = prepare_squad(idx, army[idx], player, tile_id, extra)
+		var squad :SquadData = prepare_squad(idx, army[idx], player, tile_id, extra, vets[idx])
 		datas.append(squad)
 		
 		tile_idx += 1
@@ -488,7 +489,7 @@ func _sort_by_order(a, b):
 	return current_squads[a].sort_order < current_squads[b].sort_order
 
 # idx is from current_army
-func prepare_squad(i :int, squad_idx :int, player :PlayerData, tile_id :Vector2, extra :Dictionary) -> SquadData:
+func prepare_squad(i :int, squad_idx :int, player :PlayerData, tile_id :Vector2, extra :Dictionary, vet_level :int) -> SquadData:
 	var data :SquadData = current_squads[squad_idx].duplicate()
 	
 	data.extra = {}
@@ -506,6 +507,7 @@ func prepare_squad(i :int, squad_idx :int, player :PlayerData, tile_id :Vector2,
 	data.move_tile = tile_id
 	data.color_idx = player.color_idx
 	data.team = player.team
+	data.veterancy_level = vet_level
 	
 	# 1st position is commander
 	if i == 0:

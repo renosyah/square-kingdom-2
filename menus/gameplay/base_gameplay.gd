@@ -412,7 +412,8 @@ func start_spawn_army():
 		Global.current_army, 
 		player_spawn_points[current_player.player_id], 
 		current_player,
-		Global.get_total_cards_extra_bonuses(Global.current_army_cards)
+		Global.get_total_cards_extra_bonuses(Global.current_army_cards),
+		Global.current_army_veterancies
 	)
 	
 	var is_fort = spawn_point_forts[current_player.spawn_position][0]
@@ -1007,6 +1008,7 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 	squad.color_idx = data.color_idx
 	
 	squad.value = data.get_value()
+	squad.veterancy_level = data.veterancy_level
 	
 	squad.enable_spotting = true
 	squad.spotted_targets = spotted_enemy_units[squad.team]
