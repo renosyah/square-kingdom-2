@@ -66,7 +66,6 @@ func _walking_on_land():
 func set_on_water(v :bool):
 	.set_on_water(v)
 	
-	
 	_boat.show_boat_type(2 if _has_shield else 0)
 	
 func _on_enemy_in_melee_range(delta :float, pos :Vector3, enemy_pos :Vector3):

@@ -35,6 +35,7 @@ onready var save_button = $Control/VBoxContainer/MarginContainer/HBoxContainer/s
 onready var popup_display_army_card = $popup_display_army_card
 
 onready var change_vets = $Control/VBoxContainer/HBoxContainer/squad_container/VBoxContainer/HBoxContainer/change_vets
+onready var squad_title = $Control/VBoxContainer/HBoxContainer/squad_container/VBoxContainer/HBoxContainer/squad_title
 
 onready var areas = {
 	trash_area:trash_highlight,
@@ -336,7 +337,7 @@ func _on_change_vets_pressed():
 	display_current_squad()
 	display_current_army()
 	
-	snack_bar.text = EntityIndex.veterancy_labels[current_veterancy_level]
-	snack_bar.show()
+	var text = EntityIndex.veterancy_labels[current_veterancy_level]
+	squad_title.text = "  Squad: %s" % text
 
 

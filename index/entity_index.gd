@@ -431,8 +431,8 @@ const veterancy_labels = [
 	"Recruit",
 	"Trained",
 	"Veteran",
+	"Expert",
 	"Elite",
-	"Champion",
 ]
 const veterancy_icons = [
 	null,
@@ -442,11 +442,11 @@ const veterancy_icons = [
 	preload("res://assets/user_interface/icons/vets/vet_4.png")
 ]
 const veterancy_colors = [
-	Color.black,
-	Color.green,
+	Color.white,
+	Color("#4ADE80"),
 	Color("#38BDF8"),
 	Color("#F59E0B"),
-	Color.purple
+	Color("#A855F7")
 ]
 
 const player_colors = [

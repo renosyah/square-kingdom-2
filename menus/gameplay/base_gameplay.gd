@@ -1205,6 +1205,12 @@ func _on_squad_modifier_clear(squad :BaseSquad):
 	pass
 	
 func _on_squad_veterancy_update(squad: BaseSquad):
+	var ind = modifier_indicator.instance()
+	ind.icon = preload("res://assets/user_interface/icons/vets/vets_up.png")
+	ind.is_buff = true
+	ind.squad = squad
+	add_child(ind)
+	
 	if squad.player_id != current_player.player_id:
 		return
 		
@@ -1212,6 +1218,9 @@ func _on_squad_veterancy_update(squad: BaseSquad):
 		ui_sound.stream = exp_up
 		ui_sound.play()
 		
+	save_veterancy_data(squad)
+
+func save_veterancy_data(squad :BaseSquad):
 	# save veterancy to next session
 	var data :SquadData = squad_datas[squad]
 	if data.squad_id > 0 and data.squad_id < Global.max_army_size:
@@ -1427,6 +1436,10 @@ func _on_squad_dead(squad :BaseSquad, data :SquadData):
 			selected_squads.erase(squad)
 			ui.selected_squads_updated()
 			
+		# reset veterancy level
+		squad.veterancy_level = 0
+		save_veterancy_data(squad)
+		
 		player_squads.erase(squad)
 		ui.remove_squad_card(squad)
 		

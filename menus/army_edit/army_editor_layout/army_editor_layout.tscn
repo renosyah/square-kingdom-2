@@ -237,13 +237,13 @@ margin_top = 8.0
 margin_right = 290.0
 margin_bottom = 54.0
 
-[node name="Label3" type="Label" parent="Control/VBoxContainer/HBoxContainer/squad_container/VBoxContainer/HBoxContainer"]
+[node name="squad_title" type="Label" parent="Control/VBoxContainer/HBoxContainer/squad_container/VBoxContainer/HBoxContainer"]
 margin_right = 228.0
 margin_bottom = 46.0
 rect_min_size = Vector2( 0, 46 )
 size_flags_horizontal = 3
-custom_fonts/font = ExtResource( 4 )
-text = "  Squad"
+custom_fonts/font = ExtResource( 5 )
+text = "  Squad: Recruit"
 
 [node name="change_vets" type="Button" parent="Control/VBoxContainer/HBoxContainer/squad_container/VBoxContainer/HBoxContainer"]
 margin_left = 232.0
