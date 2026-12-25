@@ -32,23 +32,23 @@ size_flags_horizontal = 3
 script = ExtResource( 5 )
 
 [node name="ColorRect3" type="ColorRect" parent="."]
-margin_right = 498.0
-margin_bottom = 88.0
+margin_right = 594.0
+margin_bottom = 170.0
 size_flags_horizontal = 3
 color = Color( 0.207843, 0.207843, 0.207843, 0.745098 )
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
-margin_right = 498.0
-margin_bottom = 88.0
+margin_right = 594.0
+margin_bottom = 170.0
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
 visible = false
-margin_right = 908.0
+margin_right = 498.0
 margin_bottom = 40.0
 
 [node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer2"]
 margin_top = 12.0
-margin_right = 864.0
+margin_right = 454.0
 margin_bottom = 40.0
 size_flags_horizontal = 3
 size_flags_vertical = 8
@@ -57,8 +57,8 @@ text = "  Squad Info"
 valign = 1
 
 [node name="info" type="Button" parent="VBoxContainer/HBoxContainer2"]
-margin_left = 868.0
-margin_right = 908.0
+margin_left = 458.0
+margin_right = 498.0
 margin_bottom = 40.0
 rect_min_size = Vector2( 40, 40 )
 size_flags_horizontal = 0
@@ -67,22 +67,21 @@ icon = ExtResource( 10 )
 expand_icon = true
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer"]
-margin_right = 498.0
+margin_right = 594.0
 margin_bottom = 8.0
 rect_min_size = Vector2( 0, 8 )
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
 margin_top = 12.0
-margin_right = 498.0
-margin_bottom = 60.0
+margin_right = 594.0
+margin_bottom = 142.0
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer"]
 margin_right = 8.0
-margin_bottom = 48.0
+margin_bottom = 130.0
 rect_min_size = Vector2( 8, 0 )
 
 [node name="MarginContainer3" type="MarginContainer" parent="VBoxContainer/HBoxContainer"]
-visible = false
 margin_left = 12.0
 margin_right = 112.0
 margin_bottom = 130.0
@@ -121,62 +120,98 @@ expand = true
 stretch_mode = 7
 
 [node name="MarginContainer5" type="MarginContainer" parent="VBoxContainer/HBoxContainer"]
-margin_left = 12.0
-margin_right = 24.0
-margin_bottom = 48.0
+margin_left = 116.0
+margin_right = 128.0
+margin_bottom = 130.0
 rect_min_size = Vector2( 12, 0 )
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
-margin_left = 28.0
-margin_right = 474.0
-margin_bottom = 48.0
+margin_left = 132.0
+margin_right = 514.0
+margin_bottom = 130.0
 size_flags_horizontal = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
-visible = false
-margin_right = 360.0
-margin_bottom = 53.0
+margin_right = 382.0
+margin_bottom = 75.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
-margin_right = 48.0
-margin_bottom = 53.0
+margin_right = 285.0
+margin_bottom = 75.0
+size_flags_horizontal = 3
 
 [node name="info_name" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
-margin_right = 48.0
+margin_right = 285.0
 margin_bottom = 28.0
 custom_fonts/font = ExtResource( 1 )
 text = "[ ... ]"
 
 [node name="info_description" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
 margin_top = 32.0
-margin_right = 48.0
+margin_right = 285.0
 margin_bottom = 53.0
+size_flags_horizontal = 3
 custom_fonts/font = ExtResource( 2 )
 text = "-"
+autowrap = true
 
 [node name="MarginContainer6" type="MarginContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
-margin_left = 52.0
-margin_right = 360.0
-margin_bottom = 53.0
-rect_min_size = Vector2( 12, 0 )
-size_flags_horizontal = 3
+margin_left = 289.0
+margin_right = 313.0
+margin_bottom = 75.0
+rect_min_size = Vector2( 24, 0 )
+
+[node name="MarginContainer7" type="MarginContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+margin_left = 317.0
+margin_right = 382.0
+margin_bottom = 75.0
+rect_min_size = Vector2( 65, 75 )
+mouse_filter = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer7"]
+margin_right = 65.0
+margin_bottom = 75.0
+mouse_filter = 2
+color = Color( 0, 0, 0, 1 )
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer7"]
+margin_right = 65.0
+margin_bottom = 75.0
+mouse_filter = 2
+custom_constants/margin_right = 4
+custom_constants/margin_top = 4
+custom_constants/margin_left = 4
+custom_constants/margin_bottom = 4
+
+[node name="info_ability_icon" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer7/MarginContainer"]
+margin_left = 4.0
+margin_top = 4.0
+margin_right = 61.0
+margin_bottom = 71.0
+rect_min_size = Vector2( 34, 34 )
+mouse_filter = 2
+texture = ExtResource( 4 )
+expand = true
+stretch_mode = 7
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
-margin_right = 446.0
-margin_bottom = 8.0
+margin_top = 79.0
+margin_right = 382.0
+margin_bottom = 90.0
 rect_min_size = Vector2( 0, 8 )
 size_flags_vertical = 3
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
-margin_top = 12.0
-margin_right = 446.0
-margin_bottom = 36.0
+margin_top = 94.0
+margin_right = 382.0
+margin_bottom = 118.0
 custom_constants/separation = 12
 alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
-margin_left = 32.0
-margin_right = 132.0
+margin_right = 100.0
 margin_bottom = 24.0
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/HBoxContainer"]
@@ -197,8 +232,8 @@ size_flags_horizontal = 5
 text = "HP | Regen"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
-margin_left = 144.0
-margin_right = 265.0
+margin_left = 112.0
+margin_right = 233.0
 margin_bottom = 24.0
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/HBoxContainer2"]
@@ -219,8 +254,8 @@ size_flags_horizontal = 5
 text = "Melee | Range"
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
-margin_left = 277.0
-margin_right = 344.0
+margin_left = 245.0
+margin_right = 312.0
 margin_bottom = 24.0
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/HBoxContainer3"]
@@ -241,8 +276,8 @@ size_flags_horizontal = 5
 text = "Speed"
 
 [node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
-margin_left = 356.0
-margin_right = 414.0
+margin_left = 324.0
+margin_right = 382.0
 margin_bottom = 24.0
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/HBoxContainer4"]
@@ -263,22 +298,21 @@ size_flags_horizontal = 5
 text = "time"
 
 [node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
-margin_top = 40.0
-margin_right = 446.0
-margin_bottom = 48.0
+margin_top = 122.0
+margin_right = 382.0
+margin_bottom = 130.0
 rect_min_size = Vector2( 0, 8 )
 
 [node name="MarginContainer4" type="MarginContainer" parent="VBoxContainer/HBoxContainer"]
-margin_left = 478.0
-margin_right = 486.0
-margin_bottom = 48.0
+margin_left = 518.0
+margin_right = 526.0
+margin_bottom = 130.0
 rect_min_size = Vector2( 8, 0 )
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
-visible = false
-margin_left = 844.0
-margin_right = 896.0
-margin_bottom = 121.0
+margin_left = 530.0
+margin_right = 582.0
+margin_bottom = 130.0
 
 [node name="MarginContainer6" type="MarginContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer2"]
 margin_right = 52.0
@@ -376,31 +410,31 @@ texture = ExtResource( 9 )
 expand = true
 
 [node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/HBoxContainer"]
-margin_left = 490.0
-margin_right = 498.0
-margin_bottom = 48.0
+margin_left = 586.0
+margin_right = 594.0
+margin_bottom = 130.0
 rect_min_size = Vector2( 8, 0 )
 
 [node name="MarginContainer4" type="MarginContainer" parent="VBoxContainer"]
-margin_top = 64.0
-margin_right = 498.0
-margin_bottom = 88.0
+margin_top = 146.0
+margin_right = 594.0
+margin_bottom = 170.0
 rect_min_size = Vector2( 0, 24 )
 
 [node name="info_layout" type="MarginContainer" parent="."]
 visible = false
-margin_right = 498.0
-margin_bottom = 88.0
+margin_right = 594.0
+margin_bottom = 170.0
 
 [node name="ColorRect4" type="ColorRect" parent="info_layout"]
-margin_right = 498.0
-margin_bottom = 88.0
+margin_right = 594.0
+margin_bottom = 170.0
 size_flags_horizontal = 3
 color = Color( 0.188235, 0.188235, 0.188235, 1 )
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="info_layout"]
-margin_right = 498.0
-margin_bottom = 88.0
+margin_right = 594.0
+margin_bottom = 170.0
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="info_layout/VBoxContainer2"]
 margin_right = 498.0
@@ -427,7 +461,7 @@ expand_icon = true
 [node name="HBoxContainer4" type="ScrollContainer" parent="info_layout/VBoxContainer2"]
 margin_top = 44.0
 margin_right = 498.0
-margin_bottom = 538.0
+margin_bottom = 88.0
 size_flags_vertical = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4"]
@@ -439,20 +473,20 @@ custom_constants/separation = 12
 
 [node name="HBoxContainer" type="HBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer"]
 margin_right = 486.0
-margin_bottom = 237.0
+margin_bottom = 220.0
 mouse_filter = 2
 size_flags_horizontal = 3
 
 [node name="MarginContainer" type="MarginContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer"]
 margin_right = 8.0
-margin_bottom = 237.0
+margin_bottom = 220.0
 rect_min_size = Vector2( 8, 0 )
 mouse_filter = 2
 
 [node name="HBoxContainer2" type="VBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer"]
 margin_left = 12.0
 margin_right = 486.0
-margin_bottom = 237.0
+margin_bottom = 220.0
 mouse_filter = 2
 size_flags_horizontal = 3
 custom_constants/separation = 12
@@ -536,13 +570,13 @@ Squads move at a speed of X tiles per second"
 [node name="HBoxContainer7" type="HBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer/HBoxContainer2"]
 margin_top = 172.0
 margin_right = 474.0
-margin_bottom = 237.0
+margin_bottom = 220.0
 mouse_filter = 2
 custom_constants/separation = 18
 
 [node name="TextureRect2" type="TextureRect" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer/HBoxContainer2/HBoxContainer7"]
 margin_right = 40.0
-margin_bottom = 65.0
+margin_bottom = 48.0
 rect_min_size = Vector2( 40, 40 )
 mouse_filter = 2
 texture = ExtResource( 22 )
@@ -552,33 +586,34 @@ stretch_mode = 5
 [node name="speed" type="Label" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer/HBoxContainer2/HBoxContainer7"]
 margin_left = 58.0
 margin_right = 474.0
-margin_bottom = 65.0
+margin_bottom = 48.0
 size_flags_horizontal = 3
 text = "Spawn Time
 Units must assemble before entering the battlefield. Spawn time varies depending on their equipment and Army Card."
 autowrap = true
 
 [node name="MarginContainer2" type="MarginContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer"]
-margin_right = 40.0
-margin_bottom = 40.0
+margin_top = 232.0
+margin_right = 486.0
+margin_bottom = 236.0
 rect_min_size = Vector2( 0, 4 )
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer"]
-margin_top = 249.0
+margin_top = 248.0
 margin_right = 486.0
-margin_bottom = 623.0
+margin_bottom = 724.0
 mouse_filter = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3"]
 margin_right = 8.0
-margin_bottom = 374.0
+margin_bottom = 476.0
 rect_min_size = Vector2( 8, 0 )
 mouse_filter = 2
 
 [node name="HBoxContainer2" type="VBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3"]
 margin_left = 12.0
 margin_right = 474.0
-margin_bottom = 374.0
+margin_bottom = 476.0
 mouse_filter = 2
 size_flags_horizontal = 3
 custom_constants/separation = 12
@@ -644,13 +679,13 @@ autowrap = true
 [node name="HBoxContainer" type="HBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3/HBoxContainer2"]
 margin_top = 60.0
 margin_right = 462.0
-margin_bottom = 100.0
+margin_bottom = 108.0
 mouse_filter = 2
 custom_constants/separation = 18
 
 [node name="HBoxContainer" type="HBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3/HBoxContainer2/HBoxContainer"]
 margin_right = 90.0
-margin_bottom = 40.0
+margin_bottom = 48.0
 rect_min_size = Vector2( 90, 0 )
 custom_constants/separation = 8
 
@@ -678,16 +713,16 @@ expand = true
 [node name="hp" type="Label" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3/HBoxContainer2/HBoxContainer"]
 margin_left = 108.0
 margin_right = 462.0
-margin_bottom = 31.0
+margin_bottom = 48.0
 size_flags_horizontal = 11
 size_flags_vertical = 0
 text = "Swords are effective against infantry. This also applies to cavalry armed with swords. while axes have bonus damage for enemy carry shield."
 autowrap = true
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3/HBoxContainer2"]
-margin_top = 112.0
+margin_top = 120.0
 margin_right = 462.0
-margin_bottom = 177.0
+margin_bottom = 185.0
 mouse_filter = 2
 custom_constants/separation = 18
 
@@ -728,9 +763,9 @@ text = "Special squads are often hybrid units that excel in both melee and range
 autowrap = true
 
 [node name="HBoxContainer4" type="HBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3/HBoxContainer2"]
-margin_top = 189.0
+margin_top = 197.0
 margin_right = 462.0
-margin_bottom = 254.0
+margin_bottom = 262.0
 mouse_filter = 2
 custom_constants/separation = 18
 
@@ -771,15 +806,15 @@ text = "Cavalry units greatest strength were their speed and ability to charge. 
 autowrap = true
 
 [node name="HBoxContainer5" type="HBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3/HBoxContainer2"]
-margin_top = 266.0
+margin_top = 274.0
 margin_right = 462.0
-margin_bottom = 314.0
+margin_bottom = 339.0
 mouse_filter = 2
 custom_constants/separation = 18
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3/HBoxContainer2/HBoxContainer5"]
 margin_right = 90.0
-margin_bottom = 48.0
+margin_bottom = 65.0
 rect_min_size = Vector2( 90, 0 )
 custom_constants/separation = 8
 
@@ -807,22 +842,22 @@ expand = true
 [node name="speed" type="Label" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3/HBoxContainer2/HBoxContainer5"]
 margin_left = 108.0
 margin_right = 462.0
-margin_bottom = 48.0
+margin_bottom = 65.0
 size_flags_horizontal = 3
 size_flags_vertical = 1
 text = "Siege engine offer tactical advantage for both offence and defence, they can takeout enemy at extreme range, caravan provide supply to sustain operation, defend them to keep their crew alive"
 autowrap = true
 
 [node name="HBoxContainer6" type="HBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3/HBoxContainer2"]
-margin_top = 326.0
+margin_top = 351.0
 margin_right = 462.0
-margin_bottom = 374.0
+margin_bottom = 416.0
 mouse_filter = 2
 custom_constants/separation = 18
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3/HBoxContainer2/HBoxContainer6"]
 margin_right = 90.0
-margin_bottom = 48.0
+margin_bottom = 65.0
 rect_min_size = Vector2( 90, 0 )
 custom_constants/separation = 8
 
@@ -866,7 +901,7 @@ expand = true
 [node name="speed" type="Label" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3/HBoxContainer2/HBoxContainer6"]
 margin_left = 108.0
 margin_right = 462.0
-margin_bottom = 48.0
+margin_bottom = 65.0
 size_flags_horizontal = 3
 size_flags_vertical = 1
 text = "The 1st squad in the army will appoint as commander, Keep your commander alive, if your commander dead, remaining squad will suffer moral pinalty
@@ -874,9 +909,9 @@ text = "The 1st squad in the army will appoint as commander, Keep your commander
 autowrap = true
 
 [node name="HBoxContainer7" type="HBoxContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3/HBoxContainer2"]
-margin_top = 326.0
+margin_top = 428.0
 margin_right = 462.0
-margin_bottom = 374.0
+margin_bottom = 476.0
 mouse_filter = 2
 custom_constants/separation = 18
 
@@ -919,14 +954,14 @@ autowrap = true
 [node name="MarginContainer2" type="MarginContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer/HBoxContainer3"]
 margin_left = 478.0
 margin_right = 486.0
-margin_bottom = 374.0
+margin_bottom = 476.0
 rect_min_size = Vector2( 8, 0 )
 mouse_filter = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="info_layout/VBoxContainer2/HBoxContainer4/VBoxContainer"]
-margin_top = 635.0
+margin_top = 736.0
 margin_right = 486.0
-margin_bottom = 735.0
+margin_bottom = 836.0
 rect_min_size = Vector2( 0, 100 )
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer2/info" to="." method="_on_info_pressed"]

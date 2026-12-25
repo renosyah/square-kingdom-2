@@ -383,6 +383,8 @@ func save_army(filepath :String = default_army_filepath):
 	SaveLoad.save(filepath, data, true)
 	
 ##########################################  lobby & gameplay  ############################################
+signal on_objective_updated
+
 const max_army_size :int = 9
 
 # players
@@ -428,17 +430,13 @@ func objective_get_total(armies :Array, veterancies :Array) -> int:
 	return int(get_army_value(armies, veterancies) * 1.5)
 	
 func submit_total():
-	if not NetworkLobbyManager.is_server():
-		rpc("_submit_total", [current_player.player_id, objective_get_total(current_army, current_army_veterancies)])
-		return
-		
-	# for server and his bots
-	var datas :Array = [
-		[current_player.player_id, objective_get_total(current_army, current_army_veterancies)]
-	]
-	for id in bot_player_armies.keys():
-		datas.append([id, objective_get_total(bot_player_armies[id], default_veterancies)])
+	var datas :Array = []
+	datas.append([current_player.player_id, objective_get_total(current_army, current_army_veterancies)])
 	
+	# for servers bot
+	if NetworkLobbyManager.is_server():
+		for id in bot_player_armies.keys():
+			datas.append([id, objective_get_total(bot_player_armies[id], default_veterancies)])
 	
 	rpc("_submit_total", datas)
 	
@@ -447,6 +445,8 @@ remotesync func _submit_total(datas :Array):
 		var player_id:String = i[0]
 		var total :int = i[1]
 		objectives[player_id] = [0, total]
+		
+	emit_signal("on_objective_updated")
 
 func get_total_cards_extra_bonuses(cards :Array) -> ArmyCardData:
 	var c = ArmyCardData.new()

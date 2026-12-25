@@ -1,6 +1,8 @@
 extends BaseData
 class_name SquadData
 
+const veterancy_bonus = 15
+
 # general info
 export var squad_id :int
 export var squad_name :String
@@ -112,7 +114,7 @@ func spawn_time() -> float:
 		
 	if extra.has("spawn_time_decrease_value"):
 		_spawn_time = _spawn_time - extra["spawn_time_decrease_value"]
-	
+		
 	return max(_spawn_time, 1.0) # prevent below 1 second
 
 func squad_attribute() -> Array:
@@ -236,6 +238,8 @@ func member_hp() -> int:
 	if extra.has("hp_bonus_value"):
 		_member_hp = _member_hp + extra["hp_bonus_value"]
 		
+	_member_hp += veterancy_bonus * veterancy_level
+	
 	return int(max(_member_hp, 1)) # prevent below 1 LOL
 
 func heal_amount() -> int:
@@ -297,7 +301,7 @@ func get_value() -> int:
 	if is_commander:
 		_v += 40
 		
-	return _v + (15 * veterancy_level)
+	return _v + (veterancy_bonus * veterancy_level)
 	
 func from_dictionary(_data : Dictionary):
 	.from_dictionary(_data)

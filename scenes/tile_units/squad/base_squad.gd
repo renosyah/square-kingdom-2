@@ -1113,6 +1113,7 @@ func puppet_moving(delta :float) -> void:
 		rotation.y = lerp_angle(rotation.y, _puppet_rotation_y, 25 * delta)
 		enemy = get_node_or_null(_puppet_enemy)
 		_is_moving = _puppet_is_moving
+		_has_enemy = (enemy != null)
 		
 func update_spotting():
 	.update_spotting()

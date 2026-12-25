@@ -46,6 +46,7 @@ func _set_tile_on_fire(center_tile_id :Vector2):
 	for tile_id in tiles:
 		_spawn_fire_particle(nav.get_pos_v3(tile_id))
 	
+	# damage logic only on sides
 	if _is_master and Global.current_root:
 		var b = fire.instance()
 		b.tiles = tiles

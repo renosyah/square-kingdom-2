@@ -125,7 +125,10 @@ const memes2 = [
 	preload("res://assets/sounds/memes/matanya_burem.wav"), 
 	preload("res://assets/sounds/memes/ndasmu.wav"), 
 	preload("res://assets/sounds/memes/nyenyenye.wav"), 
-	preload("res://assets/sounds/memes/tidak_punya_uang.wav")
+	preload("res://assets/sounds/memes/tidak_punya_uang.wav"),
+	preload("res://assets/sounds/memes/tom_scream_1.wav"),
+	preload("res://assets/sounds/memes/tom_scream_2.wav"),
+	preload("res://assets/sounds/memes/aaugh.wav")
 ]
 const saya_akan_kembali = preload("res://assets/sounds/memes/saya_akan_kembali.wav")
 
@@ -341,7 +344,24 @@ func prepare_tile_map_data():
 		var nav :NavigationData = i
 		if not nav.enable:
 			tile_position_manager.remove_position(nav.id)
-
+			
+	# init players spawn positions
+	var map_size :int = current_tile_map_manifest_data.map_size
+	var all_players = players + bot_players + [bot_bandit]
+	
+	for index in all_players.size():
+		var p :PlayerData = all_players[index]
+		
+		var spawn_point_fort :Array = spawn_point_forts[p.spawn_position]
+		var offset_edge = spawn_point_fort[1]
+		var points = TileIndex.get_spawn_points(map_size, offset_edge + 1) # 4 spawn point edges, 1 center last
+		
+		player_spawn_points[p.player_id] = points[p.spawn_position]
+		
+		blocked_tiles[p.team] = []
+		spotted_enemy_units[p.team] = []
+		create_tile_visibility_manager(p.team, map_size)
+		
 func spawn_tile_map():
 	tile_map = preload("res://addons/custom_tile_map/scenes/editable_tile_map/editable_tile_map.tscn").instance()
 	tile_map.connect("on_tile_updated", self, "_on_tile_updated")
@@ -372,22 +392,8 @@ func _on_tile_map_ready():
 	
 	for index in all_players.size():
 		var p :PlayerData = all_players[index]
-		blocked_tiles[p.team] = []
-		
-		# also init spotted_enemy_units
-		spotted_enemy_units[p.team] = []
-		create_tile_visibility_manager(p.team, current_tile_map_manifest_data.map_size)
-		
-	for index in all_players.size():
-		var p :PlayerData = all_players[index]
-		
 		var spawn_point_fort :Array = spawn_point_forts[p.spawn_position]
-		var offset_edge = spawn_point_fort[1]
-		var points = TileIndex.get_spawn_points(map_size, offset_edge + 1) # 4 spawn point edges, 1 center last
-		
-		player_spawn_points[p.player_id] = points[p.spawn_position]
-		
-		setup_players_spawn_point(p, spawn_point_fort)
+		setup_players_spawn_point(p, spawn_point_fort, tile_map)
 		
 	for t in tile_map.get_tiles_instances():
 		t.set_visibility(false)
@@ -460,7 +466,7 @@ func setup_players():
 		player_ids[p.player_id] = p
 		
 
-func setup_players_spawn_point(p :PlayerData, spawn_point_fort :Array):
+func setup_players_spawn_point(p :PlayerData, spawn_point_fort :Array, _tile_map :EditableTileMap):
 	if not spawn_point_fort[0]:
 		return
 		
@@ -468,16 +474,17 @@ func setup_players_spawn_point(p :PlayerData, spawn_point_fort :Array):
 	var fort_type :int = spawn_point_fort[2]
 	var gate_state :int = spawn_point_fort[3]
 	var building_type:int = spawn_point_fort[4]
+	var _nav = _tile_map.get_nav_tile_map()
 	
 	var point :Vector2 = player_spawn_points[p.player_id]
 	
 	var tiles = TileIndex.generate_player_spawn_tiles(point, fort_size)
 	for id in tiles:
-		var current :TileMapData = tile_map.get_tile(id)
+		var current :TileMapData = _tile_map.get_tile(id)
 		current.rotation_idx = 0
 		current.scene_idx = 12 if (fort_type == 2) else 2
-		tile_map.update_spawned_tile(current)
-		nav.enable_nav_tile(0, id, true)
+		_tile_map.update_spawned_tile(current)
+		_nav.enable_nav_tile(0, id, true)
 		
 	player_reinfoce_tiles[p.player_id] = TileMapUtils.get_adjacent_tiles(TileMapUtils.get_directions(), point, fort_size) + [point]
 	setup_base(p, point, fort_size, fort_type, gate_state, building_type)
@@ -692,6 +699,8 @@ func on_end(team :int):
 	
 	Global.play_end_game_music()
 		
+	# actual wining condition
+	# not player backing up from the game
 	if team != 0:
 		yield(get_tree().create_timer(5),"timeout")
 		
@@ -783,9 +792,9 @@ func setup_ui():
 	ui.route_button.connect("pressed", self, "_on_ui_route_button_pressed")
 	ui.ability_button.connect("pressed", self, "_on_use_ability")
 	
-	ui.objective_panel.player_ids = player_ids
-	ui.objective_panel.objectives = Global.objectives
-	ui.objective_panel.update_ui()
+	_on_objective_updated()
+	
+	Global.connect("on_objective_updated", self, "_on_objective_updated")
 	
 	var selection_buttons = [
 		ui.selection_button_all,
@@ -825,6 +834,11 @@ func _on_minimap_ready():
 		t.set_visibility(false)
 	
 	spawn_tile_map()
+	
+func _on_objective_updated():
+	ui.objective_panel.player_ids = player_ids
+	ui.objective_panel.objectives = Global.objectives
+	ui.objective_panel.update_ui()
 	
 func _on_setting_updated(d :SettingData):
 	ui.movable_camera_ui.move_speed = d.camera_move_speed
@@ -993,7 +1007,7 @@ remotesync func _spawn_squad(bytes :PoolByteArray):
 	squad.connect("on_squad_dead", self, "_on_squad_dead", [data])
 	squad.connect("on_squad_set_modifier", self, "_on_squad_set_modifier")
 	squad.connect("on_squad_modifier_clear", self, "_on_squad_modifier_clear")
-	squad.connect("on_squad_veterancy_update", self, "_on_squad_veterancy_update")
+	squad.connect("on_squad_veterancy_update", self, "_on_squad_veterancy_update", [data])
 	
 	if squad is CavalrySquad:
 		squad.use_heavy_armor = data.member_armor_idx in EntityIndex.heavy_armor_idxs
@@ -1204,7 +1218,7 @@ func _on_squad_set_modifier(squad :BaseSquad, i :Array):
 func _on_squad_modifier_clear(squad :BaseSquad):
 	pass
 	
-func _on_squad_veterancy_update(squad: BaseSquad):
+func _on_squad_veterancy_update(squad: BaseSquad, data :SquadData):
 	var ind = modifier_indicator.instance()
 	ind.icon = preload("res://assets/user_interface/icons/vets/vets_up.png")
 	ind.is_buff = true
@@ -1218,13 +1232,13 @@ func _on_squad_veterancy_update(squad: BaseSquad):
 		ui_sound.stream = exp_up
 		ui_sound.play()
 		
-	save_veterancy_data(squad)
+	save_veterancy_data(data.squad_id, squad.veterancy_level)
 
-func save_veterancy_data(squad :BaseSquad):
+func save_veterancy_data(squad_id :int, level :int):
 	# save veterancy to next session
-	var data :SquadData = squad_datas[squad]
-	if data.squad_id > 0 and data.squad_id < Global.max_army_size:
-		Global.current_army_veterancies[data.squad_id] = squad.veterancy_level
+	# make sure the squad id is index and not over
+	if squad_id >= 0 and squad_id < Global.max_army_size:
+		Global.current_army_veterancies[squad_id] = level
 	
 func _on_squad_member_resurect(squad :BaseSquad, member):
 	pass
@@ -1438,7 +1452,7 @@ func _on_squad_dead(squad :BaseSquad, data :SquadData):
 			
 		# reset veterancy level
 		squad.veterancy_level = 0
-		save_veterancy_data(squad)
+		save_veterancy_data(data.squad_id, squad.veterancy_level)
 		
 		player_squads.erase(squad)
 		ui.remove_squad_card(squad)

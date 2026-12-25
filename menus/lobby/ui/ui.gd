@@ -47,7 +47,9 @@ func _ready():
 	_update_mode(Global.enable_bandit, Global.enable_fort, Global.biom)
 	
 	if is_server:
-		button_add_bot.visible = true
+		var players = NetworkLobbyManager.get_players()
+		var total_slot = 4 - (players.size() + Global.bot_players.size())
+		button_add_bot.visible = total_slot > 0
 		label_loading_host.visible = false
 		battle.visible = true
 		

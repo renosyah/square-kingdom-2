@@ -23,6 +23,9 @@ onready var _spawn = $VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/H
 onready var _name = $VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer
 onready var _infos = $VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2
 
+onready var _info_ability_icon = $VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer7/MarginContainer/info_ability_icon
+onready var _ability_icon = $VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer7
+
 func _ready():
 	_top_bar.visible = not simplified
 	_pic.visible = not simplified
@@ -34,15 +37,23 @@ func _ready():
 	_info_layout.visible = false
 	
 func display_info(data :SquadData):
+	var ab = AbilityHandle.squad_abilities[data.squad_ability_idx]
+	
 	_info_layout.visible = false
 	_info_bg.color = EntityIndex.player_colors[data.color_idx]
 	_info_potrait.texture = EntityIndex.squad_potraits[data.potrait_idx]
 	_info_name.text = data.squad_name
 	_info_description.text = data.description
+	if ab != null:
+		_info_description.text = "%s.\nActive ability : %s" % [data.description, ab["name"]]
+	
 	_info_icon_color.color = EntityIndex.player_colors[data.color_idx]
 	_info_icon.texture = EntityIndex.squad_icon[data.icon_idx]
 	_mounted.visible = data.is_mounted
 	_info_icon_color2.color = EntityIndex.player_colors[data.color_idx]
+	
+	_ability_icon.visible = ab != null
+	_info_ability_icon.texture = ab["icon"] if _ability_icon.visible else null
 	
 	_hp.text = "%s | %s" % [data.member_hp(),data.heal_amount()]
 	_attack.text = "%s | %s" % _get_attack_values(data)

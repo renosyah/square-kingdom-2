@@ -67,6 +67,7 @@ func display():
 	var dup = SquadData.new()
 	dup.from_dictionary(squads[0].to_dictionary())
 	dup.color_idx = Global.player_data.color_idx
+	dup.veterancy_level = current_veterancy_level
 	
 	dup.extra = {}
 	dup.append_extra(Global.get_total_cards_extra_bonuses(Global.current_army_cards).get_extra())
@@ -158,6 +159,7 @@ func _on_card_on_grab(card, pos, container, data):
 	var dup = SquadData.new()
 	dup.from_dictionary(data.to_dictionary())
 	dup.color_idx = Global.player_data.color_idx
+	dup.veterancy_level = current_veterancy_level
 	
 	dup.extra = {}
 	dup.append_extra(Global.get_total_cards_extra_bonuses(Global.current_army_cards).get_extra())
@@ -280,12 +282,13 @@ func _on_save_pressed():
 
 func _on_rng_army_pressed():
 	temp_current_army.clear()
+	temp_current_veterancy = Global.default_veterancies.duplicate()
 	
-	for i in 9:
+	for i in Global.max_army_size:
 		var idx = randi() % squads.size()
-		if temp_current_army.size() < Global.max_army_size:
-			temp_current_army.append(idx)
-			
+		temp_current_army.append(idx)
+		temp_current_veterancy[i] = [0,1,2,3].pick_random()
+		
 	Global.sort_army(temp_current_army)
 	display_current_army()
 	

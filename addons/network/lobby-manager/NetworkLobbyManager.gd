@@ -139,7 +139,7 @@ func end_session():
 remotesync func _end_session():
 	# set all to not ready
 	for i in _lobby_players:
-		i["player_status"] = NetworkPlayer.PLAYER_STATUS_READY
+		i["player_status"] = NetworkPlayer.PLAYER_STATUS_NOT_READY
 		
 	emit_signal("on_end_session")
 	
